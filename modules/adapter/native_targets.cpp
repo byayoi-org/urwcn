@@ -41,6 +41,13 @@ std::unordered_map<Texture*,Scale> textures;
 std::unordered_map<Surface*,SurfaceSource> surface_sources;
 TextureDestroying component_texture_retirement{};
 SurfaceDestroying component_surface_retirement{};
+// Public SDL_RendererInfo, also queried by the game's 117783 renderer setup.
+struct RendererInfo {
+    const char* name;
+    u32 flags,format_count,formats[16];
+    int max_texture_width,max_texture_height;
+};
+constexpr u32 renderer_software=0x1;
 struct Api : scoped::NativeSdl {
     Surface* (__cdecl *CreateRGBSurface)(u32,int,int,int,u32,u32,u32,u32);
     Surface* (__cdecl *ConvertSurface)(Surface*,const PixelFormat*,u32);
@@ -68,6 +75,7 @@ struct Api : scoped::NativeSdl {
     int (__cdecl *SetTextureColorMod)(Texture*,std::uint8_t,std::uint8_t,std::uint8_t);
     int (__cdecl *GetTextureScaleMode)(Texture*,int*);
     int (__cdecl *SetTextureScaleMode)(Texture*,int);
+    int (__cdecl *GetRendererInfo)(Renderer*,RendererInfo*);
     int (__cdecl *RenderCopy)(Renderer*,Texture*,const Rect*,const Rect*);
     Texture* (__cdecl *GetRenderTarget)(Renderer*);
     int (__cdecl *SetRenderTarget)(Renderer*,Texture*);
@@ -258,7 +266,36 @@ void __cdecl destroy_texture(Texture* texture) {
     textures.erase(texture);
     api.DestroyTexture(texture);
 }
+int copy_atlas_tile(Renderer* renderer,Texture* texture,const Rect* src,const Rect& dst) {
+    RendererInfo info;
+    const int status=api.GetRendererInfo(renderer,&info);
+    if(status!=0) return status;
+    float sx{},sy{};
+    api.RenderGetScale(renderer,&sx,&sy);
+    if(!(info.flags&renderer_software) || (sx==static_cast<int>(sx) && sy==static_cast<int>(sy)))
+        return api.RenderCopy(renderer,texture,src,&dst);
+
+    // SDL 2.30 SW_QueueCopy truncates the scaled origin and size separately.
+    // Keep its origin, but derive the far edge exactly as the next tile's
+    // origin, including on the last, partial row or column of a panel.
+    const int left=static_cast<int>(dst.x*sx),top=static_cast<int>(dst.y*sy);
+    const int right=static_cast<int>((dst.x+dst.w)*sx);
+    const int bottom=static_cast<int>((dst.y+dst.h)*sy);
+    const Rect pixels{left,top,right-left,bottom-top};
+    // RenderSetScale leaves the physical viewport and clip unchanged. Submit
+    // the original atlas region once, then restore the native drawing scale.
+    const int unit=api.RenderSetScale(renderer,1,1);
+    if(unit!=0) return unit;
+    const int copied=api.RenderCopy(renderer,texture,src,&pixels);
+    const int restored=api.RenderSetScale(renderer,sx,sy);
+    return copied!=0 ? copied : restored;
+}
 int __cdecl copy_texture(Renderer* renderer,Texture* texture,const Rect* src,const Rect* dst) {
+    // 114D20's three keycap pieces and 1166C0's panel tiles always supply
+    // explicit rectangles and use the original A1C2028 atlas in image pixels.
+    const auto site=static_cast<u32>(reinterpret_cast<std::uintptr_t>(__builtin_return_address(0))-base);
+    if(site==0x114FB6 || site==0x11501C || site==0x11508E || site==0x116802)
+        return copy_atlas_tile(renderer,texture,src,*dst);
     const auto* source_scale=scale(texture);
     if(!src || !source_scale) return api.RenderCopy(renderer,texture,src,dst);
     const Rect physical=scoped::physical_rect(*src,source_scale);
@@ -409,7 +446,8 @@ Status initialize(std::uintptr_t image_base,HMODULE sdl) {
     BIND(CreateTexture); BIND(CreateTextureFromSurface); BIND(DestroyTexture); BIND(QueryTexture);
     BIND(GetTextureBlendMode); BIND(SetTextureBlendMode); BIND(GetTextureAlphaMod); BIND(SetTextureAlphaMod);
     BIND(GetTextureColorMod); BIND(SetTextureColorMod); BIND(GetTextureScaleMode); BIND(SetTextureScaleMode);
-    BIND(RenderCopy); BIND(GetRenderTarget); BIND(SetRenderTarget); BIND(RenderGetScale); BIND(RenderSetScale);
+    BIND(GetRendererInfo); BIND(RenderCopy); BIND(GetRenderTarget); BIND(SetRenderTarget);
+    BIND(RenderGetScale); BIND(RenderSetScale);
     BIND(RenderGetViewport); BIND(RenderSetViewport); BIND(RenderGetClipRect); BIND(RenderSetClipRect); BIND(RenderIsClipEnabled);
 #undef BIND
 #define ENTRY(rva,id,name,bridge) Import{rva,id,address(reinterpret_cast<void*>(api.name)),address(reinterpret_cast<void*>(&bridge))}
