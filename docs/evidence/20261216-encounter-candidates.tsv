@@ -1,0 +1,29 @@
+entry_va	prototype_slot	native_description	mode_1	mode_2	mode_3
+0x005E5D30	605	Bear	3	2	3
+0x005E5D40	613	Wild boar	1	0	0
+0x005E5D50	614	Wild sow	1	0	0
+0x005E5D60	608	Lynx	2	3	3
+0x005E5D70	611	Wolf	2	1	2
+0x005E5D80	660	elk	5	4	1
+0x005E5D90	660	elk	5	4	1
+0x005E5DA0	604	Squirrel	9	9	9
+0x005E5DB0	600	Hare	7	6	7
+0x005E5DC0	601	Fox	6	5	5
+0x005E5DD0	622	Snake	2	3	1
+0x005E5DE0	623	Beaver	4	4	1
+0x005E5DF0	602	Glutton	2	1	3
+0x005E5E00	620	Forest reindeer	4	6	7
+0x005E5E10	628	Black grouse	8	6	6
+0x005E5E20	632	Capercaillie	6	6	6
+0x005E5E30	629	Swan	7	7	7
+0x005E5E40	630	Mallard	8	7	7
+0x005E5E50	631	Tufted duck	7	6	5
+0x005E5E60	612	Ermine	4	3	4
+0x005E5E70	625	Weasel	3	3	3
+0x005E5E80	627	Polecat	1	2	1
+0x005E5E90	626	Pine-marten	3	2	2
+0x005E5EA0	624	Badger	5	4	3
+0x005E5EB0	603	Arctic fox	2	0	5
+0x005E5EC0	510	Foreign trader	2	3	1
+0x005E5ED0	550	Wandering adventurer	3	3	2
+0x005E5EE0	540	Wandering hunter	3	1	3
