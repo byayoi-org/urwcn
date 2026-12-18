@@ -6,6 +6,7 @@
 #include <algorithm>
 #include <array>
 #include <cstring>
+#include <memory>
 #include <unordered_map>
 
 // 10BBE0 receives x/y in ECX/EDX and the native image surface on the stack;
@@ -177,6 +178,46 @@ void __cdecl free_surface(Surface* surface) {
     surface_sources.erase(surface);
     api.FreeSurface(surface);
 }
+// FC98F and 1144A0 sample logical cell centers. Independently stretching the
+// rounded image rectangle can put a one-pixel boundary between two samples.
+// Use the canvas edges on both axes, leaving all pixel transfers to SDL.
+int copy_armour_image(Surface* converted,const Rect& source,Surface* destination,
+                      const Rect& target,const Scale* density) {
+    const auto physical=scoped::physical_rect(target,density);
+    const auto& format=*converted->format;
+    std::unique_ptr<Surface,decltype(api.FreeSurface)> columns(
+        api.CreateRGBSurface(0,physical.w,source.h,format.bits,
+            format.rmask,format.gmask,format.bmask,format.amask),api.FreeSurface);
+    if(!columns) return -1;
+
+    // SDL has already expanded the colour key to alpha. Copy RGBA unchanged
+    // into the temporary surface, applying its blend only on the main canvas.
+    int blend{};
+    if(api.GetSurfaceBlendMode(converted,&blend)!=0 ||
+       api.SetSurfaceBlendMode(converted,0)!=0 ||
+       api.SetSurfaceBlendMode(columns.get(),blend)!=0) return -1;
+    for(int x=0;x<source.w;++x) {
+        const Rect from{source.x+x,source.y,1,source.h};
+        const auto column=scoped::physical_rect({target.x+x,target.y,1,target.h},density);
+        for(int dx=0;dx<column.w;++dx) {
+            Rect to{column.x-physical.x+dx,0,1,source.h};
+            const int result=api.UpperBlit(converted,&from,columns.get(),&to);
+            if(result!=0) return result;
+        }
+    }
+    // Use the same SDL blend for every row. The native comparison consumes
+    // the full packed word, including the unused byte of RGB888.
+    for(int y=0;y<source.h;++y) {
+        const Rect from{0,y,physical.w,1};
+        const auto row=scoped::physical_rect({target.x,target.y+y,target.w,1},density);
+        for(int dy=0;dy<row.h;++dy) {
+            Rect to{row.x,row.y+dy,row.w,1};
+            const int result=api.UpperBlit(columns.get(),&from,destination,&to);
+            if(result!=0) return result;
+        }
+    }
+    return 0;
+}
 int __cdecl blit(Surface* source,const Rect* src,Surface* destination,Rect* dst) {
     const auto caller_return=static_cast<u32>(
         reinterpret_cast<std::uintptr_t>(__builtin_return_address(0))-base);
@@ -185,7 +226,8 @@ int __cdecl blit(Surface* source,const Rect* src,Surface* destination,Rect* dst)
     if(status!=Status::ok) return -1;
     // The native caller owns clipping and the SDL destination update. Source
     // lifetime observation must not substitute a rectangle from Mod state.
-    const int result=scoped::blit(api,source,src,scale(source),destination,dst,scale(destination),false);
+    const auto copy=caller_return==0x112350 && drawing_armour_image()?copy_armour_image:nullptr;
+    const int result=scoped::blit(api,source,src,scale(source),destination,dst,scale(destination),false,copy);
     native_ui_cache_owners::after_blit(caller_return,source,destination,prepared,result);
     return result;
 }

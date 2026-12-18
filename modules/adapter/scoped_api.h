@@ -24,9 +24,13 @@ struct NativeSdl {
 // Rectangles are call-local values; these functions retain no resource/content.
 Rect physical_rect(const Rect&, const SurfaceScale*);
 Rect logical_rect(const Rect&, const SurfaceScale*);
+// An unscaled image call can require its converted palette image to follow
+// the same logical cells as a subsequent native read. Both rectangles are
+// already clipped. The destination is still in native logical coordinates.
+using IndexedCopy = int (*)(Surface*, const Rect&, Surface*, const Rect&, const SurfaceScale*);
 int blit(const NativeSdl&, Surface* src, const Rect* src_rect,
          const SurfaceScale* src_scale, Surface* dst, Rect* dst_rect,
-         const SurfaceScale* dst_scale, bool scaled);
+         const SurfaceScale* dst_scale, bool scaled, IndexedCopy indexed_copy=nullptr);
 int fill(const NativeSdl&, Surface* dst, const Rect* rect,
          const SurfaceScale* dst_scale, std::uint32_t color);
 }

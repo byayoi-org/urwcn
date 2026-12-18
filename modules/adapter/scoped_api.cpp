@@ -148,7 +148,7 @@ Rect logical_rect(const Rect& rect,const SurfaceScale* scale) {
 
 int blit(const NativeSdl& api,Surface* src,const Rect* src_rect,
          const SurfaceScale* src_scale,Surface* dst,Rect* dst_rect,
-         const SurfaceScale* dst_scale,bool scaled) {
+         const SurfaceScale* dst_scale,bool scaled,IndexedCopy indexed_copy) {
     const auto original=scaled?api.UpperBlitScaled:api.UpperBlit;
     if(!src_scale && !dst_scale)
         return original(src,src_rect,dst,dst_rect);
@@ -181,7 +181,9 @@ int blit(const NativeSdl& api,Surface* src,const Rect* src_rect,
     if(src->format->palette) {
         auto* converted=api.ConvertSurfaceFormat(src,render::rgba32,0);
         if(!converted) return -1;
-        const int result=api.UpperBlitScaled(converted,&physical_source,dst,&physical_target);
+        const int result=indexed_copy
+            ? indexed_copy(converted,physical_source,dst,clipped.target,dst_scale)
+            : api.UpperBlitScaled(converted,&physical_source,dst,&physical_target);
         api.FreeSurface(converted);
         return result;
     }

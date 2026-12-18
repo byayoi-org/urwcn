@@ -1,9 +1,13 @@
 // Windows 3.89.1 FC6E0 / FC8D0 own the armour coverage page.
-// Only synchronous native text inputs are borrowed; no page, positions,
-// pixels or redraw records are retained. See 20261204-armour-coverage-native.md.
+// Text inputs and image calls are scoped to the original calls. No page,
+// positions, pixels or redraw records are retained here.
 namespace windows_armour {
 enum Hook:u32 { frame=0x18E00,header,against,preview,header_fit,header_index,
-    text_first=0x18E10,button_first=0x18E20 };
+    text_first=0x18E10,button_first=0x18E20,image_first=0x18E30 };
+// FC687 always draws armour.png in the shared FC650 frame. Wounds (FDB13)
+// samples its skin at D7AA9. Coverage (FC732) draws two more layers before
+// sampling the outline at FC98F. All three copies need the same cell edges.
+constexpr u32 image_calls[]{0xFC687,0xFC936,0xFC94A};
 constexpr u32 text_calls[]{0xFC799,0xFC7E1,0xFC817,0xFC84B,0xFC8A5};
 constexpr u32 button_calls[]{0xFCA39,0xFCA4D,0xFCA61,0xFCA75,
     0xFCA89,0xFCAA0,0xFCAB7,0xFCACE};
@@ -114,21 +118,25 @@ void append_hooks(std::vector<HookSpec>& hooks) {
     hooks.push_back(call(preview,0xFCAE0,0x3CA90,0));
     hooks.push_back(inline_hook(header_fit,0xFCB7A,{0x2B,0xCA,0x83,0xF9,0x1A}));
     hooks.push_back(inline_hook(header_index,0xFCB81,{0x66,0xC7,0x45,0xA8,0x2E,0x2E,0x88,0x45,0xAA}));
+    for(u32 i=0;i<std::size(image_calls);++i)
+        hooks.push_back(call(image_first+i,image_calls[i],0x112980,1));
     for(u32 i=0;i<std::size(text_calls);++i)
         hooks.push_back(call(text_first+i,text_calls[i],0x10E5A0,3));
     for(u32 i=0;i<std::size(button_calls);++i)
         hooks.push_back(call(button_first+i,button_calls[i],0xCFAF0,2));
 }
 Status dispatch(const NativeEvent& e,DispatchResult& result,bool& handled) {
+    const bool image=e.id>=image_first && e.id<image_first+std::size(image_calls);
     const bool text=e.id>=text_first && e.id<text_first+std::size(text_calls);
     const bool button=e.id>=button_first && e.id<button_first+std::size(button_calls);
-    handled=(e.id>=frame && e.id<=header_index) || text || button;
+    handled=(e.id>=frame && e.id<=header_index) || image || text || button;
     if(!handled) return Status::ok;
     const bool native_owner=e.id==frame || e.id==header || e.id==preview || button;
     if(e.phase==NativePhase::after) {
         if(native_owner) native_component_binding::end_native_owner();
         return Status::ok;
     }
+    if(image) {begin(e,Scope::armour_image);return Status::ok;}
     if(e.id==header_fit) return fit_header(e,result);
     if(e.id==header_index) return index_header(result);
     if(native_owner) native_component_binding::begin_native_owner();
