@@ -285,8 +285,10 @@ Status dispatch(const NativeEvent& event,DispatchResult&,bool& handled) {
         return Status::ok;
     }
     if(event.id>=creature_leg_copy_first && event.id<=creature_leg_copy_fourth) {
+        // 4DC4D0 overwrites this same result with each selected LEG_INJURY
+        // value. 4AF42F uses the final one as a predicate after the pronoun.
         const auto* input=ptr<char>(event.frame->eax);
-        message_bind_copy(at<char>(0x5f5af30),input,message_source_bound(input));
+        message_bind_copy(at<char>(0x5f5af30),input,message_source_lookup("creature.leg-motion",input));
         return Status::ok;
     }
     if(event.id==creature_leg_result_copy || event.id==creature_pronoun_copy) {

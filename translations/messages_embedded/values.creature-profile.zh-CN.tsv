@@ -2,6 +2,17 @@ creature.profile.format	%s	%s
 creature.profile.format	<red>%s<black><br>	<red>%s<black><br>
 creature.profile.format	<red>%s<black>	<red>%s<black>
 creature.profile.format	%s,	%s，
+creature.profile.state	fallen	倒地
+creature.profile.state	unconscious	昏迷不醒
+creature.profile.state	aggressive	充满敌意
+creature.profile.state	escaping	正在逃跑
+creature.profile.state	sleeping	正在睡觉
+creature.profile.state	wounded	身上有伤
+creature.profile.state	seriously wounded	伤势严重
+creature.profile.state	grievously wounded	伤势危重
+creature.profile.join	,	、
+creature.profile.join	 and	且
+creature.profile.join	 	的
 creature.shield-position	on left side	在左侧
 creature.shield-position	in center	在中央
 creature.shield-position	high	举高
@@ -10,6 +21,10 @@ creature.leg-subject	You are	你
 creature.leg-subject	he is	他
 creature.leg-subject	she is	她
 creature.leg-subject	it is	它
+creature.leg-motion	walking lame	步履不稳
+creature.leg-motion	limping	走起路来一瘸一拐
+creature.leg-motion	crippled	腿脚残疾
+creature.leg-motion	unable to walk	无法行走
 creature.profile.markup	.	。
 creature.profile.markup	.<br>	。<br>
 creature.profile.markup	.<br><br>	。<br><br>

@@ -31763,6 +31763,10 @@ message.value.creature.debug.656e657267793a2025642f2564206f62737461636c653a25643
 message.value.creature.debug.68696e74613a20252e326620283d20252e326620726168616129	价格：%.2f（相当于%.2f货币）
 message.value.creature.debug.6c61756d613a202564206c7374617475733a2025643c62723e	群体：%d 群体状态：%d<br>
 message.value.creature.debug.72756f6b6176616c696f2023313a25752023323a25753c62723e	饮食 #1：%u #2：%u<br>
+message.value.creature.leg-motion.63726970706c6564	腿脚残疾
+message.value.creature.leg-motion.6c696d70696e67	走起路来一瘸一拐
+message.value.creature.leg-motion.756e61626c6520746f2077616c6b	无法行走
+message.value.creature.leg-motion.77616c6b696e67206c616d65	步履不稳
 message.value.creature.leg-subject.596f7520617265	你
 message.value.creature.leg-subject.6865206973	他
 message.value.creature.leg-subject.6974206973	它
@@ -31781,10 +31785,21 @@ message.value.creature.profile.format.2573	%s
 message.value.creature.profile.format.25732c	%s，
 message.value.creature.profile.format.3c7265643e25733c626c61636b3e	<red>%s<black>
 message.value.creature.profile.format.3c7265643e25733c626c61636b3e3c62723e	<red>%s<black><br>
+message.value.creature.profile.join.20	的
+message.value.creature.profile.join.20616e64	且
+message.value.creature.profile.join.2c	、
 message.value.creature.profile.markup.2e	。
 message.value.creature.profile.markup.2e3c62723e	。<br>
 message.value.creature.profile.markup.2e3c62723e3c62723e	。<br><br>
 message.value.creature.profile.markup.3c626c61636b3e2e	<black>。
+message.value.creature.profile.state.61676772657373697665	充满敌意
+message.value.creature.profile.state.6573636170696e67	正在逃跑
+message.value.creature.profile.state.66616c6c656e	倒地
+message.value.creature.profile.state.67726965766f75736c7920776f756e646564	伤势危重
+message.value.creature.profile.state.736572696f75736c7920776f756e646564	伤势严重
+message.value.creature.profile.state.736c656570696e67	正在睡觉
+message.value.creature.profile.state.756e636f6e7363696f7573	昏迷不醒
+message.value.creature.profile.state.776f756e646564	身上有伤
 message.value.creature.profile.ui.5468657265206973206d6f726520746f206c6561726e2061626f7574207468697320746f7069632e	有关这个主题，还有更多内容可了解。
 message.value.creature.shield-position.68696768	举高
 message.value.creature.shield-position.696e2063656e746572	在中央

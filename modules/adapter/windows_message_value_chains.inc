@@ -98,7 +98,12 @@ void selected_part(Pending& call,u32 site,const char* original) {
         } else if(site==0x40e5a)
             text=native_message_source::format(message_source_lookup("count","%u %s"),
                 {text.children[1],text.children[2]},{"%u","%s"});
-        else text=text.children[1];
+        else {
+            // 4AE2AB/4AE2D3/4AE2F4 pass "%s,". Detach the selected
+            // argument before assigning over the format that owns it.
+            auto state=std::move(text.children[1]);
+            text=std::move(state);
+        }
     }
     if(call.input=="normalized") call.text=join_text(call.text,text," ");
     else call.parts.push_back({std::move(text),comma});
@@ -109,13 +114,22 @@ void normalize_parts(Pending& call,u32 threshold) {
     std::size_t count=0,last=0,previous=0;
     for(std::size_t i=0;i<call.parts.size();++i) if(call.parts[i].comma) {previous=last;last=i;++count;}
     const bool craft=call.kind==Kind::craft;
+    const bool profile=windows_build::is_3891() && call.kind==Kind::profile;
     std::vector<MessageText> parts;
     for(std::size_t i=0;i<call.parts.size();++i) {
-        if(i && !craft) parts.push_back(native_message_source::original(" "));
+        // 4AE33A removes the final state comma before size/name. Keep the
+        // English word boundary in the source and use it as Chinese 的 only
+        // at that transition. A comma at the end of a name has no successor.
+        if(i && !craft) {
+            if(profile && count && i==last+1)
+                parts.push_back(message_source_lookup("creature.profile.join"," "));
+            else parts.push_back(native_message_source::original(" "));
+        }
         parts.push_back(call.parts[i].text);
         if(call.parts[i].comma && i!=last) {
             const bool last_join=count>=threshold && i==previous;
-            parts.push_back(list_separator(last_join ? (craft ? " and ":" and") : (craft ? ", ":",")));
+            if(profile) parts.push_back(message_source_lookup("creature.profile.join",last_join ? " and":","));
+            else parts.push_back(list_separator(last_join ? (craft ? " and ":" and") : (craft ? ", ":",")));
         }
     }
     call.text=native_message_source::concat(std::move(parts));call.parts.clear();
