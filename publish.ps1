@@ -53,6 +53,9 @@ foreach ($name in $Module) {
     Add-Candidate (Join-Path $BuildDirectory "out/$output") $relative
 }
 Add-Candidate (Join-Path $BuildDirectory 'out/build-hour.txt') 'metadata/build-hour.txt'
+if ($Module -contains 'render') {
+    Add-Candidate (Join-Path $BuildDirectory 'out/urwcn_config.default.ini') 'urwcn_config.default.ini'
+}
 if ($Module -contains 'catalog') {
     foreach ($file in Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'catalog') -File -Recurse) {
         $relative = 'catalog/' + [IO.Path]::GetRelativePath((Join-Path $PSScriptRoot 'catalog'),$file.FullName).Replace('\','/')
@@ -236,6 +239,11 @@ try {
     foreach ($file in $changes | Where-Object Relative -ne 'release.json') {
         New-Item -ItemType Directory -Path (Split-Path -Parent $file.Formal) -Force | Out-Null
         Copy-Item -LiteralPath $file.Stage -Destination $file.Formal
+    }
+    # Seed this installation without pinning personal settings in release.json.
+    $userConfig = Join-Path $formalRoot 'urwcn_config.ini'
+    if ($Module -contains 'render' -and !(Test-Path -LiteralPath $userConfig)) {
+        [IO.File]::Copy((Join-Path $PackageDirectory 'urwcn_config.default.ini'),$userConfig)
     }
     if ($targetLinux) {
         $launcherFile = Join-Path $PSScriptRoot $launcherName

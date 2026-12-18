@@ -1,4 +1,5 @@
 #pragma once
+#include "font_config.h"
 #include "render_api.h"
 #include "sdl_api.h"
 #include <array>
@@ -36,6 +37,7 @@ struct CalibratedFont {
 class FontEngine {
 public:
     Sdl api;
+    Status configure(const HostApi&);
     bool initialize(const std::string& repertoire);
     void shutdown();
     void density_changed(double);
@@ -48,6 +50,7 @@ private:
     static constexpr std::size_t max_fonts=8;
     static constexpr std::size_t max_texts_per_font=256;
     static constexpr std::size_t max_text_bytes_per_font=8*1024*1024;
+    FontConfig config_;
     std::string path_,reference_;
     std::vector<std::string> glyphs_;
     std::vector<std::unique_ptr<CalibratedFont>> fonts_;
@@ -55,6 +58,7 @@ private:
     bool baseline(Font*,const std::string&,int&);
     bool raw_coverage(CalibratedFont&,const std::string&,int,GlyphCoverage&);
     bool sample_glyph(CalibratedFont&,const std::string&,int&,int&,bool&);
+    bool select_size(CalibratedFont&,int size,bool fit_cell);
     CachedText* find_text(CalibratedFont&,const std::string&);
     void cache_text(CalibratedFont&,CachedText&&);
     bool text_width(CalibratedFont&,const std::string&,int&);

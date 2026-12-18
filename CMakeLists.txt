@@ -1,6 +1,8 @@
 cmake_minimum_required(VERSION 3.24)
 project(urwcn LANGUAGES CXX)
 set(URWCN_MODULE_SOURCE_ROOT "${CMAKE_CURRENT_SOURCE_DIR}" CACHE PATH "Root containing module sources and their sdk/platform includes")
+configure_file("${URWCN_MODULE_SOURCE_ROOT}/modules/render/urwcn_config.default.ini"
+               "${CMAKE_BINARY_DIR}/out/urwcn_config.default.ini" COPYONLY)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
   include(cmake/linux.cmake)
   return()

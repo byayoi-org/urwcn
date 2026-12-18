@@ -4,7 +4,6 @@
 #else
 #include <dlfcn.h>
 #include <openssl/evp.h>
-#include <cstdlib>
 #include <fstream>
 #endif
 #include <algorithm>
@@ -132,23 +131,20 @@ bool read_glyph_surface(Sdl& api,Surface* source,Image& result) {
     api.UnlockSurface(source); return true;
 }
 }
+Status FontEngine::configure(const HostApi& host) {
+    const auto status=config_.load(host);
+    if(status!=Status::ok) return status;
+    if(!sha256(config_.file.native(),identity_)) {
+        host.log(L"Cannot read the font selected by urwcn_config.ini");
+        return Status::failed;
+    }
+    const auto utf8=config_.file.u8string();
+    path_.assign(utf8.begin(),utf8.end());
+    return Status::ok;
+}
 bool FontEngine::initialize(const std::string& repertoire) {
     glyphs_.clear();
     if(!api.initialize()) return false;
-#if defined(_WIN32)
-    wchar_t directory[MAX_PATH]; if(!GetWindowsDirectoryW(directory,MAX_PATH)) return false;
-    // Proton installs Microsoft YaHei Bold as an individual TrueType face;
-    // native Windows uses the collection. Both select the confirmed face 0.
-    const bool wine=GetProcAddress(GetModuleHandleW(L"ntdll.dll"),"wine_get_version")!=nullptr;
-    const std::wstring file=std::wstring(directory)+
-        (wine ? L"\\Fonts\\msyhbd.ttf" : L"\\Fonts\\msyhbd.ttc");
-    if(!sha256(file,identity_)) return false;
-    const int length=WideCharToMultiByte(CP_UTF8,0,file.c_str(),-1,nullptr,0,nullptr,nullptr);
-    std::vector<char> path(length); WideCharToMultiByte(CP_UTF8,0,file.c_str(),-1,path.data(),length,nullptr,nullptr); path_=path.data();
-#else
-    path_=std::getenv("URWCN_FONT");
-    if(!sha256(path_,identity_)) return false;
-#endif
     reference_="国田永高汉翻译Agjpqy0123456789_|()[]，。！？：；、（）【】《》“”‘’·—…";
     for(int c=32;c<127;++c) reference_.push_back(static_cast<char>(c));
     reference_+=repertoire;
@@ -279,48 +275,70 @@ void FontEngine::density_changed(double density) {
         if((*i)->density!=1.0 && (*i)->density!=density) { api.CloseFont((*i)->font); i=fonts_.erase(i); } else ++i;
     }
 }
-CalibratedFont* FontEngine::font(double density,int line_height,int ink_height,int outline) {
-#if defined(__linux__)
-    constexpr long face=22; // Local SourceHanSans.ttc: Source Han Sans SC Heavy.
-#else
-    constexpr long face=0;
-#endif
-    const int physical_line=static_cast<int>(std::floor(line_height*density));
-    const int physical_ink=static_cast<int>(std::floor(ink_height*density));
-    if(physical_line<1 || physical_ink<1) return nullptr;
-    for(auto i=fonts_.begin();i!=fonts_.end();++i) {
-        const auto& f=*i;
-        if(f->density!=density || f->line_height!=line_height || f->ink_budget!=ink_height || f->outline!=outline) continue;
-        std::rotate(fonts_.begin(),i,i+1);
-        return fonts_.front().get();
-    }
-    const int border=outline?static_cast<int>(std::ceil(density)):0;
-    // Descending search returns the same maximum eligible candidate without
-    // assuming that hinted ink height is monotonic between point sizes.
-    for(int size=physical_line*2;size>=1;--size) {
-        auto f=std::make_unique<CalibratedFont>(); f->font=api.OpenFontIndex(path_.c_str(),size,face); if(!f->font) return nullptr;
-        api.SetFontStyle(f->font,0); api.SetFontHinting(f->font,0);
-        f->point=size; f->ascent=api.FontAscent(f->font); f->descent=api.FontDescent(f->font); f->height=api.FontHeight(f->font);
-        f->top=0; f->bottom=0; f->density=density; f->line_height=line_height; f->ink_budget=ink_height; f->outline=outline;
+bool FontEngine::select_size(CalibratedFont& f,int size,bool fit_cell) {
+    const int physical_line=static_cast<int>(std::floor(f.line_height*f.density));
+    const int physical_ink=static_cast<int>(std::floor(f.ink_budget*f.density));
+    if(physical_line<1 || physical_ink<1) return false;
+    const int border=f.outline?static_cast<int>(std::ceil(f.density)):0;
+    // Even a fixed em needs the full repertoire's baseline at its actual size.
+    // Only calibration searches downwards, since hinted ink is not monotonic.
+    for(;size>=1;--size) {
+        f.font=api.OpenFontIndex(path_.c_str(),size,config_.face);
+        if(!f.font) return false;
+        api.SetFontStyle(f.font,0); api.SetFontHinting(f.font,0);
         int top=0,bottom=0; bool first=true,fits=true;
         for(const auto& glyph:glyphs_) {
             int a{},b{}; bool ink{};
-            if(!sample_glyph(*f,glyph,a,b,ink)) { api.CloseFont(f->font); return nullptr; }
+            if(!sample_glyph(f,glyph,a,b,ink)) { api.CloseFont(f.font); return false; }
             if(!ink) continue;
             if(first) { top=a; bottom=b; first=false; } else { top=std::min(top,a); bottom=std::max(bottom,b); }
             // The ink budget describes one glyph, while the full repertoire
             // shares a baseline inside the native 8x10 foreground cell.
             // Native text calls apply their +/-1 outline outside that cell;
             // reserving it inside the cell unnecessarily shrinks foregrounds.
-            if(b-a>physical_ink || bottom-top>physical_line) { fits=false; break; }
+            if(fit_cell && (b-a>physical_ink || bottom-top>physical_line)) { fits=false; break; }
         }
-        if(first || !fits) { api.CloseFont(f->font); continue; }
-        f->top=top-border; f->bottom=bottom+border;
-        if(fonts_.size()==max_fonts) { api.CloseFont(fonts_.back()->font); fonts_.pop_back(); }
-        fonts_.insert(fonts_.begin(),std::move(f));
+        if(first || !fits) {
+            api.CloseFont(f.font);
+            if(!fit_cell) return false;
+            continue;
+        }
+        f.point=size; f.ascent=api.FontAscent(f.font); f.descent=api.FontDescent(f.font);
+        f.height=api.FontHeight(f.font); f.top=top-border; f.bottom=bottom+border;
+        return true;
+    }
+    return false;
+}
+CalibratedFont* FontEngine::font(double density,int line_height,int ink_height,int outline) {
+    for(auto i=fonts_.begin();i!=fonts_.end();++i) {
+        const auto& f=*i;
+        if(f->density!=density || f->line_height!=line_height || f->ink_budget!=ink_height || f->outline!=outline) continue;
+        std::rotate(fonts_.begin(),i,i+1);
         return fonts_.front().get();
     }
-    return nullptr;
+    auto f=std::make_unique<CalibratedFont>();
+    f->density=density; f->line_height=line_height; f->ink_budget=ink_height; f->outline=outline;
+    // render_request supplies the actual cleared height for both dimensions
+    // in F9910's condition frames. Their common envelope must stay inside it.
+    const bool bounded=line_height==ink_height;
+    const int search_limit=2*static_cast<int>(std::floor(line_height*density));
+    if(config_.pixels) {
+        const int fixed=static_cast<int>(std::lround(config_.pixels*density));
+        if(!select_size(*f,bounded ? std::min(fixed,search_limit) : fixed,bounded)) return nullptr;
+    } else {
+        if(!select_size(*f,search_limit,true)) return nullptr;
+        const int scaled=static_cast<int>(std::lround(f->point*config_.scale));
+        const int minimum=static_cast<int>(std::ceil(config_.min_pixels*density));
+        int adjusted=std::max(scaled,minimum);
+        if(bounded) adjusted=std::min(adjusted,f->point);
+        if(adjusted!=f->point) {
+            api.CloseFont(f->font);
+            if(!select_size(*f,adjusted,bounded)) return nullptr;
+        }
+    }
+    if(fonts_.size()==max_fonts) { api.CloseFont(fonts_.back()->font); fonts_.pop_back(); }
+    fonts_.insert(fonts_.begin(),std::move(f));
+    return fonts_.front().get();
 }
 bool FontEngine::measure(CalibratedFont& f,const std::string& text,double sx,Metrics& out) {
     int width{}; if(sx<=0 || !text_width(f,text,width)) return false;

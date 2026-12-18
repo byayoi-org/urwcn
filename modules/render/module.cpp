@@ -31,7 +31,7 @@ bool ready() {
 Status URWCN_CALL initialize(const HostApi* api) {
     if(!api || api->size!=sizeof(HostApi) || api->abi!=kHostAbi) return Status::invalid;
     host=api;
-    return Status::ok;
+    return fonts.configure(*api);
 }
 Status URWCN_CALL invoke(u32 operation,const void* input,u32 input_bytes,void* result,u32* result_bytes) {
     if(operation==kModuleDependenciesChanged) {

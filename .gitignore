@@ -6,6 +6,7 @@
 /*_launcher.exe
 /urwcn_launcher
 /urwcn_launcher.ini
+/urwcn_config.ini
 *.o
 *.obj
 *.dll

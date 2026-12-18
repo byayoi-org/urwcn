@@ -15,6 +15,8 @@ struct TextRequest {
     void* renderer;
     std::int32_t x,y;
     u32 color; // RGBA packed as R | G<<8 | B<<16 | A<<24, not native pixel bits.
+    // F9910 supplies the same cleared extent for both heights. This bounds
+    // the entire foreground even when the user specifies an enlarged em.
     std::int32_t native_line_height;
     std::int32_t ink_height;
     // Native centering may supply the original center rather than a rounded
