@@ -1293,7 +1293,7 @@
       "source": "A bird hunter? I've forgotten how was it.",
       "slots": "",
       "kind": "t",
-      "target": "猎鸟人？我已经忘了那是怎么回事。",
+      "target": "捕鸟人？我都忘了该怎么证明了。",
       "origins": [
         "005c1260:option"
       ]
@@ -2125,7 +2125,7 @@
       "source": "At least you have a memory of a bird.",
       "slots": "",
       "kind": "t",
-      "target": "至少你的记性倒真像一只鸟。",
+      "target": "你这记性倒是跟鸟儿差不多。",
       "origins": [
         "005c1260:response"
       ]
@@ -2881,7 +2881,7 @@
       "source": "Direct encounter is not an option now.",
       "slots": "",
       "kind": "t",
-      "target": "眼下没办法直接和他们正面交锋。",
+      "target": "眼下还不能跟那贼正面交锋。",
       "origins": [
         "005bfa70:response"
       ]
@@ -5119,7 +5119,7 @@
       "source": "I have met a few of both during my time, and I also know the means to deal with them both if need be.",
       "slots": "",
       "kind": "t",
-      "target": "这两种存在，我这些年都见过几个。必要时，我也知道该如何应付它们。",
+      "target": "鸟也好，贼也好，我这辈子都见过一些。真要对付起来，我也都有办法。",
       "origins": [
         "005c0f80"
       ]
@@ -5427,7 +5427,7 @@
       "source": "I only trap birds, and now I've given it up until the thief is revealed - but yes. Want to see it for yourself?",
       "slots": "",
       "kind": "t",
-      "target": "我只捕鸟。如今贼还没找出来，我已经停手了——不过，确实有。想亲自去看看吗？",
+      "target": "对，每次都被偷光了。我只捕鸟，眼下也停手了，等揪出那贼再说。你想亲眼看看吗？",
       "origins": [
         "005bf6b8:response"
       ]
@@ -8523,7 +8523,7 @@
       "source": "No. Not really.",
       "slots": "",
       "kind": "t",
-      "target": "不，不怎么是。",
+      "target": "没怎么捕过。",
       "origins": [
         "005bf0bc:option"
       ]
@@ -9047,7 +9047,7 @@
       "source": "Oh! Thank you. I'll try to be wise with it.",
       "slots": "",
       "kind": "t",
-      "target": "哦！谢谢。我会尽量明智地使用它。",
+      "target": "哦，谢谢！我会好好用的。",
       "origins": [
         "005c0e48:option"
       ]
@@ -9561,7 +9561,7 @@
       "source": "Only enough to be sure it's a two legged thief in question.",
       "slots": "",
       "kind": "t",
-      "target": "只够让我确定，那是个两条腿的贼。",
+      "target": "我只查到一点，偷鸟的贼是用两条腿走路的。",
       "origins": [
         "005bf5f8:response"
       ]
@@ -14307,7 +14307,7 @@
       "source": "You keep losing every prey from every trap, huh?",
       "slots": "",
       "kind": "t",
-      "target": "你每个陷阱里的猎物，都一直在丢，对吧？",
+      "target": "你是说，不管哪个陷阱，每次捕到的猎物都被偷光了？",
       "origins": [
         "005bf6b8:option"
       ]
@@ -17001,6 +17001,69 @@
       ]
     },
     {
+      "source": "I've found footprints and feathers by the triggered snares, but never any bloodscapes to indicate the birds being taken by animals. If you need to see it for yourself you can visit my last trapping site.It's the usual sight there, and it wasn't the first time at all. Now I don't have the nerve to continue trapping until the thief is revealed.",
+      "slots": "",
+      "kind": "t",
+      "target": "我在收紧的套索旁发现过脚印和羽毛，却从没见过血迹。要是野兽叼走了鸟，总该留下点血迹吧。你要是想亲眼看看，就去我上次下套的地方。那儿常是这副模样，早就不止一回了。这贼一天没找出来，我就一天不敢再下套。",
+      "origins": [
+        "005bf7d8",
+        "005bf8a8"
+      ]
+    },
+    {
+      "source": "My last trapping site lies {0} at {1}. I abandoned it right after discovering the theft and left the emptied snares and everything untouched.",
+      "slots": "gg",
+      "kind": "t",
+      "target": "我上次下套的地方{0}，就在{1}。一发现鸟被偷了，我就没再去那儿下套。那些空套索和旁的东西，我都原样留着，什么也没动。",
+      "origins": [
+        "005bfcfc",
+        "005bfd28"
+      ]
+    },
+    {
+      "source": "Our {0}, the {1} might know spells for the purpose, but it may be a different story to get him to speak.I'll lay low now and hope that you'll learn to do what it takes. Oh, and visit my last trapping site if you need to examine the traces of theft.",
+      "slots": "nC",
+      "kind": "t",
+      "target": "我们村的{1}{0}也许知道这样的咒语，可他肯不肯开口就难说了。我先不声张，盼着你能学会怎么做。对了，要想察看那贼留下的痕迹，就去我上次下套的地方。",
+      "origins": [
+        "005bb378",
+        "005c0360",
+        "005c03c0"
+      ]
+    },
+    {
+      "source": "It was {0} called {1} from the village {2}. He confessed and apologized but didn't say much more and left hastily. Sweaty he was, and looked like not having slept for days.",
+      "slots": "Cng",
+      "kind": "t",
+      "target": "是个叫{1}的{0}，他住的村子{2}。他认了错，也赔了不是，没再多说什么就匆匆走了。他满头大汗，看起来像是好几天没合眼了。",
+      "origins": [
+        "005a0398",
+        "005c0b68"
+      ]
+    },
+    {
+      "source": "I have this lucky {0} which I now want to give you. It's actually partial reason for my success with birds, but now I think my lucky catches also made people envious. I've had my share of this lucky charm and I hope it turns out to be a fine reward for you. Apply the paw when you desire luck with any attempt at all, but do so within reason as it will wear out in use.",
+      "slots": "i",
+      "kind": "t",
+      "target": "这只{0}能给我带来好运，现在我想把它送给你。我能捕到这么多鸟，也有它一份功劳。现在想来，我的好运也招人眼红了。这护身符已经帮了我不少忙，希望你喜欢这份谢礼。往后不管做什么，想讨个好彩头就用用这只爪子。不过可得省着点用，它会磨损的。",
+      "origins": [
+        "005c0ca4",
+        "005c0cd8",
+        "005c0d50",
+        "005c0db0"
+      ]
+    },
+    {
+      "source": "I'm no villain. I did it only out of envy. I only stole from {0} who is all too fortunate with his snares, whereas mine can remain empty for weeks on end. I have never had much luck with anything, so... But it's over now, and this is all I have to say about it.",
+      "slots": "n",
+      "kind": "t",
+      "target": "我不是坏人，只是一时眼红。我只偷过{0}捕到的鸟。他的套索回回都有收获，我的却能接连几个星期空着。我这人干什么都没什么运气，所以……算了，事情都过去了。我就说这么多。",
+      "origins": [
+        "005c1720",
+        "005c17c0"
+      ]
+    },
+    {
       "source": "{0} must have told you what kind of log it should be, right? {1}",
       "slots": "nt",
       "kind": "t",
@@ -17041,16 +17104,6 @@
       ]
     },
     {
-      "source": "I have this lucky {0} which I now want to give you. {1}",
-      "slots": "it",
-      "kind": "t",
-      "target": "我有这件能带来好运的{0}，现在想把它送给你。{1}",
-      "origins": [
-        "005c0ca4",
-        "native quest paragraph concatenation"
-      ]
-    },
-    {
       "source": "I surely want my {0} back if you care to go look for it. If you find my shelter, the {1} should be lying right beside it. {2}",
       "slots": "iit",
       "kind": "t",
@@ -17067,16 +17120,6 @@
       "target": "{0}是我们村的一位长者，我想这位长者也许能帮忙解除诅咒。{1}",
       "origins": [
         "005baab8",
-        "native quest paragraph concatenation"
-      ]
-    },
-    {
-      "source": "I'm no villain. I did it only out of envy. I only stole from {0} who is all too fortunate with his snares, whereas mine can remain empty for weeks on end. {1}",
-      "slots": "nt",
-      "kind": "t",
-      "target": "我不是恶人，只是一时嫉妒才这么做。我只偷了{0}的东西，他的套索陷阱总有收获，我的却能接连几周空空如也。{1}",
-      "origins": [
-        "005c1720",
         "native quest paragraph concatenation"
       ]
     },
@@ -17116,16 +17159,6 @@
       "target": "我的装备还留在庇护所，可我怕那只{0}仍在附近，不敢回去拿，便趁自己还清醒时离开了。{1}",
       "origins": [
         "005be4d8",
-        "native quest paragraph concatenation"
-      ]
-    },
-    {
-      "source": "My last trapping site lies {0} at {1}. {2}",
-      "slots": "ggt",
-      "kind": "t",
-      "target": "我上次设陷阱的地方在{1}，{0}。{2}",
-      "origins": [
-        "005bfcfc",
         "native quest paragraph concatenation"
       ]
     },

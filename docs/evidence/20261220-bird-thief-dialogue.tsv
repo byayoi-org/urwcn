@@ -1,0 +1,121 @@
+任务记录	TALKLINE	字段	写入或调用指令VA	原文VA或来源	原生控制	原命令	显示原文或展开句式	翻译域	中文	即时答复原文	即时答复中文
+委托人	0	正文	0054f415	005befc0			Now may I ask you, {0}, have you tried trapping birds around here lately?	conversation.form.t.p	{0}，我能问问，你最近有没有在这一带设陷阱捕鸟？	—	—
+委托人	0	选项1	0054f4a0	005bf018		TALKLINE 2	Yes, I have done some bird trapping here.	conversation.form	是的，我在这里设陷阱捕过鸟。	A-ha! See, I've been wondering how it goes with others. Do the birds seem to disappear from your snares too?	啊哈！我一直在想，别人的情况是不是也一样。你的套索陷阱里，鸟儿也会莫名消失吗？
+委托人	0	选项2	0054f4ae	005bf0bc		TALKLINE 1	No. Not really.	conversation.form	没怎么捕过。	Mmm.	嗯。
+委托人	0	选项3	0054f4ba	005bf0e0		TALKLINE 1	Might be, but not all that much.	conversation.form	也许有，但不算很多。	I see. I have also thought about giving up trapping once and for all.	明白了。我也曾想过彻底不再设陷阱。
+委托人	1	正文	0054f4e2	005bf158			Now is it because you don't think it's worth the trouble anymore? That the winged prey would disappear from your traps too, huh?	conversation.form	是不是你也觉得，已经不值得再费力设陷阱了？因为你捕到的鸟也会消失，对吧？	—	—
+委托人	1	选项1	0054f4f4	005bf1e0		TALKLINE 2	Your snares remain empty? Well, a fox might snatch a bird from a trap.	conversation.form	你的套索陷阱一直是空的？狐狸也可能从陷阱里叼走鸟。	Sure. And a raven could too. But it's not that.	当然。渡鸦也办得到。但这次不是。
+委托人	1	选项2	0054f507	005bf268		TALKLINE 3	No. It's just that this doesn't concern or interest me at all.	conversation.form	不是，只是这件事既不关我的事，也让我毫无兴趣。	Oh. That is unfortunate.	哦，真是不幸。
+委托人	1	选项3	0054f516	005bf2cc		TALKLINE 2	Now what exactly are you trying to say?	conversation.form	你到底想说什么？	Ahem.	咳。
+委托人	2	正文	0054f52e	005bf308	[info]		The thing is that there's a creature more cunning than a fox around here that keeps stealing birds - at least from my traps. And he walks on two feet.	conversation.form	这里有个比狐狸还狡猾的家伙，一直在偷鸟——至少偷了我陷阱里的鸟。而且，他是用两条腿走路的。	—	—
+委托人	2	选项1	0054f57e	005bf3a0		TALKLINE 5	Well, that's what you say, but I don't know.	conversation.form	你是这么说，可我并不知道。	I can assure my traps have been hit by a bird thief.	我敢肯定，有个偷鸟贼光顾了我的陷阱。
+委托人	2	选项2	0054f5aa	005bf410		TALKLINE 4	Now wait, you think there's a bird thief?	conversation.form	等等，你觉得有个偷鸟贼？	Yes. That's what I'm talking about.	是的。我说的就是这个。
+委托人	2	选项3	0054f5b7	005bf46c		TALKLINE 3	Bad for you.	conversation.form	那你可不走运。	Of course it is.	当然是。
+委托人	3	正文	0054f610	005bf498			I kind of hoped that you could have helped me with this matter.	conversation.form	我原本还希望你能帮我处理这件事。	—	—
+委托人	3	选项1	0054f65f	005bf4d8		TALKLINE 4	Oh, go on then. Tell me.	conversation.form	哦，那就接着说吧。告诉我。	So listen up now.	现在听好。
+委托人	3	选项2	0054f689	005bf510		REJECT	Sorry, but I'm not interested.	conversation.form	对不起，我没兴趣。	Very well. So be it.	好吧。就这么定了。
+委托人	4	正文	0054f5d4	005bf550			I have been trapping birds quite successfully for a long time but lately I started to find my snares emptied. Consistently. Somebody keeps stealing my winged prey.	conversation.form	很长一段时间，我捕鸟都很顺利。可最近套索陷阱却接连被掏空。有人一直在偷我捕到的鸟。	—	—
+委托人	4	选项1	0054f6d0	005bf5f8		TALKLINE 5	Have you investigated it further?	conversation.form	你进一步查过这件事了吗？	Only enough to be sure it's a two legged thief in question.	我只查到一点，偷鸟的贼是用两条腿走路的。
+委托人	4	选项2	0054f6e2	005bf668		TALKLINE 6	Who could this somebody be?	conversation.form	这个人可能是谁？	That is what I would like to find out.	这正是我想弄清的。
+委托人	4	选项3	0054f6f5	005bf6b8		TALKLINE 7	You keep losing every prey from every trap, huh?	conversation.form	你是说，不管哪个陷阱，每次捕到的猎物都被偷光了？	I only trap birds, and now I've given it up until the thief is revealed - but yes. Want to see it for yourself?	对，每次都被偷光了。我只捕鸟，眼下也停手了，等揪出那贼再说。你想亲眼看看吗？
+委托人	4	选项4	0054f706	005bf768	[confirmopt]	REJECT	I wish you better times in the future, but this is not my problem.	conversation.form	希望你以后能过得好些，不过这不关我的事。	Hmph. I thought you would have cared.	哼，我还以为你会在乎呢。
+委托人	5	正文	0054f72b	005bf7d8+005bf8a8	[once]		I've found footprints and feathers by the triggered snares, but never any bloodscapes to indicate the birds being taken by animals. If you need to see it for yourself you can visit my last trapping site.It's the usual sight there, and it wasn't the first time at all. Now I don't have the nerve to continue trapping until the thief is revealed.	conversation.form	我在收紧的套索旁发现过脚印和羽毛，却从没见过血迹。要是野兽叼走了鸟，总该留下点血迹吧。你要是想亲眼看看，就去我上次下套的地方。那儿常是这副模样，早就不止一回了。这贼一天没找出来，我就一天不敢再下套。	—	—
+委托人	5	选项1	0054f778	005bf938	[ifsaid 4] [summary]	TALKLINE 6	Any ideas who the thief might be?	conversation.form	你觉得小偷可能是谁？	No idea. Maybe one of us, maybe someone from neighbouring villages.	不知道。也许是我们自己人，也许是邻村的人。
+委托人	5	选项2	0054f7ad	005bf9c8		TALKLINE 7	Now where can I find that trapping site of yours?	conversation.form	到哪里能找到你设陷阱的那片地方？	It's not far.	不远。
+委托人	5	选项3	0054f7d6	005bfa18	[ifnsaid 4]	TALKLINE 4	I guess I have to believe what you say.	conversation.form	看来我只能相信你的话了。	Good. I am not making this up.	好。我说的可不是编出来的。
+委托人	5	选项4	0054f7f4	005bfa70		TALKLINE 8	Couldn't you just set an ambush for the thief?	conversation.form	你为什么不干脆给小偷设个埋伏？	Direct encounter is not an option now.	眼下还不能跟那贼正面交锋。
+委托人	6	正文	0054f858	005bfad8	[summary] [introduce]		I don't suspect anyone specifically, but I certainly want the thief to be revealed in a righteous manner. But if I go asking around I fear it might cause bad blood among the neighbourhood.	conversation.form	我并没有明确怀疑谁，但我一定要用公正的办法揪出那个贼。可要是自己四处打听，又怕伤了邻里和气。	—	—
+委托人	6	选项1	0054f876	005bfbb0	[summary]	TALKLINE 10	I understand. But what can you do?	conversation.form	我明白。可你能做什么呢？	There's a way, but it's a bit complicated.	有办法，不过有些复杂。
+委托人	6	选项2	0054f8b3	005bfc10		TALKLINE 8	What do you mean by righteous manner?	conversation.form	你说的公正办法，是什么意思？	In this case it comes down to relying on designated spells.	这种时候，就得借助专门的咒语。
+委托人	6	选项3	0054f8d2	005bfc80	[confirmopt]	REJECT	Sounds troublesome. I can do nothing but wish you good luck.	conversation.form	听起来很棘手。我帮不上忙，只能祝你好运。	Luck, huh? It doesn't help me now, but thanks anyway.	好运，是吗？这可帮不了眼下的我，不过还是谢谢你。
+委托人	7	正文	0054f916	005bfcfc+005bfd28	[area] [info] [once] [keep options]		My last trapping site lies {0} at {1}. I abandoned it right after discovering the theft and left the emptied snares and everything untouched.	conversation.form.t.gg	我上次下套的地方{0}，就在{1}。一发现鸟被偷了，我就没再去那儿下套。那些空套索和旁的东西，我都原样留着，什么也没动。	—	—
+委托人	8	正文	0054f97d	005bfdb8	[keep options] [once]		Stealing somebody's catch is a serious offense and I don't want anybody to get needlessly hurt, nor falsely accused. And...should this thief know harmful witchcraft he might cast hardship on you from a distance.	conversation.form	偷走别人的猎获，是很严重的罪行。我不愿有人无谓地受伤，也不愿有人受到诬告。而且……要是那个贼懂得害人的巫术，他可能隔空给你降下灾祸。	—	—
+委托人	10	正文	0054f9b5	005bfea8	[summary]		There are spells for revealing bird thieves, you know. And old bird hunters around here must know some of those. But it is awkward for me to approach my fellow villagers in this matter, especially as I don't know who the thief might be.	conversation.form	有咒语能揭穿偷鸟贼，你知道吗？这里的老捕鸟人一定懂一些。可这事我不便直接向同村人打听，尤其现在还不知道贼是谁。	—	—
+委托人	10	选项1	0054f9d2	005bff98	[summary]	TALKLINE 11	Spells you say?	conversation.form	你说，咒语？	Mmm.	嗯。
+委托人	10	选项2	0054fa10	005bffbc		TALKLINE 8	Blah. I would rather set an ambush for the thief.	conversation.form	哼，我倒宁愿设个埋伏，等那个小偷。	—	—
+委托人	10	选项3	0054fa8d	005bfffc	[confirmopt]	REJECT	Maybe so, but this doesn't concern me.	conversation.form	也许吧，可这不关我的事。	Begone then.	那就走吧。
+委托人	11	正文	0054fae3	005c0048	[info] [summary]		I've heard about spells to make bird thieves confess. I just fear it would draw too much attention if I go asking instructions, or performing spells, on my own. This needs to be judged by a spell - if there only was a fair {0} to do it on my behalf.	conversation.form.t.c	我听说过让偷鸟贼认罪的咒语，只是担心自己去打听或施法会太引人注意。这事需要由咒语来裁断，要是有个公正的{0}肯替我做就好了。	—	—
+委托人	11	选项1	0054fb1c	005c0148	[summary]	TALKLINE 15	Then let me help you.	conversation.form	那就让我来帮你。	That would be a noble deed! I already do have a hunch about who you could talk to.	那会是件高尚的事！你该找谁谈谈，我已经有些头绪了。
+委托人	11	选项2	0054fb42	005c01c0	[summary]	TALKLINE 14	I might try to help you...but would you compensate my efforts somehow?	conversation.form	我可以试着帮你……不过，你会给我些报酬吗？	I would like to, but I need to think about the way to do so.	我愿意，不过得想想该怎么做。
+委托人	11	选项3	0054fb66	005c0250	[confirmopt]	REJECT	Sounds complicated. I can do nothing but wish you good luck.	conversation.form	听起来很复杂。我帮不上忙，只能祝你好运。	So be it, but I'm afraid this can't be solved with luck.	也好，不过我怕这事不是靠运气就能解决的。
+委托人	14	正文	0054fb8c	005c02d0	[keep options]		I don't have wealth to offer, but I ask you to trust that I'll find a little something precious to give you if you help me and things work out.	conversation.form	我拿不出丰厚的报酬，但请你相信，只要你帮我，事情又能顺利解决，我一定找一件珍贵的小东西送给你。	—	—
+委托人	15	正文	0054fbd4	005bb378+005c0360+005c03c0	[summary] [info] [accept] [opensq:0]		Our {0}, the {1} might know spells for the purpose, but it may be a different story to get him to speak.I'll lay low now and hope that you'll learn to do what it takes. Oh, and visit my last trapping site if you need to examine the traces of theft.	conversation.form.t.nC	我们村的{1}{0}也许知道这样的咒语，可他肯不肯开口就难说了。我先不声张，盼着你能学会怎么做。对了，要想察看那贼留下的痕迹，就去我上次下套的地方。	—	—
+委托人	15	选项1	0054fc35	005c0480	[summary] [ifnsaid 7]	TALKLINE 7	Your last trapping site?	conversation.form	你上次设陷阱的地方？	It's the usual sight there, and it wasn't the first time at all.	那里的情形常常如此，早就不是第一次了。
+委托人	15	选项2	0054fc6b	005c0500	[summary] [ifsaid 7]	EXIT	Very well. I will do my best.	conversation.form	很好。我会尽力。	I can't thank you enough. Good luck, and let me know how it goes.	真不知道该怎样谢你。祝你好运，有消息就告诉我。
+委托人	18	正文	0054fca2	005c0590			I guess the bird thief case isn't solved yet, or let me know if you've figured out something.	conversation.form	看来偷鸟贼的事还没有解决。你要是发现了什么，记得告诉我。	—	—
+委托人	18	选项1	0054fcdb	005c05f0	[ifnheard %d.15] [ask summary]	TALKLINE 11	Umm...what bird thief?	conversation.form	嗯……什么偷鸟贼？	The one who has been snatching birds from my snares. Remember?	就是那个从我套索陷阱里偷鸟的人。记得吗？
+委托人	18	选项2	0054fd08	005c0678	[ifheard %d.15]	TALKLINE 19	{0} did tell me how to make a bird thief confess.	conversation.form.t.n	{0}确实告诉了我让偷鸟贼认罪的方法。	That is excellent news!	这真是天大的好消息！
+委托人	18	选项3	0054fd40	005c06e0	[ifnheard %d.15]	EXIT	I'm still working to get it solved.	conversation.form	我还在设法解决这件事。	Okay. Good.	好。很好。
+委托人	18	选项4	0054fd85	005c0730	[confirmopt]	REJECT	I'm sorry, but I can't do it.	conversation.form	对不起，我做不了。	That is unfortunate, but it was nice that you cared to listen to my troubles.	真遗憾，不过谢谢你愿意听我诉苦。
+委托人	19	正文	0054fdcc	005c07a4			Have you performed the spell yet?	conversation.form	你已经施过那道咒语了吗？	—	—
+委托人	19	选项1	0054fe10	005c07c8		TALKLINE 20	Yes, have I performed the spell.	conversation.form	是的，我已经施过那个咒语。	—	—
+委托人	19	选项2	0054fdc0	005c07f8		EXIT	No. Not yet.	conversation.form	没有，还没有。	Oh, I shall keep waiting then - and trust that you get it done sooner or later.	哦，那我就继续等着，相信你迟早能办妥。
+委托人	20	正文	0054fe4f	005c0860	[pending:TALKLINE 21]		I guess now we just have to wait for the results. Whoever the thief might be I'm under impression he should now come to me and confess. Maybe after few days we'll know who it was, so let's wait and talk again after a while.	conversation.form	我想现在只须等结果了。不论那个贼是谁，按理说他现在应该来找我坦白了。也许过几天就能知道是谁，我们等一等，过些时候再谈。	—	—
+委托人	20	选项1	0054fe85	005c0958		EXIT	Alright. Let's do like that.	conversation.form	好，就这么办吧。	Good. Talk to you again then.	好，回头再谈。
+委托人	21	正文	0054fe80	005c0998			We still have to wait, {0}. I have no news about the thief.	conversation.form.t.p	{0}，我们还得等。我还没有那个贼的消息。	—	—
+委托人	21	选项1	0054fed3	005c09e0		EXIT	So we'll wait and hope that the thief eventually comes forward.	conversation.form	那我们就等着，希望那个贼最终会自己站出来。	Let's do like that. Maybe we'll be wiser tomorrow.	就这么办吧。也许明天就能想明白些。
+委托人	25	正文	0054feeb	005c0a58	[cant cancel] [befriend]		You know what, {0}, it did happen! The thief came to visit me and confessed it all. Whatever you did, it worked!	conversation.form.t.p	{0}，你知道吗，真的应验了！那个贼来找我，把一切都坦白了。不管你做了什么，确实奏效了！	—	—
+委托人	25	选项1	0054ff1e	005c0af0		TALKLINE 27	Oh! Now who was it, and what did he say?	conversation.form	哦！那人是谁？他说了什么？	This thief wasn't our own people, but one of our neighbours.	那个贼不是我们自己人，而是邻村的一个人。
+委托人	27	正文	0054ff2b	005a0398+005c0b68	[info] [cant cancel] [completed] [opensq:1]		It was {0} called {1} from the village {2}. He confessed and apologized but didn't say much more and left hastily. Sweaty he was, and looked like not having slept for days.	conversation.form.t.Cng	是个叫{1}的{0}，他住的村子{2}。他认了错，也赔了不是，没再多说什么就匆匆走了。他满头大汗，看起来像是好几天没合眼了。	—	—
+委托人	27	选项1	0054ff56	005c0c38		TALKLINE 28	Very good! I guess my work is done here.	conversation.form	很好！看来我在这里的事办完了。	Yes, and I've made up my mind about how to thank you.	是的。我已经想好该如何谢你了。
+委托人	28	正文	0054ff9e	005c0ca4+005c0cd8+005c0d50+005c0db0	[info] [cant cancel] [claim reward]		I have this lucky {0} which I now want to give you. It's actually partial reason for my success with birds, but now I think my lucky catches also made people envious. I've had my share of this lucky charm and I hope it turns out to be a fine reward for you. Apply the paw when you desire luck with any attempt at all, but do so within reason as it will wear out in use.	conversation.form.t.i	这只{0}能给我带来好运，现在我想把它送给你。我能捕到这么多鸟，也有它一份功劳。现在想来，我的好运也招人眼红了。这护身符已经帮了我不少忙，希望你喜欢这份谢礼。往后不管做什么，想讨个好彩头就用用这只爪子。不过可得省着点用，它会磨损的。	—	—
+委托人	28	选项1	0055002f	005c0e48		EXIT	Oh! Thank you. I'll try to be wise with it.	conversation.form	哦，谢谢！我会好好用的。	Mmm. Take care now, and thank you once again.	嗯。保重，再次谢谢你。
+传授者	入口	选项1	00550028	005c0ea8		TALKLINE 0	Erm..I seek advice about..umm..certain spells..	conversation.form	嗯……我想请教……某些咒语的事……	—	—
+传授者	0	正文	0055008d	005c0ee8			You may have come to the right man. Speak up, {0}, what is it?	conversation.form.t.p	你可能找对人了。{0}，说吧，什么事？	—	—
+传授者	0	选项1	0055012c	005c0f38		TALKLINE 1	Well, it's about birds..and thieves...in general.	conversation.form	是关于鸟……还有贼……大致是这些。	Mmm.	嗯。
+传授者	1	正文	005500ab	005c0f80			I have met a few of both during my time, and I also know the means to deal with them both if need be.	conversation.form	鸟也好，贼也好，我这辈子都见过一些。真要对付起来，我也都有办法。	—	—
+传授者	1	选项1	00550172	005c0fe8		TALKLINE 3	If there was say a bird thief, are there spells to reveal him?	conversation.form	比方说有个偷鸟贼，有没有能揭穿他的咒语？	There are spells to put heat on the thief until he reveals himself. That's how it goes, but those means are not for everyone to learn.	有些咒语能让贼浑身发热，直到他自己坦白。办法就是这样，可不是谁都能学的。
+传授者	3	正文	00550184	005c10c0	[info] [fetch] [fetchtip] [pending:TALKLINE 4]		I speak of it only with bird hunters. If you need to know then prove yourself worthy. Go hunt a bird, bring it to me and then we'll talk.	conversation.form	我只和捕鸟人谈这件事。你若想知道，就先证明自己配得上。去猎一只鸟，带来给我，然后我们再谈。	—	—
+传授者	3	选项1	005501d5	005c1180		EXIT	Umm..you want me to bring you a whole bird?	conversation.form	嗯……你要我给你带一整只鸟来？	The whole bird, and nothing but the bird. Anything you can catch, with the feathers and all.	一整只鸟，别的都不要。你能捕到什么鸟都行，要连羽毛一起，完完整整的。
+传授者	4	正文	005501f9	005c1210	[pending:TALKLINE 4]		Go ahead, {0} and prove to be a bird hunter.	conversation.form.t.p	{0}，去吧，证明自己是个猎鸟人。	—	—
+传授者	4	选项1	00550218	005c1260		TALKLINE 3	A bird hunter? I've forgotten how was it.	conversation.form	捕鸟人？我都忘了该怎么证明了。	At least you have a memory of a bird.	你这记性倒是跟鸟儿差不多。
+传授者	25	正文	00550278	005c12c0			Look at that, you brought me a bird! Seems like you are a bird hunter of a sort, {0}.	conversation.form.t.p	瞧，你给我带来了一只鸟！{0}，看来你也算个捕鸟人了。	—	—
+传授者	25	选项1	00550298	005c1328		TALKLINE 15	I did what you asked, now how about that spell?	conversation.form	你托付的事我办好了，现在该教我那个咒语了吧？	Ah, the spell! Indeed.	啊，那道咒语！没错。
+传授者	15	正文	005502b1	004e7f90(160,0)	[info] [close]		Bird thief will come confess if you take three feathers that have remained from the stolen bird and throw them into heated sauna stove after the fire has burnt out. You can also throw the feathers into remains of burnt-out fire which was made on base rock.	conversation.form	取三根被偷走的鸟留下的羽毛，等桑拿炉的火熄灭后，扔进仍然滚烫的炉子里，偷鸟贼就会前来认罪。也可以把羽毛扔进岩床上燃尽的火堆余烬中。	—	—
+传授者	15	选项1	005502e9	005c1390		EXIT	Thank you. I'm grateful for this advice.	conversation.form	谢谢。多谢你的忠告。	Well, that's how it goes. Take care.	事情就是这样。保重。
+偷鸟贼	入口	选项1	0055034a	005c13e8		TALKLINE 0	It must be you who kept stealing birds around here some time ago.	conversation.form	前些时候一直在这里偷鸟的，一定就是你。	—	—
+偷鸟贼	0	正文	00550392	005c1438			Apparently the word has spread. Well, I have confessed it already and I can confess it again. But what's it to you anyway?	conversation.form	看来消息传开了。好吧，我已经承认过，也可以再承认一次。不过，这和你有什么关系？	—	—
+偷鸟贼	0	选项1	005503a6	005c14b4		TALKLINE 1	Well, I'm just wondering what urged you to confess.	conversation.form	我只是想知道，是什么让你决定坦白。	—	—
+偷鸟贼	0	选项2	005503b5	005c14f4		TALKLINE 2	Well, it was actually I who revealed you.	conversation.form	其实，是我让你现了原形。	—	—
+偷鸟贼	1	正文	005503d4	005c1530			I guess somebody made a spell. I got burning hot, kept sweating all day long and could barely sleep at all. After few days of suffering I just had to go and confess, and after that my condition relieved.	conversation.form	我想是有人施了咒。我浑身滚烫，整天冒汗，几乎睡不了觉。熬了几天，实在受不了，只好去坦白；之后症状就减轻了。	—	—
+偷鸟贼	1	选项1	00550401	005c15fc		TALKLINE 2	Somebody indeed made a spell. It was me.	conversation.form	确实有人施了咒。那个人就是我。	—	—
+偷鸟贼	1	选项2	00550423	005c1630		TALKLINE 3	You got what you deserved. Stealing somebody's catch is outrageous.	conversation.form	你是罪有应得。偷别人的猎获，简直无耻。	—	—
+偷鸟贼	2	正文	00550449	005c1680	[befoe] [close] [cant cancel]		You! You made me burn! Get away from my sight!	conversation.form	是你！你让我浑身烧得难受！从我眼前消失！	—	—
+偷鸟贼	2	选项1	005504b6	005c16d0		SHUT UP	It served you right, thief.	conversation.form	活该，贼！	Go!	去吧！
+偷鸟贼	2	选项2	0055050f	005c16f8		SHUT UP	It had to be done.	conversation.form	这事必须有人做。	Hmpf.	哼。
+偷鸟贼	3	正文	00550516	005c1720+005c17c0	[pending:silence] [fetch]		I'm no villain. I did it only out of envy. I only stole from {0} who is all too fortunate with his snares, whereas mine can remain empty for weeks on end. I have never had much luck with anything, so... But it's over now, and this is all I have to say about it.	conversation.form.t.n	我不是坏人，只是一时眼红。我只偷过{0}捕到的鸟。他的套索回回都有收获，我的却能接连几个星期空着。我这人干什么都没什么运气，所以……算了，事情都过去了。我就说这么多。	—	—
+偷鸟贼	3	选项1	005505a5	005c1848		EXIT	All right.	conversation.form	好吧。	Fine.	好吧。
+偷鸟贼	25	正文	005505df	005c1860	[cant cancel] [completed] [befriend]		You are handing your hare's paw to me? I know what it is. A lucky charm surely suits me, but this is all too kind.	conversation.form	你要把自己的野兔脚给我？我知道这是什么。带来好运的护身符确实适合我，可你实在太慷慨了。	—	—
+偷鸟贼	25	选项1	00550652	005c18d4		TALKLINE 15	Well, I thought you might need it more than I do.	conversation.form	我想，你可能比我更需要它。	—	—
+偷鸟贼	15	正文	00550610	005c1918	[cant cancel] [claim reward] [info]		I can't accept your precious gift unless I can give you something in return. I have this little valuable which is now yours to keep.	conversation.form	这么贵重的礼物，我不能白收。我有一件小小的珍宝，现在归你了。	—	—
+偷鸟贼	15	选项1	005506ac	005c19c8		EXIT	I guess all is well then.	conversation.form	那看来一切都好。	Oh, indeed. Thank you, and farewell, you kind soul.	哦，确实。谢谢你，善良的人，愿你一路平安。
+主线		标题	0054f45c	005befb0			Bird thief	conversation.form	偷鸟贼	—	—
+主线		地图	0054f216	005bef80			Trapping site from where the birds were stolen	conversation.form	鸟被偷走的陷阱地点	—	—
+共用		交付选项	0053905a	005b2c20			"I have something for you..."	conversation.form	"我有东西要给你……"	—	—
+共用		领奖动作	005395be	005b2d94			gives you {0}.	conversation.form.t.i	给了你{0}。	—	—
+共用		自我介绍	00539854	005b16e8			I'm {0}.	conversation.form.t.n	我是{0}。	—	—
+共用		自我介绍	00539854	005b16d8			They call me {0}.	conversation.form.t.n	大家叫我{0}。	—	—
+共用		自我介绍	00539854	005b16cc			My name is {0}.	conversation.form.t.n	我的名字是{0}。	—	—
+共用		自我介绍	00539854	005b16c0			I am called {0}.	conversation.form.t.n	我叫{0}。	—	—
+共用		自我介绍	00539854	005b16b0			I'm known as {0}.	conversation.form.t.n	别人叫我{0}。	—	—
+共用		自我介绍引句	0053ac0d	005b3488			Oh, and let me introduce myself.	conversation.form	哦，让我也自我介绍一下。	—	—
+共用		调试选项	0053afd8	005b3538			DEBUG COMPLETE QUEST	conversation.form	调试：完成任务	—	—
+共用		调试选项	0053afea	005b3560			DEBUG ACCEPT QUESTS	conversation.form	调试：接受任务	—	—
+共用		调试选项	0053affc	005b3588			DEBUG OPEN SIDEQUESTS	conversation.form	调试：开启支线任务	—	—
+共用		调试选项	0053b1ac	005b3628			FLAGS TO 1	conversation.form	将标志设为1	—	—
+共用		调试选项	0053b1be	005b3644			FLAGS TO 2	conversation.form	将标志设为2	—	—
+共用		附近交付物	0053b22b	005b35b8			Could it be that the {0} I see over there is for me? If so, would you pick it up and deliver...	conversation.form.t.i	那边那件{0}难道是带给我的？如果是，能不能请你捡起来交给我……	—	—
+共用		调试接取	0053b344	005b3678			Quest accepted.	conversation.form	已接受任务。	—	—
+共用		物品不符	0053b475	005b36a4			Umm, that is not what I want right now.	conversation.form	嗯，这不是我现在想要的东西。	—	—
+共用		通用重量未足	0053b537	005b36cc			Good! But this is not all I want.	conversation.form	好！不过我要的还没齐。	—	—
+共用		通用数量未足	0053b5a7	005b36f0			Good! And then {0} more and it's all done...	conversation.form.t.v	好！再来{0}个就齐了……	—	—
+共用		通用赠送选项	0053b6b1	005b371c			"I will give you what need. Here..."	conversation.form	"你需要的东西，我给你。来……"	—	—
+共用		通用赠送选项	0053b6c3	005b3768			"Forget about it. I've changed my mind."	conversation.form	"算了，我改主意了。"	—	—
+共用		通用赠送选项	0053b6d6	005b3744			"So take this..."	conversation.form	"那就收下这个……"	—	—
+共用		通用赠送选项	0053b6e8	005b37a4			"Nah, I've changed my mind. Now give my items back."	conversation.form	"不，我改主意了。把我的东西还给我。"	—	—
+共用		交付单件	0053b86d	005b3800			"I want you to have this {0}."	conversation.form.t.i	"我想把这件{0}送给你。"	—	—
+共用		交付多件	0053b86d	005b3820			"Here, take these {0}."	conversation.form.t.i	"来，收下这些{0}。"	—	—
+共用		结束交谈动作	0053fe38	005b53e8			shuts up.	conversation.form	不再说话了。	—	—
+共用		重复上句	0053feaa	005b5420			So... 	conversation.form	那么……	—	—
+共用		反悔确认	00542a8e	005b6260			Oh? Could you repeat that if you really mean it.	conversation.form	哦？你要是认真的，就再说一遍。	—	—
+共用		撤回选项	00542aa4	005b6294			"Oops, no, I didn't mean that."	conversation.form	"哎呀，不，我不是那个意思。"	—	—

@@ -185,6 +185,18 @@ bool parse_uncached(const std::string& input,char kind,Text& output,bool quest_t
             output=native_message_source::lookup(TextComponent::message_value,input,form->domain);return true;
         }
     }
+    // 538FAD quotes the entire quest option. 542876 echoes the same label.
+    // Match its authored sentence before 53A30D's quoted name + ", huh?".
+    if(kind=='t' && input.size()>2 && input.front()=='"' && input.back()=='"') {
+        const auto quoted=data.literals.find(input.substr(1,input.size()-2));
+        if(quoted!=data.literals.end()) {
+            for(const auto* form:quoted->second) if(form->kind=='t') {
+                output=native_message_source::format(message_source_lookup("conversation.form.t.t","\"{0}\""),
+                    {native_message_source::lookup(TextComponent::message_value,form->source,form->domain)},{"{0}"});
+                return true;
+            }
+        }
+    }
     const auto word=data.words.find(input);
     if(word!=data.words.end()) {
         for(const auto* lexeme:word->second) {
