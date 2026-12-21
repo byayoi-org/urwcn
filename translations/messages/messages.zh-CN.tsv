@@ -414,7 +414,7 @@ urw_combat.txt	818	333	.TWO-HANDED_PENALTY.	!It's [HANDMODE_PEN:<var>] to use yo
 urw_combat.txt	830	334	.HITOPT_DEATHBLOW.	A deathblow is possible. You try to execute a carefully aimed strike to finish this unconscious victim.	可以施以致命一击。你仔细瞄准，试图一击了结这个昏迷的目标。
 urw_combat.txt	835	335	.HITOPT_BUTCHERING.	Butchering is possible. You try to execute a carefully aimed butchering blow to quickly stun or kill this leashed creature.	可以进行宰杀。你仔细瞄准，试图以宰杀的一击迅速击昏或杀死这只拴住的生物。
 urw_defs.txt	8	1	.COMP_CONTROL.	[PARTY:party member]	[PARTY:队伍成员]
-urw_defs.txt	9	2	.COMP_CONTROL.	[LEASHED:leashed]	[LEASHED:牵绳拴着]
+urw_defs.txt	9	2	.COMP_CONTROL.	[LEASHED:leashed]	[LEASHED:已拴上牵绳]
 urw_defs.txt	10	3	.COMP_CONTROL.	[TIED:tied in place]	[TIED:拴在原地]
 urw_defs.txt	11	4	.COMP_CONTROL.	[PARTNER:partner]	[PARTNER:伙伴]
 urw_defs.txt	14	5	.SLEEPING.	Sleeping	睡眠中

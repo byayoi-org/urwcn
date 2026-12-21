@@ -3797,7 +3797,7 @@
       "selector": "LEASHED",
       "kind": "branch",
       "source": "leashed",
-      "target": "牵绳拴着"
+      "target": "已拴上牵绳"
     },
     {
       "file": "urw_defs.txt",

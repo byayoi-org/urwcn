@@ -1,4 +1,5 @@
 creature.profile.format	%s	%s
+creature.profile.format	%s called %s	%s“%s”
 creature.profile.format	<red>%s<black><br>	<red>%s<black><br>
 creature.profile.format	<red>%s<black>	<red>%s<black>
 creature.profile.format	%s,	%s，

@@ -201,6 +201,11 @@ Status dispatch_windows_creation(const NativeEvent& e,DispatchResult& result,boo
             std::strcmp(ptr<char>(e.arguments[1]),"A.TUTORIAL GAME COURSE")==0 ? "name.tutorial" : "name.wild",
             e.arguments[1],CreationKind::button);
     case creation_word_space:
+        // 4AE3B2 uses 50EB40 to build the original creature description.
+        // A UTF-8 name here is player data. Keep the native word separator
+        // before the next name word, activity or parenthesized control.
+        if(windows_build::is_3891() && *ptr<const u32>(e.frame->ebp+4)==host->image_base+0xae3b7)
+            return Status::ok;
         if(in(Scope::cjk_paragraph)) return native_cjk_words::word_space(e,result);
         if(contains_display(ptr<char>(e.frame->ebp-0x404))) result.skip_original=1;
         return Status::ok;

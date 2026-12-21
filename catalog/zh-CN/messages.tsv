@@ -395,7 +395,7 @@ message.format.005ac44c	热量值：%d
 message.format.005ac4a8	远处一个形似%s的身影
 message.format.005ac4cc	［调试信息］身份编号：%d；任务：%d
 message.format.005ac4ec	燃烧总分钟数：%d；上次燃烧时间：%d
-message.format.005ac510	#你看见%s%s。
+message.format.005ac510	#你看到{1}有{0}。
 message.format.005ac520	:这堆火还能燃烧%s。
 message.format.005ac53c	_……另外还有%u个。
 message.format.005ac550	%s（%d,%d）［地图对象：%d］水深：%d；高度：%d；表面：%d；地形海拔：%.2f
@@ -1746,7 +1746,7 @@ message.template.CARRY_TOO_HEAVY.2142757264656e206f66203c6974656d733e20697320746
 message.template.CARRY_TOO_HEAVY.214e676767676821203c6974656d733e20697320746f6f20686561767920666f7220796f7520746f206c6966742e	!唔——！<items>太重了，你搬不动。
 message.template.CARRY_TOO_MANY.21596f7520617265206361727279696e6720746f6f206d756368212044726f7020657863657373206974656d7320746f20636f6e74696e756520796f757220657874656e7369766520676174686572696e672e	!你携带的东西太多了！先放下多余物品，才能继续大量采集。
 message.template.CATCH_PICK_INFO.5f546865206361746368206e6f772061776169747320617420796f7572206665657420746f206265207069636b65642075702e	_渔获已放在你脚边，等着你拾取。
-message.template.COMP_CONTROL.6c656173686564	牵绳拴着
+message.template.COMP_CONTROL.6c656173686564	已拴上牵绳
 message.template.COMP_CONTROL.706172746e6572	伙伴
 message.template.COMP_CONTROL.7061727479206d656d626572	队伍成员
 message.template.COMP_CONTROL.7469656420696e20706c616365	拴在原地
@@ -31785,6 +31785,7 @@ message.value.creature.mood.676c6f6f6d79	阴沉
 message.value.creature.mood.706c6561736564	满意
 message.value.creature.mood.7570736574	不悦
 message.value.creature.profile.format.2573	%s
+message.value.creature.profile.format.25732063616c6c6564202573	%s“%s”
 message.value.creature.profile.format.25732c	%s，
 message.value.creature.profile.format.3c7265643e25733c626c61636b3e	<red>%s<black>
 message.value.creature.profile.format.3c7265643e25733c626c61636b3e3c62723e	<red>%s<black><br>
@@ -98542,7 +98543,7 @@ message.value.message.history.4b756d7070616e75757320746f67676c653f	切换同伴�
 message.value.message.history.4c617267656c7920637574	割去大半肉的
 message.value.message.history.4c617267656c7920656174656e	大半被啃食的
 message.value.message.history.4c61756d6169643a20	群体编号： 
-message.value.message.history.4c656173686564	牵绳拴着
+message.value.message.history.4c656173686564	已拴上牵绳
 message.value.message.history.4c65617665206e6f772c206f722077652077696c6c206861766520746f20666f72636520796f7520746f206c6561766521	现在就走，否则我们只能赶你走！
 message.value.message.history.4c65617665206f757220676f6f647320616c6f6e652120576520646f206e6f742074726164652e	别动我们的东西！我们不做买卖。
 message.value.message.history.4c6561766573206f66207468652062697263682061726520746f6f206f6c6420666f7220636f6c6c656374696e67206c6561667920626972636820747769677320616e796d6f72652e	这棵桦树的叶子太老，已不适合收集带叶桦枝。
@@ -100282,7 +100283,7 @@ message.value.message.history.6b756d7070616e75757320746f67676c653f	切换同伴�
 message.value.message.history.6c617267656c7920637574	割去大半肉的
 message.value.message.history.6c617267656c7920656174656e	大半被啃食的
 message.value.message.history.6c61756d6169643a20	群体编号： 
-message.value.message.history.6c656173686564	牵绳拴着
+message.value.message.history.6c656173686564	已拴上牵绳
 message.value.message.history.6c656773	双腿
 message.value.message.history.6c696b65206120677261737320696e20746865206d6f73732e22	如苔藓间的小草。"
 message.value.message.history.6c696d70696e67	跛行

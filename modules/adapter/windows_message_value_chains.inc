@@ -105,7 +105,10 @@ void selected_part(Pending& call,u32 site,const char* original) {
             text=std::move(state);
         }
     }
-    if(call.input=="normalized") call.text=join_text(call.text,text," ");
+    // Keep the original 50EB40 separator in the expression. In Chinese
+    // the control's full-width opening parenthesis follows the name directly.
+    if(site==0xae39e) call.text=pattern("npc","%s %s",{call.text,text});
+    else if(call.input=="normalized") call.text=join_text(call.text,text," ");
     else call.parts.push_back({std::move(text),comma});
     if(call.kind==Kind::profile && call.input.empty()) call.input="normal";
     if(call.kind==Kind::craft) call.input="list";

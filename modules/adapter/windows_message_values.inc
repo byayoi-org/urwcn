@@ -693,7 +693,10 @@ MessageText npc_source(const Pending& call,u32 site) {
     }
     if(known&2) {
         text=proper();if(flags&2) definite=false;
-        if(flags&4) {text=pattern("npc","%s called %s",{description_text,text});definite=true;}
+        if(flags&4) {
+            const auto* domain=site==0xae325 ? "creature.profile.format" : "npc";
+            text=pattern(domain,"%s called %s",{description_text,text});definite=true;
+        }
     }
     if((flags&2) && definite) text=pattern("article","the %s",{text});
     return text;

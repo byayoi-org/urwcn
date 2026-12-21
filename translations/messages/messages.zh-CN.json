@@ -3330,7 +3330,7 @@
       "ordinal": 2,
       "key": ".COMP_CONTROL.",
       "source": "[LEASHED:leashed]",
-      "target": "[LEASHED:牵绳拴着]"
+      "target": "[LEASHED:已拴上牵绳]"
     },
     {
       "file": "urw_defs.txt",

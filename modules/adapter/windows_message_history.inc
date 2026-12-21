@@ -948,7 +948,45 @@ bool parse_history(const std::string& input,char kind,Text& output) {
     ParseSession session;
     return session.resolve(ParseDomain::history,input,kind,output,parse_history_impl);
 }
+// 507F42 and 507F99 record the same 4ADCA0 description. Resolve a complete
+// NPC description and control before the general item grammar can consume
+// everything after "called" as a proper name. Never consult today's actors.
+bool observed_creature(const std::string& input,Text& output) {
+    if(!input.ends_with(')')) return false;
+    const auto open=input.rfind('(');
+    if(open==std::string::npos || !open) return false;
+    const auto control=input.substr(open+1,input.size()-open-2);
+    Text state;
+    if(control=="leashed" || control=="tied in place" || control=="party member" || control=="partner")
+        state=message_source_template("COMP_CONTROL",control.c_str());
+    else if(control=="escortee") state=message_source_lookup("corpse","escortee");
+    else return false;
+
+    const bool spaced=input[open-1]==' ';
+    const auto subject=input.substr(0,spaced ? open-1 : open);
+    constexpr std::string_view marker=" called ";
+    const auto called=subject.find(marker);
+    Text creature;
+    if(!parse_history(subject.substr(0,called),'!',creature)) return false;
+    using windows_message_values::pattern;
+    if(called!=std::string::npos) {
+        const auto start=called+marker.size();
+        const auto name=subject.substr(start);
+        // 54321A sets a 15-byte name limit. A suffix that could be part
+        // of the entered name is ambiguous in the plain history record.
+        constexpr std::size_t name_bytes=15;
+        if(name.empty() || name.size()>name_bytes || input.size()-start<=name_bytes) return false;
+        // Older 50EEDA handling dropped the separator after a UTF-8 word.
+        const auto* last_space=std::strrchr(name.c_str(),' ');
+        if(!spaced && !native_name_input::contains_utf8(last_space ? last_space+1 : name.c_str())) return false;
+        creature=pattern("creature.profile.format","%s called %s",{creature,native_message_source::original(name)});
+    } else if(!spaced) return false;
+    output=pattern("npc","%s %s",{creature,pattern("corpse","(%s)",{state})});
+    output.original=input;
+    return true;
+}
 bool parse_history_impl(const std::string& input,char kind,Text& output) {
+    if((kind=='p' || kind=='w') && observed_creature(input,output)) return true;
     if(kind=='.' || kind=='/') return windows_conversation_sources::culture_people(input,kind,output);
     if(kind=='n') {output=native_message_source::original(input);return true;}
     // 49C300's two area operands are the actual terrain names from 4076C0,
