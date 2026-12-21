@@ -32,7 +32,7 @@
       "source": " I have vague recollection of the shelter location, and if you go quickly there still might be bloodscapes and {0} tracks to be found.",
       "slots": "c",
       "kind": "t",
-      "target": "我还依稀记得庇护所的位置。如果你赶快过去，也许还能找到血迹和{0}的足迹。",
+      "target": "我还依稀记得棚屋在哪儿。你赶紧过去，兴许还能找到血迹和{0}的足迹。",
       "origins": [
         "005be948"
       ]
@@ -4199,7 +4199,7 @@
       "source": "Hey, I can help you. I will seek that {0} of yours.",
       "slots": "i",
       "kind": "t",
-      "target": "我可以帮你，我会去寻找你那只{0}。",
+      "target": "我来帮你吧。我去找你的{0}。",
       "origins": [
         "005be768:option"
       ]
@@ -4516,7 +4516,7 @@
       "source": "How is it going, have you found the {0} yet?",
       "slots": "i",
       "kind": "t",
-      "target": "怎么样，找到那只{0}了吗？",
+      "target": "怎么样，找到我的{0}了吗？",
       "origins": [
         "005bed38"
       ]
@@ -5472,7 +5472,7 @@
       "source": "I remember building my shelter at {0}.",
       "slots": "g",
       "kind": "t",
-      "target": "我记得是在{0}搭起了庇护所。",
+      "target": "我记得是在{0}搭的棚屋。",
       "origins": [
         "005bea88"
       ]
@@ -5690,7 +5690,7 @@
       "source": "I surely want my {0} back if you care to go look for it. If you find my shelter, the {1} should be lying right beside it. ",
       "slots": "ii",
       "kind": "t",
-      "target": "如果你愿意去找，我当然想拿回自己的{0}。只要找到我的庇护所，那件{1}应该就在旁边。",
+      "target": "你若肯帮我找回{0}，我当然求之不得。找到我搭的棚屋，{1}应该就在旁边。",
       "origins": [
         "005be898"
       ]
@@ -8154,7 +8154,7 @@
       "source": "My equipment was at the shelter, but afraid of the {0} still around I didn't dare to go get them and left while still conscious. ",
       "slots": "c",
       "kind": "t",
-      "target": "我的装备还留在庇护所，可我怕那只{0}仍在附近，不敢回去拿，便趁自己还清醒时离开了。",
+      "target": "我的装备还留在棚屋那儿，可我怕那只{0}仍在附近，不敢回去拿，便趁自己还清醒时离开了。",
       "origins": [
         "005be4d8"
       ]
@@ -11242,7 +11242,7 @@
       "source": "That would be a noble deed!",
       "slots": "",
       "kind": "t",
-      "target": "那会是件高尚的事！",
+      "target": "你可真是个好心人！",
       "origins": [
         "005be768:response"
       ]
@@ -17104,13 +17104,27 @@
       ]
     },
     {
-      "source": "I surely want my {0} back if you care to go look for it. If you find my shelter, the {1} should be lying right beside it. {2}",
-      "slots": "iit",
+      "source": "I surely want my {0} back if you care to go look for it. If you find my shelter, the {0} should be lying right beside it. If I get it back, you'll get rewarded with a {1} lesson. I have vague recollection of the shelter location, and if you go quickly there still might be bloodscapes and {2} tracks to be found.",
+      "slots": "ijc",
       "kind": "t",
-      "target": "如果你愿意去找，我当然想拿回自己的{0}。只要找到我的庇护所，那件{1}应该就在旁边。{2}",
+      "target": "你若肯帮我找回{0}，我当然求之不得。它应该就搁在我搭的棚屋旁边。等你把它带回来，我就把{1}的门道教给你，算是答谢。我还依稀记得棚屋在哪儿。你赶紧过去，兴许还能找到血迹和{2}的足迹。",
       "origins": [
         "005be898",
-        "native quest paragraph concatenation"
+        "005be914",
+        "005b80d4",
+        "005be948"
+      ]
+    },
+    {
+      "source": "I surely want my {0} back if you care to go look for it. If you find my shelter, the {0} should be lying right beside it. If I get it back, you'll get rewarded with knowledge about treasure {1}. I have vague recollection of the shelter location, and if you go quickly there still might be bloodscapes and {2} tracks to be found.",
+      "slots": "igc",
+      "kind": "t",
+      "target": "你若肯帮我找回{0}，我当然求之不得。它应该就搁在我搭的棚屋旁边。等你把它带回来，我就告诉你一处宝藏的下落。那宝藏就{1}。我还依稀记得棚屋在哪儿。你赶紧过去，兴许还能找到血迹和{2}的足迹。",
+      "origins": [
+        "005be898",
+        "005be914",
+        "005b7d18",
+        "005be948"
       ]
     },
     {
@@ -17156,7 +17170,7 @@
       "source": "My equipment was at the shelter, but afraid of the {0} still around I didn't dare to go get them and left while still conscious. {1}",
       "slots": "ct",
       "kind": "t",
-      "target": "我的装备还留在庇护所，可我怕那只{0}仍在附近，不敢回去拿，便趁自己还清醒时离开了。{1}",
+      "target": "我的装备还留在棚屋那儿，可我怕那只{0}仍在附近，不敢回去拿，便趁自己还清醒时离开了。{1}",
       "origins": [
         "005be4d8",
         "native quest paragraph concatenation"
