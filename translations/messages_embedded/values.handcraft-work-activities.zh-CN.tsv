@@ -137,6 +137,8 @@ handcraft.work.activity	CLAYWEED	黏土草
 handcraft.work.activity	CLAYWEED LEAVES	黏土草叶
 handcraft.work.activity	CLAYWEED SEEDS	黏土草种子
 handcraft.work.activity	CLEAN THE SKIN	清理兽皮
+handcraft.work.activity	CLIMBING	攀爬
+handcraft.work.activity	CLIMBING DOWN	爬下树
 handcraft.work.activity	CLOAK	斗篷
 handcraft.work.activity	CLOTH CORD	布绳
 handcraft.work.activity	CLOTH GARMENTS	布衣
@@ -151,6 +153,7 @@ handcraft.work.activity	COMMAND PETS AND COMPANIONS	指挥动物与同伴
 handcraft.work.activity	CONTAINERS	容器
 handcraft.work.activity	CONTINUE PAUSED PROCESS	继续暂停的工作
 handcraft.work.activity	COOK	烹饪
+handcraft.work.activity	COOKING	烹饪
 handcraft.work.activity	CORD	细绳
 handcraft.work.activity	COWL	头颈罩
 handcraft.work.activity	CRAFT AN ITEM	制作物品
@@ -181,8 +184,10 @@ handcraft.work.activity	DOING HANDCRAFT	手工制作
 handcraft.work.activity	DOING TIMBERCRAFT	加工木材
 handcraft.work.activity	DOOR	门
 handcraft.work.activity	DRESS	长裙
+handcraft.work.activity	DRESSING	穿戴装备
 handcraft.work.activity	DRIED FISH SOUP	鱼干汤
 handcraft.work.activity	DRIED MEAT SOUP	肉干汤
+handcraft.work.activity	DRINKING	饮用
 handcraft.work.activity	DROP	丢下
 handcraft.work.activity	DRY (FOR PRESERVATION)	风干保存
 handcraft.work.activity	DRYING	晾干
@@ -190,6 +195,7 @@ handcraft.work.activity	EASTERN WALL	东墙
 handcraft.work.activity	EASTERN WALL OF A KOTA	科塔帐篷东壁
 handcraft.work.activity	EAT NOW	现在进食
 handcraft.work.activity	EAT NOW (ALL)	现在全部进食
+handcraft.work.activity	EATING	进食
 handcraft.work.activity	EDGE	刃击
 handcraft.work.activity	EGG	蛋
 handcraft.work.activity	EMBER-ROASTED TURNIPS	余烬烤芜菁
@@ -229,6 +235,8 @@ handcraft.work.activity	FUR MITTENS	毛皮连指手套
 handcraft.work.activity	FUR OVERCOAT	毛皮大衣
 handcraft.work.activity	FUR SHIRT	毛皮衬衫
 handcraft.work.activity	GAME ENCYCLOPEDIA	游戏百科
+handcraft.work.activity	GATHERING	采集
+handcraft.work.activity	GATHERING PLANTS	采集植物
 handcraft.work.activity	GENERAL BUILDING INFORMATION	建造基本说明
 handcraft.work.activity	GENERAL TRAPPING INFORMATION	设陷阱基本说明
 handcraft.work.activity	GET UP (STAND)	起身站立
@@ -256,6 +264,7 @@ handcraft.work.activity	HANDAXE HEAD	手斧头
 handcraft.work.activity	HARVEST AND PICK	收获与采集
 handcraft.work.activity	HARVEST AS SHEETS	剥取整片树皮
 handcraft.work.activity	HARVEST DOWN	割下收获
+handcraft.work.activity	HARVESTING	收获
 handcraft.work.activity	HARVESTING BARK	剥取树皮
 handcraft.work.activity	HAUL ITEMS	拖运物品
 handcraft.work.activity	HEAD	头部
@@ -368,6 +377,7 @@ handcraft.work.activity	MOTHER PIPE	母管草
 handcraft.work.activity	MOTHER PIPE FLOWERS	母管草花
 handcraft.work.activity	MOTHER PIPE LEAVES	母管草叶
 handcraft.work.activity	MOTHER PIPE ROOT	母管草根
+handcraft.work.activity	MOVING ITEMS	搬运物品
 handcraft.work.activity	MUSHROOM SOUP	蘑菇汤
 handcraft.work.activity	NET	制作渔网
 handcraft.work.activity	NETMAKING	编织渔网
@@ -399,6 +409,7 @@ handcraft.work.activity	NORTHERN WALL OF A KOTA	科塔帐篷北壁
 handcraft.work.activity	OVEN PORRIDGE	烤粥
 handcraft.work.activity	OVERCOAT	大衣
 handcraft.work.activity	PACK AN ANIMAL	给动物装载货物
+handcraft.work.activity	PACKING ITEMS	给动物装货
 handcraft.work.activity	PADDLE	桨
 handcraft.work.activity	PAW-BOARD FOX TRAP	夹爪板捕狐陷阱
 handcraft.work.activity	PEA	豌豆植株
@@ -417,8 +428,10 @@ handcraft.work.activity	PORRIDGE RECIPES	粥类食谱
 handcraft.work.activity	POST SPRUCE	制云杉撑杆
 handcraft.work.activity	POT	锅
 handcraft.work.activity	POUR SOMETHING INTO A CONTAINER	倒入容器
+handcraft.work.activity	PREDICTING THE WEATHER	预测天气
 handcraft.work.activity	PREFERRED TYPES	偏好类别
 handcraft.work.activity	PREPARE THE SOIL	整地
+handcraft.work.activity	PREPARING THE SOIL	整地
 handcraft.work.activity	PUNT	平底船
 handcraft.work.activity	PUSH/PACK ITEMS	推动或装载物品
 handcraft.work.activity	QUIT AND OPTIONALLY SAVE	退出并选择是否保存
@@ -575,6 +588,7 @@ handcraft.work.activity	TENDON DRYING	晾干肌腱
 handcraft.work.activity	TEXTILECRAFT	纺织
 handcraft.work.activity	TEXTILES & YARN	纺织品与纱线
 handcraft.work.activity	THRESH (FOR GRAIN/SEEDS/LEAVES)	脱粒（取谷粒、种子或叶片）
+handcraft.work.activity	THRESHING	脱粒
 handcraft.work.activity	THROW AN ITEM/SHOOT AN ARROW	投掷物品或射箭
 handcraft.work.activity	TIMBER	木料
 handcraft.work.activity	TOOLS	工具
@@ -598,6 +612,7 @@ handcraft.work.activity	TYING EQUIPMENT	绑扎用品
 handcraft.work.activity	UKKO'S MUSHROOM	乌科菇
 handcraft.work.activity	UNDERGARMENT	贴身长衣
 handcraft.work.activity	UNDERSHIRT	贴身衬衣
+handcraft.work.activity	UNDRESSING	脱下装备
 handcraft.work.activity	UNPACK AN ANIMAL	卸下动物驮载的货物
 handcraft.work.activity	UNPAID	未付款
 handcraft.work.activity	UNSTRINGING THE BOW	卸下弓弦

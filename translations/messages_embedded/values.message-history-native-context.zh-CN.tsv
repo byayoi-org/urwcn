@@ -276,7 +276,8 @@ message.history.form	You get some help with this task from {0}.	{0}为这项工�
 message.history.form	{0} and and more	{0}等人
 message.history.form	{0}, and more	{0}等人
 message.history.form	{0} {1}	{0}名{1}
-# 51C036 signed native fall distance.
+# 51C04E receives 51BF88's literal or 51C036's signed native height.
+message.history	You lose your grip early on!	你刚开始就失手了！
 message.history.form	You lose your grip at {0} meters!	你在{0}米处失手了！
 # 562D90/562DE0 and fixed hauling/sneaking restrictions.
 message.history.form	You can't {0} while {1}!	{1}无法{0}！

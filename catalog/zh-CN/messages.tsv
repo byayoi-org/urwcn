@@ -425,8 +425,8 @@ message.format.005ad7a8	&游泳让你感到比较疲劳。
 message.format.005ad7d4	&你的体力已经不足以继续游太久。
 message.format.005ad808	&你精疲力竭，很难保持漂浮！
 message.format.005ad840	&你正用最后的力气在水中挣扎！你有溺水的危险！
-message.format.005adab4	%d米高处
-message.format.005adac4	{fall}:你在%s失去了抓握!
+message.format.005adab4	在%d米处
+message.format.005adac4	{fall}:你%s失手了！
 message.format.005adcb0	你开始分割%s的尸体……
 message.format.005adcf8	=你得到了%d块可食用的%s肉。
 message.format.005add1c	%s脂肪
@@ -1478,6 +1478,7 @@ message.literal.646174616c6973742e747874	datalist.txt
 message.literal.646174617374617368	数据暂存区
 message.literal.646561	切换时间与物品调试
 message.literal.64656274726566726573683a20676f742064656274	刷新债务：仍有债务
+message.literal.6561726c79206f6e	刚开始就
 message.literal.65692072756f6b6176616c696f7461	没有饮食信息
 message.literal.656e64	结束
 message.literal.657175616c	相等
@@ -34001,6 +34002,8 @@ message.value.handcraft.work.activity.434c415957454544	黏土草
 message.value.handcraft.work.activity.434c415957454544204c4541564553	黏土草叶
 message.value.handcraft.work.activity.434c415957454544205345454453	黏土草种子
 message.value.handcraft.work.activity.434c45414e2054484520534b494e	清理兽皮
+message.value.handcraft.work.activity.434c494d42494e47	攀爬
+message.value.handcraft.work.activity.434c494d42494e4720444f574e	爬下树
 message.value.handcraft.work.activity.434c4f414b	斗篷
 message.value.handcraft.work.activity.434c4f544820434f5244	布绳
 message.value.handcraft.work.activity.434c4f5448204741524d454e5453	布衣
@@ -34015,6 +34018,7 @@ message.value.handcraft.work.activity.434f4d4d414e44205045545320414e4420434f4d50
 message.value.handcraft.work.activity.434f4e5441494e455253	容器
 message.value.handcraft.work.activity.434f4e54494e5545205041555345442050524f43455353	继续暂停的工作
 message.value.handcraft.work.activity.434f4f4b	烹饪
+message.value.handcraft.work.activity.434f4f4b494e47	烹饪
 message.value.handcraft.work.activity.434f5244	细绳
 message.value.handcraft.work.activity.434f574c	头颈罩
 message.value.handcraft.work.activity.435241465420414e204954454d	制作物品
@@ -34045,8 +34049,10 @@ message.value.handcraft.work.activity.444f494e472048414e444352414654	手工制�
 message.value.handcraft.work.activity.444f494e472054494d4245524352414654	加工木材
 message.value.handcraft.work.activity.444f4f52	门
 message.value.handcraft.work.activity.4452455353	长裙
+message.value.handcraft.work.activity.4452455353494e47	穿戴装备
 message.value.handcraft.work.activity.4452494544204649534820534f5550	鱼干汤
 message.value.handcraft.work.activity.4452494544204d45415420534f5550	肉干汤
+message.value.handcraft.work.activity.4452494e4b494e47	饮用
 message.value.handcraft.work.activity.44524f50	丢下
 message.value.handcraft.work.activity.4452592028464f5220505245534552564154494f4e29	风干保存
 message.value.handcraft.work.activity.445259494e47	晾干
@@ -34054,6 +34060,7 @@ message.value.handcraft.work.activity.4541535445524e2057414c4c	东墙
 message.value.handcraft.work.activity.4541535445524e2057414c4c204f462041204b4f5441	科塔帐篷东壁
 message.value.handcraft.work.activity.454154204e4f57	现在进食
 message.value.handcraft.work.activity.454154204e4f572028414c4c29	现在全部进食
+message.value.handcraft.work.activity.454154494e47	进食
 message.value.handcraft.work.activity.45444745	刃击
 message.value.handcraft.work.activity.454747	蛋
 message.value.handcraft.work.activity.454d4245522d524f4153544544205455524e495053	余烬烤芜菁
@@ -34093,6 +34100,8 @@ message.value.handcraft.work.activity.465552204d495454454e53	毛皮连指手套
 message.value.handcraft.work.activity.465552204f564552434f4154	毛皮大衣
 message.value.handcraft.work.activity.465552205348495254	毛皮衬衫
 message.value.handcraft.work.activity.47414d4520454e4359434c4f5045444941	游戏百科
+message.value.handcraft.work.activity.474154484552494e47	采集
+message.value.handcraft.work.activity.474154484552494e4720504c414e5453	采集植物
 message.value.handcraft.work.activity.47454e4552414c204255494c44494e4720494e464f524d4154494f4e	建造基本说明
 message.value.handcraft.work.activity.47454e4552414c205452415050494e4720494e464f524d4154494f4e	设陷阱基本说明
 message.value.handcraft.work.activity.47455420555020285354414e4429	起身站立
@@ -34120,6 +34129,7 @@ message.value.handcraft.work.activity.48414e444158452048454144	手斧头
 message.value.handcraft.work.activity.4841525645535420414e44205049434b	收获与采集
 message.value.handcraft.work.activity.4841525645535420415320534845455453	剥取整片树皮
 message.value.handcraft.work.activity.4841525645535420444f574e	割下收获
+message.value.handcraft.work.activity.48415256455354494e47	收获
 message.value.handcraft.work.activity.48415256455354494e47204241524b	剥取树皮
 message.value.handcraft.work.activity.4841554c204954454d53	拖运物品
 message.value.handcraft.work.activity.48454144	头部
@@ -34232,6 +34242,7 @@ message.value.handcraft.work.activity.4d4f544845522050495045	母管草
 message.value.handcraft.work.activity.4d4f54484552205049504520464c4f57455253	母管草花
 message.value.handcraft.work.activity.4d4f544845522050495045204c4541564553	母管草叶
 message.value.handcraft.work.activity.4d4f54484552205049504520524f4f54	母管草根
+message.value.handcraft.work.activity.4d4f56494e47204954454d53	搬运物品
 message.value.handcraft.work.activity.4d555348524f4f4d20534f5550	蘑菇汤
 message.value.handcraft.work.activity.4e4554	制作渔网
 message.value.handcraft.work.activity.4e45544d414b494e47	编织渔网
@@ -34263,6 +34274,7 @@ message.value.handcraft.work.activity.4e4f52544845524e2057414c4c204f462041204b4f
 message.value.handcraft.work.activity.4f56454e20504f525249444745	烤粥
 message.value.handcraft.work.activity.4f564552434f4154	大衣
 message.value.handcraft.work.activity.5041434b20414e20414e494d414c	给动物装载货物
+message.value.handcraft.work.activity.5041434b494e47204954454d53	给动物装货
 message.value.handcraft.work.activity.504144444c45	桨
 message.value.handcraft.work.activity.5041572d424f41524420464f582054524150	夹爪板捕狐陷阱
 message.value.handcraft.work.activity.504541	豌豆植株
@@ -34281,8 +34293,10 @@ message.value.handcraft.work.activity.504f5252494447452052454349504553	粥类食
 message.value.handcraft.work.activity.504f535420535052554345	制云杉撑杆
 message.value.handcraft.work.activity.504f54	锅
 message.value.handcraft.work.activity.504f555220534f4d455448494e4720494e544f204120434f4e5441494e4552	倒入容器
+message.value.handcraft.work.activity.50524544494354494e47205448452057454154484552	预测天气
 message.value.handcraft.work.activity.505245464552524544205459504553	偏好类别
 message.value.handcraft.work.activity.505245504152452054484520534f494c	整地
+message.value.handcraft.work.activity.505245504152494e472054484520534f494c	整地
 message.value.handcraft.work.activity.50554e54	平底船
 message.value.handcraft.work.activity.505553482f5041434b204954454d53	推动或装载物品
 message.value.handcraft.work.activity.5155495420414e44204f5054494f4e414c4c592053415645	退出并选择是否保存
@@ -34439,6 +34453,7 @@ message.value.handcraft.work.activity.54454e444f4e20445259494e47	晾干肌腱
 message.value.handcraft.work.activity.54455854494c454352414654	纺织
 message.value.handcraft.work.activity.54455854494c45532026205941524e	纺织品与纱线
 message.value.handcraft.work.activity.5448524553482028464f5220475241494e2f53454544532f4c454156455329	脱粒（取谷粒、种子或叶片）
+message.value.handcraft.work.activity.544852455348494e47	脱粒
 message.value.handcraft.work.activity.5448524f5720414e204954454d2f53484f4f5420414e204152524f57	投掷物品或射箭
 message.value.handcraft.work.activity.54494d424552	木料
 message.value.handcraft.work.activity.544f4f4c53	工具
@@ -34462,6 +34477,7 @@ message.value.handcraft.work.activity.5459494e472045515549504d454e54	绑扎用�
 message.value.handcraft.work.activity.554b4b4f2753204d555348524f4f4d	乌科菇
 message.value.handcraft.work.activity.554e4445524741524d454e54	贴身长衣
 message.value.handcraft.work.activity.554e4445525348495254	贴身衬衣
+message.value.handcraft.work.activity.554e4452455353494e47	脱下装备
 message.value.handcraft.work.activity.554e5041434b20414e20414e494d414c	卸下动物驮载的货物
 message.value.handcraft.work.activity.554e50414944	未付款
 message.value.handcraft.work.activity.554e535452494e47494e472054484520424f57	卸下弓弦
@@ -98316,6 +98332,7 @@ message.value.message.history.44726f70206f757220676f6f6473207269676874206e6f7721
 message.value.message.history.447279696e672069732061207573656420666f7220666962726520706c616e747320746861742068617665206265656e207265747465642066697273742e	植物纤维必须先经过沤制，才能晾干。
 message.value.message.history.44756c6c	暗淡的
 message.value.message.history.4550	EP
+message.value.message.history.4561726c79206f6e	刚开始就
 message.value.message.history.45617374	东方
 message.value.message.history.4569	否
 message.value.message.history.45692072756f6b6176616c696f7461	没有饮食信息
@@ -99908,6 +99925,7 @@ message.value.message.history.596f7520686561722074686520726976657220666c6f77696e
 message.value.message.history.596f75206c617920646f776e20616e642066616c6c2061736c6565702e	你躺下睡着了。
 message.value.message.history.596f75206c6179206f6e207468652066757220616e642066616c6c2061736c6565702e	你躺在毛皮上睡着了。
 message.value.message.history.596f75206c6179206f6e207468652073707275636520747769677320616e642066616c6c2061736c6565702e	你躺在云杉枝上睡着了。
+message.value.message.history.596f75206c6f736520796f75722067726970206561726c79206f6e21	你刚开始就失手了！
 message.value.message.history.596f75206d616465206120686f6c6520696e20746865206963652e	你在冰上凿了个洞。
 message.value.message.history.596f75206d616b6520736f6d65206e6f697365207768696c6520747279696e6720746f20736e65616b2e	你潜行时弄出了声响。
 message.value.message.history.596f75206d616e61676520746f2070756c6c20796f757273656c6620757020616e64206f6e746f20746865206963652e	你成功撑起身体，爬回冰面。
@@ -100178,6 +100196,7 @@ message.value.message.history.64656c6967687466756c	讨人喜欢的
 message.value.message.history.646966666572656e74	与众不同的
 message.value.message.history.646966666963756c74	困难
 message.value.message.history.64756c6c	暗淡的
+message.value.message.history.6561726c79206f6e	刚开始就
 message.value.message.history.65617374	东方
 message.value.message.history.65692072756f6b6176616c696f7461	没有饮食信息
 message.value.message.history.656c626f77	肘部

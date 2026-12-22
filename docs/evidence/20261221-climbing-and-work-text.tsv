@@ -1,0 +1,103 @@
+分支	取值点 VA	原文 VA	词域或资源	原文或格式	译文或格式
+移动时询问	004A18E9	0059E8F4	literal	Climb it?	要攀爬吗？
+移动时询问	004A2539	0059E8F4	literal	Climb it?	要攀爬吗？
+姿势限制	0051BC97	0059F660	action	climb	攀爬
+姿势限制	0049D141	0059DE38	posture	Swimming	游泳中
+姿势限制	0049D172	0059DE4C	posture	Rowing	划船中
+姿势限制	0049D18D	0059DE54	posture	Skiing	滑雪中
+姿势限制	0049D1A8	0059DE5C	posture	Hauling	拖运中
+姿势限制	0049D1B9	0059DE64	posture	Not walking	没有步行
+姿势限制	0049D1E2	0059DE70	posture	laying down	躺着
+姿势限制	00562DC8	005D8268	format.005d8258	!You can't %s while %s!	!你现在无法%s：%s!
+滑雪板限制	0051BCF6	005AD9B4	action	climb with skis on	穿着滑雪板攀爬
+滑雪板限制	0051BCFB	005D8280	format.005d8270	!You can't %s!	!你无法%s!
+目标	0051BD1B	005AD9C8	target_help.heading	where to climb	选择攀爬位置
+目标	0051BD1B	005AD9C8	target_help.prompt	Select where to climb	请选择攀爬位置。
+目标限制	0051BDF0	005AD9D8	literal	!It's of no use to climb that small tree. To observe your surroundings climb up a tall, grown tree instead.	!爬这么小的树毫无用处。要观察周围，应该爬一棵高大的成树。
+目标限制	0051BE2B	0059E87C	literal	!That's too steep to be climbed!	!那里太陡，爬不上去!
+目标限制	0051BE48	005ADA48	literal	:That requires no special climbing skills. Just walk over there.	:那里不需要专门的攀爬技巧，直接走过去就行。
+目标限制	0051BE5C	005ADA8C	literal	!You can't climb over there!	!那里爬不过去!
+身体条件	0051BE66	0059F660	action	climb	攀爬
+起身要求	004DC9E5	005A5F08	PHYSREQ_STANCE L1006	&To %s, first you need to get on your feet.	&要%s，得先站起来。
+身体条件	004DC945	005A5F18	physical-condition	badly injured arms	双臂重伤
+身体条件	004DC966	005A5F2C	physical-requirement	both arms	双臂
+可用的手臂	004DC9AE	005A5F44	bodypart	right arm	右臂
+可用的手臂	004DCA26	005A5F50	bodypart	left arm	左臂
+身体条件	004DCC43	005A5FC0	physical-condition	hurt body	身体受伤
+单臂可用	004DCCB3	005A5FCC	format.005a5fbc	_%s needed, but only your %s is in usable condition.	_需要%s，但你只有%s还能正常使用。
+身体条件不符	004DCCDE	005A6004	PHYSREQ_CANT L1002	&With %s, you are in no condition to %s!	&由于%s，你的身体状况无法%s！
+身体条件不符	004DCD15	005A6014	format.005a6004	_%s needed.	_需要%s。
+行动受限	004DCD66	005A6020	format.005a6010	!It will be slow and difficult to %s now.	!现在要%s会缓慢而艰难。
+技能名	0051BEA9	00590574	skill	CLIMBING	攀爬
+失手前的进度	0051BF1E	005ADAAC	handcraft.work.activity	climbing	攀爬
+失手时机	0051BF88	005ADAB8	literal	early on	刚开始就
+失手高度	0051C030	005ADAC4	format.005adab4	at %d meters	在%d米处
+失手消息	0051C048	005ADAD4	format.005adac4	{fall}:You lose your grip %s!	{fall}:你%s失手了！
+失手消息历史	0051C04E	005ADAD4	message.history	You lose your grip early on!	你刚开始就失手了！
+失手消息历史	0051C04E	005ADAD4	message.history.form	You lose your grip at {0} meters!	你在{0}米处失手了！
+跌落	004D6C0A	005A53E4	literal	:You safely fall a few feet.	:你安全地落下了几英尺。
+跌落撞伤	004D6C8F	005A5404	format.005a53f4	!You fall %d meters and get your %s knocked on the way down!	!你跌落了%d米，落下时撞伤了%s!
+跌落伤因（纪念页）	004D6CA3	005A5444	memorial.form.J.v	Hurt after %d meters fall	从{0}米高处坠落的伤势
+跌回地面或继续	0051C252	005ADAF4	literal	&You fall back on the ground.	&你摔回了地上。
+跌回地面或继续	0051C0A7	005ADB14	literal	Continue climbing?	继续攀爬吗？
+到达目标时的进度	0051C0DE	005ADAAC	handcraft.work.activity	climbing	攀爬
+成功和树上观察	0051C0FF	005ADB28	literal	:You climbed successfully.	:你成功爬了上去。
+成功和树上观察	0051C180	005ADB44	literal	#Now observe the terrain and press [ESC] to climb down.	#现在可以观察地形，按[ESC]爬下来。
+观察方位	0051C18A	005ADB7C	target_help.heading	where to look	选择观察位置
+观察方位	0051C18A	005ADB7C	target_help.prompt	Select where to look	请选择观察位置。
+下树进度	0051C1C8	005ADB8C	handcraft.work.activity	climbing down	爬下树
+下树	0051C1E0	005ADB9C	literal	:You climb down from the tree.	:你从树上爬了下来。
+出水	0051C22B	0059EB10	OUT_OF_THE_WATER L915	:You get out of the water.	:你从水里出来了。
+工作限制	00488BD4	0059CB0C	literal	!That's something you can not do while swimming!	!游泳时不能做这件事!
+工作限制	00488C55	0059CB40	literal	!Get rid of the combat situation first!	!先脱离战斗再说!
+工作限制	00488C88	0059CB68	literal	!It takes far too long to accomplish this task like that! It's practically impossible.	!这样做耗时太久，实际上根本无法完成。
+工作标题	00488F99	0059CBD4	handcraft.work.format	%s ...	%s……
+工作字段	00488FED	0059CBDC	handcraft.ui	Time spent: 	已用时间：
+工作字段	00489047	0059CBEC	handcraft.ui	Continuing: 	继续进度：
+工作字段	00489050	0059CBFC	handcraft.ui	  Progress: 	进度：
+工作字段	0048906E	0059CC0C	handcraft.ui	    Effort: 	体力消耗：
+体力消耗 0	004890A8	005A5344	handcraft.work.effort	Sleep	睡眠
+体力消耗 1	004890A8	005A534C	handcraft.work.effort	Restful	休息
+体力消耗 2	004890A8	005A5354	handcraft.work.effort	Easy	很轻松
+体力消耗 3	004890A8	005A535C	handcraft.work.effort	Light	轻度
+体力消耗 4	004890A8	005A5364	handcraft.work.effort	Moderate	中等
+体力消耗 5	004890A8	005A5370	handcraft.work.effort	Hard	费力
+体力消耗 6	004890A8	005A5378	handcraft.work.effort	Heavy	繁重
+体力消耗 7	004890A8	005A5380	handcraft.work.effort	Very heavy	非常繁重
+体力消耗 10	004890A8	005A538C	handcraft.work.effort	Extreme	极高
+耗时	0048939D	0059CC5C	handcraft.work.unit	 1 hour	 1 小时
+耗时	004893AE	0059CC64	handcraft.work.unit	 %d hours	 %d 小时
+耗时	004893E4	0059CC70	handcraft.work.unit	%d minutes	%d 分钟
+耗时	004894A1	0059CC7C	handcraft.work.unit	%d seconds	%d 秒
+调试计数	004894C5	0059CC88	数字标记	[%d]	[%d]
+等待与继续	00489125	0059CC1C	handcraft.ui	Wait, or press [ESC] to cancel.	请稍候，或按 [ESC] 取消。
+等待与继续	00489781	0059CC90	handcraft.ui	You may continue afterwards.	你可以稍后继续。
+中断	004898C1	0059CCD4	literal	#Your task is interrupted.	#你的工作被打断了。
+中止询问	004898FD	0059CCF0	literal	Abort task?	中止任务吗？
+中止询问	0048993F	0059CCF0	literal	Abort task?	中止任务吗？
+中止询问	00489B83	0059CCF0	literal	Abort task?	中止任务吗？
+中止询问	00489C09	0059CCF0	literal	Abort task?	中止任务吗？
+中止询问	00489C74	0059CCF0	literal	Abort task?	中止任务吗？
+生物出现、靠近或敌对	00489B6C	0059CD10	TASK_PROMPT_AGGRESSION L1044	!Meanwhile, <npc_desc> turns hostile on you...	!这时，<npc_desc>对你产生了敌意……
+生物出现、靠近或敌对	00489BEB	0059CD28	TASK_PROMPT_AGG_CREATURE L1038	!Meanwhile, an aggressive <npc_desc> enters your view...	!这时，充满敌意的<npc_desc>进入了你的视野……
+生物出现、靠近或敌对	00489BF8	0059CD44	TASK_PROMPT_AGG_APPROACH L1041	!Meanwhile, an aggressive <npc_desc> approaches...	!这时，充满敌意的<npc_desc>正靠近……
+生物出现、靠近或敌对	00489C51	0059CD28	TASK_PROMPT_AGG_CREATURE L1038	!Meanwhile, an aggressive <npc_desc> enters your view...	!这时，充满敌意的<npc_desc>进入了你的视野……
+生物出现、靠近或敌对	00489C5D	0059CD60	TASK_PROMPT_CREATURE L1035	:Meanwhile, <npc_ind> enters your view...	:这时，<npc_ind>进入了你的视野……
+遭袭、受伤、疲劳或困倦	00489CD3	0059CD78	literal	!You have been attacked...	!你遭到了攻击……
+遭袭、受伤、疲劳或困倦	00489CDA	0059CD94	literal	!You're engaged with a hostile creature...	!你与敌对生物发生了冲突……
+遭袭、受伤、疲劳或困倦	00489D02	0059CDC0	literal	!You got injured!	!你受伤了!
+遭袭、受伤、疲劳或困倦	00489D39	0059CDD4	literal	&Too fatigued to continue! You need a break.	&太疲劳了，无法继续!你需要休息。
+遭袭、受伤、疲劳或困倦	00489D79	0059CE04	literal	&You are too tired to continue! You need to sleep.	&太困倦了，无法继续!你需要睡觉。
+暂停或取消询问	00489DC7	0059CE38	literal	Take a break?	休息一下吗？
+暂停或取消询问	00489E01	0059CE48	literal	Cancel current task?	取消当前任务吗？
+休息、暂停或取消结果	0048A200	0059CCB0	literal	&You have rested away the fatigue.	&经过休息，你已消除疲劳。
+休息、暂停或取消结果	0048A23C	0059CE60	literal	_Task paused, to be continued at will.	_工作已暂停，随时可以继续。
+休息、暂停或取消结果	0048A243	0059CE88	literal	!Task cancelled!	!工作已取消!
+助手	0048A009	0059CE9C	format.0059ce9c	#%s helps you with this task.	#%s帮你完成这项工作。
+助手	0048A010	0059CEBC	format.0059cebc	#%s help you with this task.	#%s帮你完成这项工作。
+助手	0048A017	0059CEDC	format.0059cedc	#You get some help with this task from %s.	#你在这项工作中得到了%s的帮助。
+调试输出	0048928C	0059CC3C	format.0059cc3c	SPENDSTART %d (MIN %d, SEC: %d)	耗时开始：%d（分钟：%d；秒：%d）
+调试输出	0048A08B	0059CF08	format.0059cf08	TimeHelp (%d pct) activated. Numohelpers: %d : spendtick %d	时间协助（%d个百分点）已启用；协助者：%d人；耗时计数：%d
+调试输出	0048A0EC	0059CF44	format.0059cf44	SPENDEND l: %d spendtick: %d (MINDONE %d) CompaidCounter: %d	耗时结束；循环：%d；耗时计数：%d；完成分钟数：%d；同伴协助计数：%d
+调试输出	004892B9	005AAD9C	format.005aad8c	? %s	? %s
+调试输出	0048A119	005AAD9C	format.005aad8c	? %s	? %s
