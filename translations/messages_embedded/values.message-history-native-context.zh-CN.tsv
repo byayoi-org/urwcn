@@ -365,11 +365,11 @@ message.history.form	'{0}'	“{0}”
 # 51E24F and the three original 51F970 branch-yield descriptions.
 message.history.form	The {0} needs no de-hairing.	{0}不需要去毛。
 message.history	You finished cutting the branches. They are lying beside you on the ground.	你已经砍好了树枝，它们就放在你身旁的地上。
-message.history	You finished cutting the spruce twigs. They are lying beside you on the ground.	你已经砍好了云杉细枝，它们就放在你身旁的地上。
-message.history	You finished cutting the leafy birch twigs. They are lying beside you on the ground.	你已经砍好了带叶的桦树细枝，它们就放在你身旁的地上。
+message.history	You finished cutting the spruce twigs. They are lying beside you on the ground.	你已经砍好了云杉枝，它们就放在你身旁的地上。
+message.history	You finished cutting the leafy birch twigs. They are lying beside you on the ground.	你已经砍好了带叶的桦树枝，它们就放在你身旁的地上。
 natural.yield	branches	树枝
-natural.yield	spruce twigs	云杉细枝
-natural.yield	leafy birch twigs	带叶的桦树细枝
+natural.yield	spruce twigs	云杉枝
+natural.yield	leafy birch twigs	带叶的桦树枝
 # 42D30C/42D3FC debug message, after the native question-mark marker.
 message.history.form	 Transporting {0}.	正在转移{0}。
 # 51BD01 uses this fixed 5AD9B4 native action.

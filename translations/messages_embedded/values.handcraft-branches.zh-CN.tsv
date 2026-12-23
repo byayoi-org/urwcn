@@ -15,15 +15,15 @@ craft-requirement-description	A vessel for boiling-based cooking can be either a
 craft-requirement-description	Felled tree sapling.	砍倒的树苗。
 craft-requirement-description	Wooden stakes can be made from slender tree trunks.	可以用细树干制作木桩。
 craft-requirement-description	Use hideworking skill to tan a skin of a fur-bearing animal to get hide.	使用制皮技能鞣制有毛动物的皮，可以制成毛皮。
-craft-requirement-description	Either alder/willow bark (peeled by using timbercraft skill) or animal fat can be used as a tanning material.	桤木或柳树的树皮（用木材加工技能剥取）以及动物脂肪，都可以用作鞣皮材料。
+craft-requirement-description	Either alder/willow bark (peeled by using timbercraft skill) or animal fat can be used as a tanning material.	桤木或柳树的树皮（用伐木技能剥取）以及动物脂肪，都可以用作鞣皮材料。
 craft-requirement-description	Any vegetables excluding berries and mushrooms.	任何蔬菜，不包括浆果和蘑菇。
-craft-requirement-description	Net floats are made of either birch or pine bark. These can harvested by using the TIMBERCRAFT skill.	渔网浮子用桦树皮或松树皮制成。可以使用木材加工技能采集这些树皮。
+craft-requirement-description	Net floats are made of either birch or pine bark. These can harvested by using the TIMBERCRAFT skill.	渔网浮子用桦树皮或松树皮制成。可以使用伐木技能采集这些树皮。
 craft-requirement-description	Spear hafts are carved of wood and be crafted by yourself.	矛柄用木材削成，你可以自行制作。
 craft-requirement-description	There are many kind of iron spear heads for different types of spears. They need to hafted to make a proper working spear.	不同种类的矛使用不同的铁矛头。需要给矛头装上柄，才能成为可用的矛。
 craft-requirement-description	Axe hafts are carved of wood and be crafted by yourself.	斧柄用木材削成，你可以自行制作。
 craft-requirement-description	There are many kind of iron axe heads for different types of axes. They need to hafted to make a proper working axe.	不同种类的斧头使用不同的铁斧头部件。需要装上柄，才能成为可用的斧头。
 craft-requirement-description	Bowstrings need to be crafted separately out of yarn or thin cord.	弓弦需要用纱线或细绳另行制作。
-craft-requirement-description	Use TIMBERCRAFT skill to cut twigs from a birch.	使用木材加工技能从桦树上砍取嫩枝。
+craft-requirement-description	Use TIMBERCRAFT skill to cut twigs from a birch.	用伐木技能从桦树上砍下细枝。
 craft-requirement-description	Netting needle is a wooden tool used to make nets. It can be crafted by yourself.	织网梭是用于编织渔网的木制工具，你可以自行制作。
 craft-requirement-description	Weapon or tool that be used to hammer things in place. The butt of an axe is commonly used but clubs, pieces of firewood or stones can be used as well.	可用于敲击固定物件的武器或工具。通常使用斧背，也可以使用木棒、柴块或石头。
 craft-requirement-description	Almost any stave, staff and even a club can be used as a primitive threshing tool if proper flail isn't available.	没有合适的连枷时，几乎任何木棍、手杖，甚至木棒，都可以用作简易脱粒工具。
@@ -75,15 +75,15 @@ message.history	(Arrowheads can be made of iron, bone or rock. You can craft som
 message.history	(Axe hafts are carved of wood and be crafted by yourself.)	（斧柄用木材削成，你可以自行制作。）
 message.history	(Axe is preferred, but a sturdy knife for chopping and carving wood can be used as a substitute. )	（最好使用斧头，也可以用能劈砍和雕刻木材的结实刀具代替。）
 message.history	(Bandages can be cut from clothing, including leather and fur, or from a length of cloth.)	（可以将衣物（包括皮衣和毛皮衣物）或一段布料裁成绷带。）
-message.history	(Birch-bark can be harvested by using the TIMBERCRAFT skill.)	（可以使用木工技能采集桦树皮。）
+message.history	(Birch-bark can be harvested by using the TIMBERCRAFT skill.)	（可以使用伐木技能采集桦树皮。）
 message.history	(Bowstrings need to be crafted separately out of yarn or thin cord.)	（弓弦需要用纱线或细绳另行制作。）
-message.history	(Either alder/willow bark (peeled by using timbercraft skill) or animal fat can be used as a tanning material.)	（桤木或柳树的树皮（用木材加工技能剥取）以及动物脂肪，都可以用作鞣皮材料。）
+message.history	(Either alder/willow bark (peeled by using timbercraft skill) or animal fat can be used as a tanning material.)	（桤木或柳树的树皮（用伐木技能剥取）以及动物脂肪，都可以用作鞣皮材料。）
 message.history	(Either leaf tree saplings or wood slats work as a shaft blanks. Wood slats are lumber you can make by yourself.)	（阔叶树苗或木条都可以作为箭杆坯料。木条是可以自行加工的木料。）
 message.history	(Fell small trees to get these.)	（砍倒小树可以取得这些材料。）
 message.history	(Felled tree sapling.)	（砍倒的树苗。）
 message.history	(Flowers and leaves of various plants, which can be harvested by using the AGRICULTURE skill.)	（各种植物的花和叶，可以使用农耕技能采集。）
 message.history	(Leather, fur or cured skin of a large animal - typically a reindeer leather.)	（大型动物的皮革、毛皮或处理过的皮，通常使用驯鹿皮革。）
-message.history	(Net floats are made of either birch or pine bark. These can harvested by using the TIMBERCRAFT skill.)	（渔网浮子用桦树皮或松树皮制成。可以使用木材加工技能采集这些树皮。）
+message.history	(Net floats are made of either birch or pine bark. These can harvested by using the TIMBERCRAFT skill.)	（渔网浮子用桦树皮或松树皮制成。可以使用伐木技能采集这些树皮。）
 message.history	(Netting needle is a wooden tool used to make nets. It can be crafted by yourself.)	（织网梭是用于编织渔网的木制工具，你可以自行制作。）
 message.history	(Ropes, or strong spruce withes can be used.)	（可以使用绳索或结实的云杉柔枝绑条。）
 message.history	(Shovel blade is part of the shovel. It needs to hafted to make a proper working shovel.)	（铲头是铲子的部件，需要装上柄才能成为可用的铲子。）
@@ -96,8 +96,8 @@ message.history	(There are many kind of iron axe heads for different types of ax
 message.history	(There are many kind of iron spear heads for different types of spears. They need to hafted to make a proper working spear.)	（不同种类的矛使用不同的铁矛头。需要给矛头装上柄，才能成为可用的矛。）
 message.history	(Thin cordage such as yarn or cord. You can craft various tying equipment by yourself.)	（纱线或细绳等较细的绳线。你可以自行制作各种捆绑材料。）
 message.history	(To do the this by hand just skip the item selection.)	（若要徒手完成，跳过物品选择即可。）
-message.history	(Use TIMBERCRAFT skill to cut twigs from a birch.)	（使用木材加工技能从桦树上砍取嫩枝。）
-message.history	(Use TIMBERCRAFT skill to cut twigs from a spruce.)	（使用木工技能可以从云杉上砍取嫩枝。）
+message.history	(Use TIMBERCRAFT skill to cut twigs from a birch.)	（用伐木技能从桦树上砍下细枝。）
+message.history	(Use TIMBERCRAFT skill to cut twigs from a spruce.)	（用伐木技能从云杉上砍下细枝。）
 message.history	(Use hideworking skill to tan a skin of a fur-bearing animal to get hide.)	（使用制皮技能鞣制有毛动物的皮，可以制成毛皮。）
 message.history	(Use textilecraft skill to extract fibres from certain plants.)	（使用纺织技能可以从某些植物中提取纤维。）
 message.history	(Use your hideworking skill to tan a skin of non fur-bearing animal to get leather.)	（使用制皮技能鞣制无毛动物的皮，可以制成皮革。）

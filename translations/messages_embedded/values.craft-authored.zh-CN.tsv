@@ -68,7 +68,7 @@ craft-requirement	Slender trunk	细树干
 craft-requirement	Smoked fish	熏鱼
 craft-requirement	Smoked meat	熏肉
 craft-requirement	Spindle or by hand	纺锤或徒手
-craft-requirement	Spruce twigs	云杉嫩枝
+craft-requirement	Spruce twigs	云杉枝
 craft-requirement	Strong cordage	结实的绳索
 craft-requirement	Structure for weaving a net	编网用的支架
 craft-requirement	Tanning material	鞣皮材料
@@ -96,20 +96,20 @@ craft-requirement-description	A good deal of embers remain from burning a fire f
 craft-requirement-description	A spear or an axe for example	例如矛或斧头。
 craft-requirement-description	Almost any big stone can be used as a primitive grinding stone.	几乎任何大石头都可以用作简易磨石。
 craft-requirement-description	Any unprepared meat, fish, mushrooms, berries, vegetables or herbs.	任何未加工的肉、鱼、蘑菇、浆果、蔬菜或草药。
-craft-requirement-description	Birch-bark can be harvested by using the TIMBERCRAFT skill.	可以使用木工技能采集桦树皮。
+craft-requirement-description	Birch-bark can be harvested by using the TIMBERCRAFT skill.	可以使用伐木技能采集桦树皮。
 craft-requirement-description	Drying rack or outer wall of a building is required	需要晾晒架或建筑外墙。
 craft-requirement-description	Fell down big trees for tree trunks	砍倒大树可以取得树干。
 craft-requirement-description	Fell small trees to get these.	砍倒小树可以取得这些材料。
-craft-requirement-description	Like any trees, saplings can be felled by using timbercraft skill.	树苗与其他树木一样，可以使用木工技能砍倒。
+craft-requirement-description	Like any trees, saplings can be felled by using timbercraft skill.	树苗与其他树木一样，可以使用伐木技能砍倒。
 craft-requirement-description	To do the this by hand just skip the item selection.	若要徒手完成，跳过物品选择即可。
 craft-requirement-description	Use textilecraft skill to extract fibres from certain plants.	使用纺织技能可以从某些植物中提取纤维。
-craft-requirement-description	Use TIMBERCRAFT skill to cut twigs from a spruce.	使用木工技能可以从云杉上砍取嫩枝。
+craft-requirement-description	Use TIMBERCRAFT skill to cut twigs from a spruce.	用伐木技能从云杉上砍下细枝。
 craft-requirement-description	Winter months, especially those of early spring, are suitable for the task.	冬季适合进行这项工作，尤其是临近初春的时候。
 craft-requirement-description	Wooden stakes can be made from slender tree trunks via [M]ake-menu.	可以通过制作 [M] 菜单将细树干制成木桩。
-craft-requirement-description	You can chop a trunk into blocks by using timbercraft skill.	可以使用木工技能将树干劈成木块。
+craft-requirement-description	You can chop a trunk into blocks by using timbercraft skill.	可以使用伐木技能将树干劈成木块。
 craft-requirement-description	You can craft simple fishhooks by yourself.	你可以自行制作简易鱼钩。
 craft-requirement-description	You can make yarn by youself using textilecraft skill.	你可以使用纺织技能自行制作纱线。
-craft-requirement-description	You can split boards from big trunks by using a timbercraft skill.	可以使用木工技能将粗树干劈成木板。
+craft-requirement-description	You can split boards from big trunks by using a timbercraft skill.	可以使用伐木技能将粗树干劈成木板。
 craft-requirement-description	You make bandages out of your clothes by using [M]ake command	可以使用制作 [M] 命令将衣物制成绷带。
 craft-requirement-description	You need to be by open water for a proper soaking.	需要在未结冰的水域旁进行浸泡。
 craft-requirement-description	You need to be in a heated room or a building, preferably a sauna.	需要在温暖的房间或建筑内，最好是桑拿房。
@@ -119,7 +119,7 @@ craft-requirement-description	A solid structure to attach cordage and hang the n
 craft-requirement-description	A table, bench or even a big tree trunk will do as a workbench at which manual work is done.	桌子、长凳，甚至粗大的树干，都可以用作手工作业台。
 craft-requirement-description	Almost any stave or staff and even a club can be used as a primitive threshing tool if no proper flail is available.	没有合适的连枷时，几乎任何木棍、手杖，甚至木棒，都可以用作简易脱粒工具。
 craft-requirement-description	Axe is preferred, but a sturdy knife for chopping and carving wood can be used as a substitute. 	最好使用斧头，也可以用能劈砍和雕刻木材的结实刀具代替。
-craft-requirement-description	Either tree bark (harvested with timbercraft skill) or animal fat can be used as tanning material.	树皮（使用木工技能采集）或动物脂肪都可以用作鞣皮材料。
+craft-requirement-description	Either tree bark (harvested with timbercraft skill) or animal fat can be used as tanning material.	树皮（使用伐木技能采集）或动物脂肪都可以用作鞣皮材料。
 craft-requirement-description	Flowers and leaves of various plants, which can be harvested by using the AGRICULTURE skill.	各种植物的花和叶，可以使用农耕技能采集。
 craft-requirement-description	Leather, fur or cured skin of a large animal - typically a reindeer leather.	大型动物的皮革、毛皮或处理过的皮，通常使用驯鹿皮革。
 craft-requirement-description	Turnips, beans, cabbages, peas or similar - excluding berries and mushrooms.	芜菁、豆类、卷心菜、豌豆等，不包括浆果和蘑菇。

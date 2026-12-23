@@ -98,3 +98,11 @@ Applied 040dc30a3dc04c97bdceac348d8491a2 catalog:bc6de1c9635327dd1de51326318d28f
 统一队列请求 `2bc498d2db174764b567ee6e96640817`、批次 `bf548f8a051c4194883632984540b9ef` 已完成 Adapter 增量编译。正式事务 `c228d73e1aa94cd98fc0f5d94a2f4705` 更新 `package/modules/urwcn_adapter.dll`、构建时间及清单，旧件先归入 `回收/20261210-093153-c228d73e1aa94cd98fc0f5d94a2f4705/package/`。Windows PID 368 的 Adapter 第 2 代已返回 `Applied`，正式文件、发布清单与回执的 SHA-256 一致。已经打开的需求窗口由下次原生构建取用两处新绑定，画面未运行验收。
 
 并行任务随后在批次 `dd1ffc863b574f96aefa7a035f58c9dc` 发布消息词库。该批沿用本次 Adapter 二进制及相同哈希，PID 368 的 Adapter 第 3 代返回 `Applied`。
+
+## 2026-12-23 云杉枝需求与伐木技能
+
+`0046BBF0` 的材料分支 `0xCA` 选用 `00599F40` 的说明 `Use TIMBERCRAFT skill to cut twigs from a spruce.`。[技能表](../../translations/messages_embedded/values.skills.zh-CN.tsv)将 `TIMBERCRAFT` 译作“伐木”，将 `CARPENTRY` 译作“木工”。材料说明改为“用伐木技能从云杉上砍下细枝。”，其余提到该技能的需求、菜单回显、对话和消息历史同步更正。配方的 `Spruce twigs` 和采集结果的 `spruce twigs` 均沿用物品栏的“云杉枝”。上方逐项文本清单保留采集当时的译文。
+
+`0046505C` 以 `?(%d) ` 构建序号，`0046522E` 将整句交给 `004F6510`。[原生首字符处理](settlement-message-display-review.md)会读取 ASCII `?` 设置颜色并略去该字符。旧译文中的全角“？”会被显示出来。现将格式改为 `?（%d）`，序号和数量仍取原生实参。既有 `modules/adapter/native_message_flow.cpp:238,253` 的 `snapshot` 和 `paint` 仍保存并重绘消息页，影响原生缓存管理，待整改。本批只修改词库。
+
+统一队列请求 `76cf1c49b49e4dd99099698f2b6ce955`、批次 `9ef37e255f324bc0bf200c36af239f11` 的 Windows 词库模块增量构建成功。事务 `41503b9ac4a74d36be7211b322efc7a7` 更新了 `package/catalog/zh-CN/messages.tsv` 和 `package/release.json`，旧件已归入 `回收/20261223-141418-41503b9ac4a74d36be7211b322efc7a7/package/`。未热加载、启动游戏或运行测试。

@@ -4092,7 +4092,7 @@ requirement-msg	%s %s	%s%s
 requirement-msg	%s %s * %u	%s%s×%u
 requirement-msg	%s of %s * %u	%s%s×%u
 requirement-msg	%s	%s
-requirement-msg	?(%d) 	？（%d）
+requirement-msg	?(%d) 	?（%d）
 requirement-msg	, or 	，或
 requirement-msg	 or 	或
 requirement-msg	 or by hand	或徒手
