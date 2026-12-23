@@ -197,6 +197,12 @@ Status format(Frame& frame,const char* source,
 void append(MessageText& destination,const MessageText& value) {
     destination=native_message_source::concat({std::move(destination),value});
 }
+// 407807 selects the last word of the terrain name, then 40782C appends 58D524.
+constexpr char sapling_suffix[]=" sapling";
+MessageText sapling_name(const char* species) {
+    return native_message_source::concat({message_source_lookup("tree",species),
+        message_source_lookup("geography.terrain-part",sapling_suffix)});
+}
 MessageText number(u32 word) {
     return native_message_source::scalar(native_message_source::Scalar::signed32,word,"%d");
 }
@@ -419,9 +425,7 @@ Status dispatch(const NativeEvent& event,DispatchResult&,bool& handled) {
     case area_neighbor_copy:
         message_bind_source(ptr<char>(event.frame->ebp-0x140),frame.second);break;
     case sapling_last_word:
-        if(event.phase==NativePhase::after) frame.body=native_message_source::concat({
-            message_source_lookup("tree",ptr<char>(event.frame->eax)),
-            message_source_lookup("geography.terrain-part"," sapling")});
+        if(event.phase==NativePhase::after) frame.body=sapling_name(ptr<char>(event.frame->eax));
         break;
     case tree_conditions:
         frame.first=native_message_source::concat({std::move(frame.first),

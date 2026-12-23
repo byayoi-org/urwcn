@@ -737,6 +737,10 @@ const Grammar& history_grammar() {
         Grammar result(std::begin(history_forms),std::end(history_forms),
             std::begin(history_words),std::end(history_words));
         for(const auto& word:lexemes) {
+            // FE2B0 receives 407730's complete name. Bare species still use
+            // their terrain entries (e.g. birch and birch sapling differ).
+            if(std::strcmp(word.domain,"tree")==0)
+                result.words[std::string(word.source)+windows_message_geography::sapling_suffix].push_back(&word);
             if(std::strcmp(word.domain,"npc")==0 || std::strcmp(word.domain,"terrain")==0 ||
                std::strcmp(word.domain,"geography.snow")==0 || std::strcmp(word.domain,"geography.crust")==0 ||
                std::strcmp(word.domain,"activity")==0 || std::strcmp(word.domain,"skill")==0 ||
@@ -1017,6 +1021,11 @@ bool parse_history_impl(const std::string& input,char kind,Text& output) {
     const auto& data=history_grammar();
     const auto word=data.words.find(input);
     if(word!=data.words.end()) {
+        if(kind=='g') for(const auto* lexeme:word->second)
+            if(std::strcmp(lexeme->domain,"tree")==0) {
+                output=windows_message_geography::sapling_name(lexeme->source);
+                return true;
+            }
         for(const auto* lexeme:word->second) if(kind==lexeme->kind ||
             (kind=='w' && lexeme->kind=='p') ||
             (kind=='O' && std::strcmp(lexeme->domain,"activity")==0) ||
