@@ -87,3 +87,9 @@ Applied c3b60885ec374109a26c208eac78d4ac catalog:bf126890ba7042524fd8a606e94d539
 新Adapter的构建文件、正式文件、发布清单及Applied回执的SHA-256均为 `00b30991882a1138d31c71b5877ca4cd2fde9e6b64a37b536eb9db48ac39d383`。已分别完整读取请求JSON、批次日志、发布JSON，并读取归档文件清单及新旧Adapter身份。根 `urwcn_launcher.exe` 继续加载同一正式包，当前进程已完成授权兼容交接，无需重启，没有平行修复包。
 
 本次源码修改、产物编译、正式发布和兼容交接均已完成。未启动、关闭、重启或操作游戏，未运行测试、创建测试用例、测试脚本或断言；Applied只证明业务模块交接，画面由用户验收。既有待整改项仍按上节记录保留。
+
+## 2026-12-23 手工制作分类“渔具”
+
+[原生 F 项](settlement-menu-label-sources.tsv#L67)的 `menu.label / Fishing` 和[制作子菜单标题](20261112-handcraft-menu-titles.tsv#L12)的 `menu.title / FISHING` 统一译为“渔具”。上表保留当时的译文。钓鱼动作菜单 `Fishing options` 仍为“钓鱼选项”，技能名称和快捷键不变。
+
+Windows 词库增量构建成功（请求 `c843909578964f50af6f901de466f588`，批次 `3a0aa8bccc284aadaf546e88f34460af`）。正式发布同步了当前词库，包括先前提交 `7014764` 的 26 条修订。旧词库、构建时间和清单已归入 `回收/20261223-205423-326cfb5bffad4d958a90a24d62ddebb9/package/`。未热加载、启动游戏或运行测试。
