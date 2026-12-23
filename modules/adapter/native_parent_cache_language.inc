@@ -175,10 +175,13 @@ extern "C" __attribute__((naked)) void URWCN_CALL urwcn_parent_inventory(const I
 u32 continuation(const void* target) {
     return static_cast<u32>(reinterpret_cast<std::uintptr_t>(target)-host->image_base);
 }
-u32 named_slot(const char* name) {
-    u32 index=0;
-    while(std::strcmp(name,at<char>(0xA1C1AC0+index*100))!=0) ++index;
-    return static_cast<u32>(native_ui_cache_owners::Slot::named0)+index;
+std::optional<u32> named_restore_for_language(const char* name) {
+    // 10C6D9..10C6DC returns without a restore when none of the four
+    // names match. Only the native match has a language revision to query.
+    const auto match=native_ui_cache_owners::find_named(name);
+    if(match && native_ui_scene::cache_needs_language(static_cast<u32>(*match)))
+        return static_cast<u32>(*match);
+    return std::nullopt;
 }
 u32 saved_selection(u32 slot) {
     const auto& menu=native_menu_model::paint_records(native_ui_scene::saved_menu(slot));
@@ -286,8 +289,9 @@ Status inventory_query_parent(u32 query_owner) {
 }
 Status restore_parent(const NativeEvent& event) {
     const auto name=ptr<const char>(event.frame->ecx);
-    const auto slot=named_slot(name);
-    if(!native_ui_scene::cache_needs_language(slot)) return Status::ok;
+    const auto restore=named_restore_for_language(name);
+    if(!restore) return Status::ok;
+    const auto slot=*restore;
     const auto caller=*ptr<const u32>(event.frame->ebp+4)-static_cast<u32>(host->image_base);
     const auto parent=*ptr<const u32>(event.frame->ebp);
     const auto flip=*at<u32>(0x61BBA5C);
@@ -313,8 +317,9 @@ Status restore_parent(const NativeEvent& event) {
 }
 Status restore_course_parent(const NativeEvent& event) {
     const auto name=ptr<const char>(event.frame->ecx);
-    const auto slot=named_slot(name);
-    if(!native_ui_scene::cache_needs_language(slot)) return Status::ok;
+    const auto restore=named_restore_for_language(name);
+    if(!restore) return Status::ok;
+    const auto slot=*restore;
     const auto current_root=native_root_component::current();
     const auto flip=*at<u32>(0x61BBA5C);
     *at<u32>(0x61BBA5C)=1;
@@ -340,9 +345,7 @@ Status course_reward(u32 selected) {
     select(selected);
     return Status::ok;
 }
-Status quantity_parent(u32 owner,bool bounded) {
-    const auto name=address(at<void>(0x1AA704));
-    const auto slot=named_slot(ptr<const char>(name));
+Status quantity_parent(u32 owner,bool bounded,u32 name,u32 slot) {
     const auto current_root=native_root_component::current();
     native_root_component::activate(native_ui_scene::saved_background(slot));
     reinterpret_cast<void (__fastcall *)(u32)>(host->image_base+0x10C690)(name);
@@ -360,8 +363,11 @@ Status quantity_parent(u32 owner,bool bounded) {
     return status;
 }
 Status quantity_page(u32 owner,u32 body,u32 minimum,bool bounded,u32 selected,bool editing) {
-    auto status=quantity_parent(owner,bounded);
-    if(status!=Status::ok) return status;
+    const auto name=address(at<void>(0x1AA704));
+    if(const auto slot=native_ui_cache_owners::find_named(ptr<const char>(name))) {
+        const auto status=quantity_parent(owner,bounded,name,static_cast<u32>(*slot));
+        if(status!=Status::ok) return status;
+    }
     const auto maximum=*ptr<const u32>(body+0x14);
     if(bounded) {
         constructing=Construction::quantity_bounded;
@@ -391,8 +397,9 @@ Status quantity_page(u32 owner,u32 body,u32 minimum,bool bounded,u32 selected,bo
 // native rect pointer remains owned by the suspended enclosing game frame.
 Status restore_named_parent(const NativeEvent& event,Status (*construct)()) {
     const auto name=event.frame->ecx;
-    const auto slot=named_slot(ptr<const char>(name));
-    if(!native_ui_scene::cache_needs_language(slot)) return Status::ok;
+    const auto restore=named_restore_for_language(ptr<const char>(name));
+    if(!restore) return Status::ok;
+    const auto slot=*restore;
     const auto index=slot-static_cast<u32>(native_ui_cache_owners::Slot::named0);
     const auto rect=*at<u32>(0xA1C1CA0+index*sizeof(u32));
     const auto flip=*at<u32>(0x61BBA5C);
@@ -497,11 +504,11 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
     }
     if(event.id==quantity_restore || event.id==quantity_bounded_restore) {
         handled=true;
-        const auto slot=named_slot(ptr<const char>(event.frame->ecx));
-        if(!native_ui_scene::cache_needs_language(slot)) return Status::ok;
+        const auto slot=named_restore_for_language(ptr<const char>(event.frame->ecx));
+        if(!slot) return Status::ok;
         const auto flip=*at<u32>(0x61BBA5C);
         *at<u32>(0x61BBA5C)=1;
-        const auto status=quantity_parent(event.frame->ebp,event.id==quantity_bounded_restore);
+        const auto status=quantity_parent(event.frame->ebp,event.id==quantity_bounded_restore,event.frame->ecx,*slot);
         *at<u32>(0x61BBA5C)=flip;
         return status;
     }

@@ -311,10 +311,7 @@ void renderer_retired(native_text_resource::SourceKey key) {
 }
 Revision current() { return active_revision; }
 bool materializing() { return painting; }
-void cache_saved(Slot slot) {
-    if(painting) return;
-    synchronize_root();
-    if(!active_revision) return;
+static Revision freeze_parent() {
     // The native save freezes the source of the pixels it has just copied.
     // Its next construction layer consumes this retained source as its base.
     // Detached menu sources preserve English input/model values; SDL pixels
@@ -354,16 +351,25 @@ void cache_saved(Slot slot) {
     for(const auto menu:independent_menus) native_menu_component::release(menu);
     const auto frozen_revision=next_revision++;
     containers.emplace(frozen_revision,std::move(frozen));
-    caches[slot]=frozen_revision;
-    cache_languages[slot]=language_revision;
-    const auto existing_source=cache_sources.find(slot);
-    const auto cache_slot=static_cast<native_ui_cache_owners::Slot>(slot);
-    const auto constructor=native_targets::component_surface_source(native_ui_cache_owners::surface(cache_slot));
-    if(existing_source==cache_sources.end()) cache_sources.emplace(slot,CacheIdentity{next_cache_lifetime++,constructor});
-    else existing_source->second.constructor=constructor;
     const auto background=containers.find(frozen_revision)->second.background;
     active_revision=next_revision++;
     containers.emplace(active_revision,Container{background,frozen_revision,{}});
+    return frozen_revision;
+}
+void cache_saved(Slot slot) {
+    if(painting) return;
+    synchronize_root();
+    if(!active_revision) return;
+    const auto cache_slot=static_cast<native_ui_cache_owners::Slot>(slot);
+    // 488F62 saves the work rectangle for 48A19A / 48A21C, not a new
+    // page. Borrow the current revision for saved_background() until the
+    // native clear. No frozen parent chain survives successive work windows.
+    caches[slot]=native_ui_cache_owners::is_work_background(cache_slot) ? active_revision : freeze_parent();
+    cache_languages[slot]=language_revision;
+    const auto existing_source=cache_sources.find(slot);
+    const auto constructor=native_targets::component_surface_source(native_ui_cache_owners::surface(cache_slot));
+    if(existing_source==cache_sources.end()) cache_sources.emplace(slot,CacheIdentity{next_cache_lifetime++,constructor});
+    else existing_source->second.constructor=constructor;
     retire_unused();
 }
 void cache_retired(Slot slot) {

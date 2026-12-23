@@ -1,7 +1,6 @@
 #include "native_ui_cache_owners.h"
 #include <array>
 #include <cstring>
-#include <optional>
 
 namespace urwcn::adapter::native_ui_cache_owners {
 namespace {
@@ -80,6 +79,9 @@ template<class T> T* at(u32 rva) {
 Slot named_slot(u32 index) {
     return static_cast<Slot>(static_cast<u32>(Slot::named0)+index);
 }
+// 10C697..10C6DC walks [A1C1AC0,A1C1C50) in 64h-byte records.
+constexpr u32 named_count=static_cast<u32>(Slot::named3)-static_cast<u32>(Slot::named0)+1;
+const char* slot_name(u32 index) {return at<const char>(0xA1C1AC0+index*0x64);}
 
 std::optional<Copy> identify(u32 caller_return,const void* source,const void* destination) {
     for(const auto& site:copies) {
@@ -89,9 +91,13 @@ std::optional<Copy> identify(u32 caller_return,const void* source,const void* de
         if((saving ? source : destination)!=main) return std::nullopt;
         const auto cache=saving ? destination : source;
         if(site.family==Family::named) {
-            for(u32 index=0;index<4;++index) {
-                const auto owner=*at<void*>(0xA1C1CC4+index*sizeof(u32));
-                if(owner && cache==owner) return Copy{named_slot(index),site.operation};
+            for(u32 index=0;index<named_count;++index) {
+                // 10C51A clears the name; 10C526 frees the surface but
+                // leaves its address in the owner field.
+                if(!*slot_name(index)) continue;
+                const auto slot=named_slot(index);
+                const auto owner=surface(slot);
+                if(owner && cache==owner) return Copy{slot,site.operation};
             }
             return std::nullopt;
         }
@@ -124,6 +130,19 @@ void initialize(std::uintptr_t image_base) {
 }
 void set_callbacks(const Callbacks& observers) { callbacks=observers; }
 
+std::optional<Slot> find_named(const char* name) {
+    for(u32 index=0;index<named_count;++index) {
+        if(std::strcmp(slot_name(index),name)==0) return named_slot(index);
+    }
+    return std::nullopt;
+}
+bool is_work_background(Slot slot) {
+    // 488F2E / 48A181 / 48A217 use the same native "spend" name. Its
+    // rectangle is borrowed from the work frame, not a child UI page.
+    return slot>=Slot::named0 && slot<=Slot::named3 &&
+        std::strcmp(slot_name(static_cast<u32>(slot)-static_cast<u32>(Slot::named0)),"spend")==0;
+}
+
 u32 owner_field(Slot slot) {
     switch(slot) {
     case Slot::first:return 0xA1C2014;
@@ -136,7 +155,9 @@ void* surface(Slot slot) {return *at<void*>(owner_field(slot));}
 Status before_blit(u32 caller_return,const void* source,const void* destination,
     const render::Rect* source_rect,render::Rect* destination_rect,BlitPreparation& prepared) {
     const auto copy=identify(caller_return,source,destination);
-    if(copy && copy->operation==Operation::restore) {
+    // The work window's 10C70B copy restores the native rectangle itself.
+    // It does not activate a page or leave a region in the scene registry.
+    if(copy && copy->operation==Operation::restore && !is_work_background(copy->slot)) {
         prepared.restoring=true;prepared.slot=copy->slot;
         return callbacks.before_restore(copy->slot,{source,source_rect,destination_rect},prepared.restore);
     }

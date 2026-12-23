@@ -1,6 +1,7 @@
 #pragma once
 #include "../../sdk/host_abi.h"
 #include "../render/sdl_api.h"
+#include <optional>
 #include <vector>
 
 namespace urwcn::adapter::native_ui_cache_owners {
@@ -48,6 +49,9 @@ void after_blit(u32 caller_return_rva,const void* source,const void* destination
     const BlitPreparation&,int native_result);
 u32 owner_field(Slot);
 void* surface(Slot);
+// Same ordered name lookup as the game's 10C690 restore.
+std::optional<Slot> find_named(const char* name);
+bool is_work_background(Slot);
 
 // Resource creation/replacement and the original named-slot clear retire
 // only the corresponding native cache's ownership binding.

@@ -205,7 +205,9 @@ Status wait(const NativeEvent& event) {
     // frame's -408h scratch. Its source is neither copied nor reconstructed.
     const auto owner=*ptr<const u32>(event.frame->ebp);
     const auto name=address(at<void>(0x1B1AD8));
-    const auto slot=native_parent_cache_language::named_slot(ptr<const char>(name));
+    const auto match=native_ui_cache_owners::find_named(ptr<const char>(name));
+    if(!match) return Status::ok;
+    const auto slot=static_cast<u32>(*match);
     const auto rect=*at<u32>(0xA1C1CA0+(slot-static_cast<u32>(native_ui_cache_owners::Slot::named0))*4);
     const auto flip=*at<u32>(0x61BBA5C);
     *at<u32>(0x61BBA5C)=1;
