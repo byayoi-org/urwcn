@@ -260,6 +260,10 @@ Status construct(const NativeEvent& event,const HookSpec& hook,const EventInputs
         const SourceKey source_key{native_root_component::current(),0xA40EB30ull+args[4]*4ull,0};
         handle=upsert_hud_status_cell(source_key,inputs,label_source);
     } else if(target==0xFEE50 || target==0xFEF00) {
+        // 48935F and 48A1C6 / 48A230 still refresh values after death.
+        // This root never ran FA2A0's cell constructors. Keep the native
+        // value call (and hud_lend's text), without updating a gameplay cell.
+        if(gameplay_hud_ended()) return Status::ok;
         const auto native_record=std::find_if(std::begin(hud_value_calls),std::end(hud_value_calls),
             [&](const HudValueCall& value){return value.site==hook.site_rva;});
         const SourceKey source_key{native_root_component::current(),native_record->record_field,0};
@@ -409,6 +413,11 @@ struct Reader {
 };
 }
 
+bool gameplay_hud_ended() {
+    // 3.89.1: 4E755C writes -1 after the final notice and memorial.
+    // 489D9C and 4550F6 consume this same state when unwinding work/input.
+    return windows_build::is_3891() && *reinterpret_cast<const std::int32_t*>(base+0xA2D0BC4)==-1;
+}
 void configure(std::uintptr_t image_base,const PaintServices& paint_services) {
     base=image_base;services=paint_services;preparing=false;restoring_builder=false;
     parser_owner_depth=0;native_owner_depth=0;native_parser_without_recording_depth=0;source_resolution_depth=0;

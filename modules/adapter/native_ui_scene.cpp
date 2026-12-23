@@ -312,11 +312,18 @@ void renderer_retired(native_text_resource::SourceKey key) {
 Revision current() { return active_revision; }
 bool materializing() { return painting; }
 static Revision freeze_parent() {
+    // 45555C saves "gamebuffer", then 455585 saves FIRST before any UI
+    // construction. An empty layer inherits exactly its frozen parent.
+    // Keep the two native slots independent without making FIRST retain
+    // another generation of the same background on every 435ABA loop.
+    const auto& active=containers.find(active_revision)->second;
+    if(active.parent && active.children.empty()) return active.parent;
+
     // The native save freezes the source of the pixels it has just copied.
     // Its next construction layer consumes this retained source as its base.
     // Detached menu sources preserve English input/model values; SDL pixels
     // and generated text are never copied into the source container.
-    auto frozen=containers.find(active_revision)->second;
+    auto frozen=active;
     std::map<native_menu_component::Handle,native_menu_component::Handle> menu_snapshots;
     std::vector<native_menu_component::Handle> independent_menus;
     for(auto& child:frozen.children) {

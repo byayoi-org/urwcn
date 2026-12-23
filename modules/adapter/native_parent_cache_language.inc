@@ -520,6 +520,10 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
     if(event.id>=stats_restore && event.id<=positioned_parent_restore) {
         handled=true;
         if(event.id==herb_parent_restore) return Status::ok;
+        // 48A19A / 48A21C still restore the native work rectangle after
+        // death. A language change must not rebuild the ended HUD over it.
+        if((event.id==spend_restore || event.id==spend_abort_restore) &&
+           native_component_binding::gameplay_hud_ended()) return Status::ok;
         if(event.id==emote_restore || event.id==chat_restore)
             return restore_named_parent(event,native_conversation_language::rebuild);
         return restore_hud_named(event);

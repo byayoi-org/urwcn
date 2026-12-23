@@ -16,6 +16,9 @@ void set_parser_source_decoder(DecodeParserSource);
 void set_parser_source_encoder(EncodeParserSource);
 void register_hooks(std::vector<HookSpec>&);
 
+// Native session phase, not a lookup in the retained component registry.
+bool gameplay_hud_ended();
+
 // Each dispatch is synchronous. No NativeEvent, frame, argument pointer or
 // borrowed display buffer survives finish_event. Ordinary CALL display buffers
 // remain owned only until that same CALL's After notification.

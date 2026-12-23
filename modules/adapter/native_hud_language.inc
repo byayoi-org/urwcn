@@ -346,7 +346,7 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
     }
     if(event.id==message_input) {
         if(event.phase==NativePhase::after && event.frame->eax==static_cast<u32>(-2) &&
-            native_language_redraw::pending(messages_view)) {
+            !native_component_binding::gameplay_hud_ended() && native_language_redraw::pending(messages_view)) {
             const auto status=native_language_redraw::pending(hud_view) ? native_parent_cache_language::game_parent() : Status::ok;
             return status==Status::ok ? messages(event.frame->ebp,event.frame) : status;
         }

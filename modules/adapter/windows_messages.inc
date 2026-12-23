@@ -306,7 +306,10 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
             } else result.resume_rva=*ptr<char>(event.frame->ebx)=='*'?0xf65c7:0xf65d4;
             break;
         case flow_accept:
-            if(!painting) {
+            // After 4E755C the work epilogue can still call F6510. Its
+            // capture/borrow/finish belong to that immediate native call,
+            // not to the FA33F message panel of the previous background.
+            if(!painting && !native_component_binding::gameplay_hud_ended()) {
                 const auto root=native_root_component::current();
                 const auto handle=native_message_flow::append(
                     {root,0x61A8CE4,static_cast<u32>(TextComponent::message_literal)},event.frame->ebp,
