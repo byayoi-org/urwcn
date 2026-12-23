@@ -164,24 +164,36 @@ inline Status retire_tracking_hooks(std::uintptr_t native_image,HMODULE resident
     return Status::ok;
 }
 
-// Windows 3.89.1's published animal-list hook covers its loop's return target.
-// The current resident (SHA-256 7342e826...29d07d) has inline bridge RVA 61A1h.
-// Restore this entry before installing the new CALL observer; ID 18848h stays
-// retired. No cached function pointer or serialized route names this inline.
-inline Status retire_animal_list_hook(std::uintptr_t native_image,HMODULE resident_loader) {
-    const auto image_base=static_cast<u32>(native_image);
+// Both published 3.89.1 list hooks covered a native string loop's back edge.
+// Recognize both sites before restoring either. The two old IDs stay retired.
+inline Status retire_list_hooks(const HostApi& api,HMODULE resident_loader) {
+    const auto image_base=static_cast<u32>(api.image_base);
     const auto loader_base=static_cast<u32>(reinterpret_cast<std::uintptr_t>(resident_loader));
-    detail::Removal entry{};
-    entry.spec={0x18848,HookKind::inline_code,0x1423D3,0,0,5,{0x8B,0xD6,0x8A,0x02,0x42}};
-    entry.original=image_base;
-    std::array<std::uint8_t,5> installed{};
-    if(!detail::read(image_base+entry.spec.site_rva,installed.data(),installed.size())) return Status::invalid;
-    if(std::memcmp(installed.data(),entry.spec.expected,installed.size())==0) return Status::ok;
-    if(installed[0]!=0xE9) return Status::invalid;
-    entry.thunk=detail::jump_target(image_base+entry.spec.site_rva,installed.data());
-    if(!detail::published_thunk(entry,loader_base+0x61A1,image_base)) return Status::invalid;
-    return detail::write_code(image_base+entry.spec.site_rva,entry.spec.expected,entry.spec.byte_count)
-        ? Status::ok : Status::failed;
+    std::array<detail::Removal,2> removals{};
+    removals[0].spec={0x18848,HookKind::inline_code,0x1423D3,0,0,5,{0x8B,0xD6,0x8A,0x02,0x42}};
+    removals[1].spec={0x1885C,HookKind::inline_code,0x1C8CF,0,0,5,{0x8B,0xF2,0x8A,0x02,0x42}};
+    for(auto& entry:removals) {
+        const auto site=image_base+entry.spec.site_rva;
+        std::array<std::uint8_t,5> installed{};
+        if(!detail::read(site,installed.data(),installed.size())) return Status::invalid;
+        if(std::memcmp(installed.data(),entry.spec.expected,installed.size())==0) continue;
+        if(installed[0]!=0xE9) return Status::invalid;
+        // install_hooks and urwcn_inline_bridge RVAs belong to the same loader.
+        u32 bridge;
+        switch(reinterpret_cast<std::uintptr_t>(api.install_hooks)-loader_base) {
+        case 0x62A6:bridge=loader_base+0x61A1;break;   // 7342e826
+        case 0x1D0D0:bridge=loader_base+0x1C880;break; // ebb9fde2
+        default:return Status::invalid;
+        }
+        entry.original=image_base;
+        entry.thunk=detail::jump_target(site,installed.data());
+        if(!detail::published_thunk(entry,bridge,image_base)) return Status::invalid;
+    }
+    for(const auto& entry:removals) {
+        if(entry.thunk && !detail::write_code(image_base+entry.spec.site_rva,
+            entry.spec.expected,entry.spec.byte_count)) return Status::failed;
+    }
+    return Status::ok;
 }
 
 // Call only at the same recorded main-thread transaction boundary. A binding

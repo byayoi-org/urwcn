@@ -33,7 +33,7 @@ enum : u32 {return_start=0x1884E,return_item_format,return_item_append,return_mo
 enum : u32 {debt_start=0x18853,debt_item_format,debt_item_append,debt_more_append,debt_finish};
 enum : u32 {demand_clear=0x18858,demand_format};
 constexpr u32 native_list_word_selection=0x1885A;
-enum : u32 {robbery_clear=0x1885B,robbery_item,robbery_append,robbery_join,robbery_format};
+enum : u32 {robbery_clear=0x1885B,retired_robbery_item,robbery_append,robbery_join,robbery_format};
 constexpr u32 reward_action=0x18862;
 constexpr u32 gift_item_copy=0x18863,gift_player_sentence=0x18864;
 enum : u32 {chat_resource_copy_first=0x18865,chat_resource_copy_second,chat_resource_copy_third};
@@ -68,6 +68,7 @@ constexpr u32 companion_activity_sentence=0x188B9;
 enum : u32 {companion_remaining_sentence=0x188BA,companion_escort_sentence};
 enum : u32 {companion_prepared_sentence=0x188BC,companion_agreed_sentence,companion_leaving_sentence};
 constexpr u32 animal_option=0x188BF;
+constexpr u32 robbery_item_copy=0x188C0;
 constexpr u32 sidebar_sites[]{0x134842,0x1348A6,0x1348D4,0x134923,
     0x134956,0x1349BB,0x134A65,0x134AAD};
 void append_hooks(std::vector<HookSpec>& hooks) {
@@ -161,7 +162,9 @@ void append_hooks(std::vector<HookSpec>& hooks) {
     hooks.push_back(call(demand_format,0x133EC6,0x10D0,3));
     hooks.push_back(inline_hook(native_list_word_selection,0x161FD8,{0x69,0xC3,0x82,0,0,0}));
     hooks.push_back(call(robbery_clear,0x1C66A,0x18AE60,3));
-    hooks.push_back(inline_hook(robbery_item,0x1C8CF,{0x8B,0xF2,0x8A,0x02,0x42}));
+    // 41C8D6 and 41C8E6 loop to 41C8D1 and 41C8E0. At 41C8E8 both
+    // scans have finished, and ESI still names the item before REP MOVS.
+    hooks.push_back(inline_hook(robbery_item_copy,0x1C8E8,{0x8B,0xCA,0xC1,0xE9,0x02}));
     auto robbery_separator=inline_hook(robbery_append,0x1C90A,{0x66,0xA1,0,0,0,0});
     std::memcpy(robbery_separator.expected+2,&separator,4);hooks.push_back(robbery_separator);
     hooks.push_back(call(robbery_join,0x13E358,0x1627A0,0));
@@ -584,6 +587,8 @@ MessageText list_sentence(const std::vector<MessageText>& items,bool debt,bool i
         {native_message_source::concat(std::move(list))},{"{0}"});
 }
 Status dispatch(const NativeEvent& event,DispatchResult&,bool& handled) {
+    const bool robbery=event.id==robbery_clear || event.id==robbery_item_copy ||
+        (event.id>=robbery_append && event.id<=robbery_format);
     handled=event.id==title_format || event.id==animal_option || event.id==smith_skill_quality || (event.id>=companion_activity_sentence && event.id<=companion_leaving_sentence) || (event.id>=skill_weapon_first && event.id<=skill_craft_same) || event.id==terrain_village_culture || (event.id>=person_far && event.id<=person_period) || event.id==reward_action || event.id==delivery_question || event.id==same_blacksmith_skilled || event.id==same_blacksmith_named || event.id==same_sage_named || event.id==order_progress_time || event.id==order_ready_time || event.id==self_introduction || event.id==gift_item_copy || event.id==gift_player_sentence || event.id==crime_rumor_format || event.id==crime_rumor_name_copy || event.id==terrain_direction || event.id==terrain_distance_copy || event.id==terrain_distance_sentence || event.id==missing_companion_sentence || event.id==water_source_sentence || event.id==companion_debt_clear || event.id==companion_debt_sentence ||
         (event.id>=chat_resource_copy_first && event.id<=chat_resource_copy_third) || (event.id>=sidebar_first && event.id<=sidebar_item_index_end) ||
         (event.id>=greeting_copy_first && event.id<=greeting_speech_second) ||
@@ -602,7 +607,7 @@ Status dispatch(const NativeEvent& event,DispatchResult&,bool& handled) {
         (event.id>=return_start && event.id<=return_finish) ||
         (event.id>=debt_start && event.id<=debt_finish) ||
         (event.id>=demand_clear && event.id<=demand_format) ||
-        (event.id>=robbery_clear && event.id<=robbery_format);
+        robbery;
     if(!handled) return Status::ok;
     if(event.id==companion_activity_sentence ||
        (event.id>=companion_prepared_sentence && event.id<=companion_leaving_sentence)) {
@@ -1139,12 +1144,12 @@ Status dispatch(const NativeEvent& event,DispatchResult&,bool& handled) {
         }
         return Status::ok;
     }
-    if(event.id>=robbery_clear && event.id<=robbery_format) {
+    if(robbery) {
         auto* buffer=at<char>(0x27CEE8);
         if(event.id==robbery_clear && event.phase==NativePhase::after)
             message_bind_source(buffer,native_message_source::concat({}));
-        else if(event.id==robbery_item) {
-            const auto* item=ptr<const char>(event.frame->edx);
+        else if(event.id==robbery_item_copy) {
+            const auto* item=ptr<const char>(event.frame->esi);
             auto list=message_source_bound(buffer);
             auto part=message_source_bound(item);
             if(list.kind==native_message_source::Kind::concat) list.children.push_back(std::move(part));
