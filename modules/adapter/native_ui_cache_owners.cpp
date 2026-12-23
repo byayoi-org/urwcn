@@ -106,7 +106,12 @@ std::optional<Copy> identify(u32 caller_return,const void* source,const void* de
         switch(site.family) {
         case Family::first: owner_rva=0xA1C2014;slot=Slot::first;break;
         case Family::second: owner_rva=0xA1BBD24;slot=Slot::second;break;
-        case Family::menu: owner_rva=0xA1C1CE0;slot=Slot::menu;break;
+        case Family::menu:
+            // D118F and 10DBE9 save and restore the same D1120 working
+            // surface. Neither is a new parent page for the item selector.
+            // Leave both copies to the game, without freezing a Scene.
+            if(callbacks.native_item_menu()) return std::nullopt;
+            owner_rva=0xA1C1CE0;slot=Slot::menu;break;
         case Family::named: break;
         }
         const auto owner=*at<void*>(owner_rva);

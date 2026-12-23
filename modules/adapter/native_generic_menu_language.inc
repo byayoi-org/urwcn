@@ -112,13 +112,10 @@ Status query(const NativeEvent& event,bool second) {
     // complete query, before the native sprintf's shared scratch is reused.
     const std::string text=ptr<const char>(*ptr<const u32>(event.frame->ebp-0x43C));
     const auto owner=*ptr<const u32>(event.frame->ebp);
-    Status status;
-    if(second && text=="Are you sure to cancel?")
-        status=native_parent_cache_language::inventory_query_parent(owner);
-    else {
-        native_parent_cache_language::restore_first_hud();
-        status=native_parent_cache_language::game_parent();
-    }
+    // Inventory cancellation also restores FIRST (56570 or 5684B) before
+    // 568C8 enters FBB10. Its query background is not a saved item menu.
+    native_parent_cache_language::restore_first_hud();
+    const auto status=native_parent_cache_language::game_parent();
     if(status!=Status::ok) return status;
     constructing=Construction::query;
     const Query input{address(at<void>(second ? 0xFBB97 : 0xFB938)),owner,address(text.c_str())};

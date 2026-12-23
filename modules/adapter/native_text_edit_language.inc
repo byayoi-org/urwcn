@@ -151,23 +151,24 @@ Status hud() {
     *at<u32>(0xA1C1CB4)=state.cursor_x;*at<u32>(0x61BBB3C)=state.cursor_y;
     return Status::ok;
 }
+void resume_getst(const NativeEvent& event,DispatchResult& result,bool& handled) {
+    // Reuse getst's own complete setup on the real suspended frame. Its
+    // current capacity/color enter unchanged; its native cursor inputs and
+    // background sample come from the just-constructed prompt endpoint.
+    constructing=Construction::origin;
+    const Setup setup{address(at<void>(0x10F5C5)),event.frame->ebp,
+        *ptr<const u32>(event.frame->ebp-0xAC),*ptr<const u32>(event.frame->ebp-0xB4)};
+    urwcn_text_edit_setup(&setup);constructing=Construction::none;
+    event.frame->esi=*ptr<const u32>(event.frame->ebp-0xA4);
+    event.frame->edi=*ptr<const u32>(event.frame->ebp-0xB8);
+    event.frame->ebx=*ptr<const u32>(event.frame->ebp-0xAC);
+    native_language_redraw::completed(native_language_redraw::View::hud);
+    result.resume_rva=0x10F6A0;handled=true;
+}
 Status redraw(const NativeEvent& event,DispatchResult& result,bool& handled,u32 caller) {
     const auto flip=*at<u32>(0x61BBA5C);*at<u32>(0x61BBA5C)=1;
     const auto status=caller==note_caller ? history(event) : hud();
-    if(status==Status::ok) {
-        // Reuse getst's own complete setup on the real suspended frame. Its
-        // current capacity/color enter unchanged; its native cursor inputs and
-        // background sample come from the just-constructed prompt endpoint.
-        constructing=Construction::origin;
-        const Setup setup{address(at<void>(0x10F5C5)),event.frame->ebp,
-            *ptr<const u32>(event.frame->ebp-0xAC),*ptr<const u32>(event.frame->ebp-0xB4)};
-        urwcn_text_edit_setup(&setup);constructing=Construction::none;
-        event.frame->esi=*ptr<const u32>(event.frame->ebp-0xA4);
-        event.frame->edi=*ptr<const u32>(event.frame->ebp-0xB8);
-        event.frame->ebx=*ptr<const u32>(event.frame->ebp-0xAC);
-        native_language_redraw::completed(native_language_redraw::View::hud);
-        result.resume_rva=0x10F6A0;handled=true;
-    }
+    if(status==Status::ok) resume_getst(event,result,handled);
     *at<u32>(0x61BBA5C)=flip;return status;
 }
 Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {

@@ -135,17 +135,6 @@ extern "C" __attribute__((naked)) void URWCN_CALL urwcn_parent_quantity(const Qu
         "movl 4(%ebx),%ecx\n\tmovl 8(%ebx),%edx\n\tcall *(%ebx)\n\t"
         "addl $8,%esp\n\tpopl %ebx\n\tret\n\t");
 }
-struct QuantityPrompt {u32 target,frame,first,second;};
-// The two original More fragments use a native scratch string and balanced
-// argument pushes. Only FBF8E's real EBP and its accepted scalar registers
-// are borrowed; neither fragment enters getst or copies its editing buffer.
-extern "C" __attribute__((naked)) void URWCN_CALL urwcn_parent_quantity_prompt(const QuantityPrompt*) {
-    __asm__ __volatile__(
-        "pushl %ebp\n\tpushl %ebx\n\tpushl %esi\n\tpushl %edi\n\t"
-        "subl $128,%esp\n\tmovl 148(%esp),%eax\n\t"
-        "movl 4(%eax),%ebp\n\tmovl 8(%eax),%ebx\n\tmovl 12(%eax),%edi\n\tcall *(%eax)\n\t"
-        "addl $128,%esp\n\tpopl %edi\n\tpopl %esi\n\tpopl %ebx\n\tpopl %ebp\n\tret\n\t");
-}
 // 1008F0 takes ECX, EDX and a caller-cleaned stack argument. Its plain RET
 // differs from a compiler fastcall with three arguments.
 extern "C" __attribute__((naked)) void URWCN_CALL urwcn_parent_positioned_command(const PositionedCall*) {
@@ -172,9 +161,6 @@ extern "C" __attribute__((naked)) void URWCN_CALL urwcn_parent_inventory(const I
         "call *(%ebx)\n\taddl $28,%esp\n\t"
         "popl %esi\n\tpopl %ebx\n\tret\n\t");
 }
-u32 continuation(const void* target) {
-    return static_cast<u32>(reinterpret_cast<std::uintptr_t>(target)-host->image_base);
-}
 std::optional<u32> named_restore_for_language(const char* name) {
     // 10C6D9..10C6DC returns without a restore when none of the four
     // names match. Only the native match has a language revision to query.
@@ -187,9 +173,9 @@ u32 saved_selection(u32 slot) {
     const auto& menu=native_menu_model::paint_records(native_ui_scene::saved_menu(slot));
     u32 selected{};std::memcpy(&selected,menu.header.data()+0x90,4);return selected;
 }
-void select(u32 selected) {
+void select(u32 selected,u32 color=0) {
     *at<u32>(0x5F54AB0)=selected;
-    reinterpret_cast<void (__fastcall *)(u32,u32)>(host->image_base+0xD0650)(selected,0);
+    reinterpret_cast<void (__fastcall *)(u32,u32)>(host->image_base+0xD0650)(selected,color);
 }
 Status culture(u32 accepted_preview) {
     // The native enclosing hut/title is independent of the accepted culture.
@@ -222,11 +208,33 @@ Status armour(u32 mode,u32 filter,u32 page) {
     reinterpret_cast<void (__fastcall *)(u32,u32)>(host->image_base+0xFC8D0)(mode,filter);
     constructing=Construction::none;return Status::ok;
 }
-Status inventory(u32 parent,u32 body,u32 accepted_preview) {
+Status inventory_page(u32 parent,u32 body) {
+    const auto accepted_preview=*at<u32>(0x2EA934);
+    restore_first_hud();
+    const auto status=game_parent();
+    if(status!=Status::ok) return status;
+    reinterpret_cast<void (URWCN_CALL *)()>(host->image_base+0x10DA10)();
+    reinterpret_cast<void (__fastcall *)(u32,u32)>(host->image_base+0x10C540)(address(at<void>(0x195AFC)),0);
     inventory_body=body;inventory_preview=accepted_preview;constructing=Construction::inventory;
     const InventoryCall input{address(at<void>(0x55060)),parent};
     urwcn_parent_inventory(&input);
     constructing=Construction::none;inventory_body=0;return Status::ok;
+}
+Status inventory_parent(u32 parent,u32 body,bool asking_count) {
+    // 561ED/561EF store the accepted row, reused by 571D5/5721B. It is
+    // distinct from the preview. This empty-title kind-100 menu never
+    // commits a D03F3 Menu child to the background cache.
+    const auto selected=*ptr<const u32>(body+0x1C);
+    const auto status=inventory_page(parent,body);
+    if(status!=Status::ok) return status;
+    if(asking_count) {
+        // 571FC..5721B: map the accepted-row highlight on the current
+        // surface format. The F1 row instead keeps D0650's normal style.
+        using MapRGB=u32 (URWCN_CALL *)(void*,unsigned char,unsigned char,unsigned char);
+        const auto format=*ptr<void*>(*at<u32>(0x61BBB10)+4);
+        select(selected,(*at<MapRGB>(0x18C1F8))(format,0,0xA8,0));
+    } else select(selected);
+    return Status::ok;
 }
 Status family(u32 caller,u32 parent,u32 body,u32 selected,u32 mode,u32 last_preview,u32 source_menu) {
     Status status=Status::ok;
@@ -261,30 +269,10 @@ Status family(u32 caller,u32 parent,u32 body,u32 selected,u32 mode,u32 last_prev
         status=injuries();break;
     case 0xFCF5D:case 0xFCE95:
         status=armour(*ptr<const u32>(parent-0x78),*ptr<const u32>(parent-0x7C),*ptr<const u32>(parent-0x74));break;
-    case 0x56A75:case 0x561ED: {
-        // 6EA934 is the last real item preview. The Menu selection may be F1.
-        const auto accepted_preview=*at<u32>(0x2EA934);
-        restore_first_hud();
-        status=game_parent();
-        if(status!=Status::ok) return status;
-        reinterpret_cast<void (URWCN_CALL *)()>(host->image_base+0x10DA10)();
-        reinterpret_cast<void (__fastcall *)(u32,u32)>(host->image_base+0x10C540)(address(at<void>(0x195AFC)),0);
-        status=inventory(parent,body,accepted_preview);break;
-    }
+    case 0x56A75:
+        return inventory_parent(parent,body,false);
     }
     if(status==Status::ok) select(selected);
-    return status;
-}
-Status inventory_query_parent(u32 query_owner) {
-    // 568C8 -> FBB10: the query's saved EBP is the live inventory owner.
-    // 55060 aligns ESP, allocates 14C4h, then saves three registers.
-    const auto parent=*ptr<const u32>(query_owner);
-    const auto slot=static_cast<u32>(native_ui_cache_owners::Slot::first);
-    const auto source=native_ui_scene::saved_menu(slot);
-    const auto selected=saved_selection(slot);
-    native_menu_component::retain(source);
-    const auto status=family(0x561ED,parent,(parent&~u32{7})-0x14D0,selected,0,0,source);
-    native_menu_component::release(source);
     return status;
 }
 Status restore_parent(const NativeEvent& event) {
@@ -298,7 +286,7 @@ Status restore_parent(const NativeEvent& event) {
     const auto current_root=native_root_component::current();
     native_root_component::activate(native_ui_scene::saved_background(slot));
     *at<u32>(0x61BBA5C)=1;
-    const bool has_menu=caller!=0xB0798 && caller!=0xFB7FD && caller!=0x17DECA;
+    const bool has_menu=caller!=0xB0798 && caller!=0xFB7FD && caller!=0x17DECA && caller!=0x56A75;
     const auto selected=has_menu ? saved_selection(slot) : 0;
     const auto source_menu=has_menu ? native_ui_scene::saved_menu(slot) : 0;
     if(has_menu) native_menu_component::retain(source_menu);
@@ -351,26 +339,28 @@ Status quantity_parent(u32 owner,bool bounded,u32 name,u32 slot) {
     reinterpret_cast<void (__fastcall *)(u32)>(host->image_base+0x10C690)(name);
     Status status{};
     if(!bounded && *ptr<const u32>(owner+4)==host->image_base+0x572AC) {
-        const auto selected=saved_selection(slot);
-        const auto source=native_ui_scene::saved_menu(slot);
-        native_menu_component::retain(source);
-        status=family(0x561ED,*ptr<const u32>(owner),owner+0x10,selected,0,0,source);
-        native_menu_component::release(source);
+        // 572A3/572A4 push two arguments, followed by CALL and PUSH EBP.
+        status=inventory_parent(*ptr<const u32>(owner),owner+0x10,true);
     } else status=game_parent();
     if(status==Status::ok)
         reinterpret_cast<void (__fastcall *)(u32,u32)>(host->image_base+0x10C540)(name,0);
     native_root_component::activate(current_root);
     return status;
 }
-Status quantity_page(u32 owner,u32 body,u32 minimum,bool bounded,u32 selected,bool editing) {
-    const auto name=address(at<void>(0x1AA704));
+Status quantity_page(const NativeEvent& event,bool bounded,bool editing) {
+    // Both D1120 and getst save the quantity frame at [EBP]. The original
+    // FBDC3 MOV ECX,imm32 names askcount in both selectors on each build.
+    const auto owner=*ptr<const u32>(event.frame->ebp);
+    const auto body=event.frame->ebp+8;
+    const auto name=*at<const u32>(0xFBDC4);
     if(const auto slot=native_ui_cache_owners::find_named(ptr<const char>(name))) {
         const auto status=quantity_parent(owner,bounded,name,static_cast<u32>(*slot));
         if(status!=Status::ok) return status;
     }
     const auto maximum=*ptr<const u32>(body+0x14);
     if(bounded) {
-        constructing=Construction::quantity_bounded;
+        const auto minimum=*ptr<const u32>(event.frame->ebp-(editing ? 0xC0 : 0x438));
+        constructing=editing ? Construction::quantity_bounded_prompt : Construction::quantity_bounded;
         reinterpret_cast<void (__fastcall *)(u32,u32)>(host->image_base+0xFC1D0)(minimum,maximum);
     } else {
         // FBD80 has only these two callers. FC160's original title remains
@@ -379,18 +369,10 @@ Status quantity_page(u32 owner,u32 body,u32 minimum,bool bounded,u32 selected,bo
             *ptr<const u32>(owner)-0x408 : 0;
         const QuantityCall input{address(at<void>(0xFBD80)),maximum,format,
             *ptr<const u32>(owner+8),*ptr<const u32>(owner+12)};
-        constructing=Construction::quantity;
+        constructing=editing ? Construction::quantity_prompt : Construction::quantity;
         urwcn_parent_quantity(&input);
     }
     constructing=Construction::none;
-    select(selected);
-    if(editing) {
-        constructing=bounded ? Construction::quantity_bounded_prompt : Construction::quantity_prompt;
-        const QuantityPrompt input{address(at<void>(bounded ? 0xFC3C8 : 0xFBF8E)),owner,
-            bounded ? minimum : maximum,bounded ? maximum : *ptr<const u32>(owner+8)};
-        urwcn_parent_quantity_prompt(&input);
-        constructing=Construction::none;
-    }
     return Status::ok;
 }
 // Each call supplies its statically identified whole parent constructor. The
@@ -440,16 +422,20 @@ Status second_parent(const NativeEvent& event,bool& handled) {
 Status menu(const NativeEvent& event,bool& rebuilt,u32& selected) {
     using View=native_language_redraw::View;
     if(!native_language_redraw::pending(View::hud)) return Status::ok;
-    const auto caller=*ptr<const u32>(event.frame->ebp+4)-static_cast<u32>(host->image_base);
-    if(caller==0xFBF5B || caller==0xFC395) {
+    const bool inventory_wait=in(Scope::inventory_input);
+    const bool bounded=in(Scope::quantity_bounded_input);
+    if(inventory_wait || in(Scope::quantity_input) || bounded) {
         const auto flip=*at<u32>(0x61BBA5C);
         *at<u32>(0x61BBA5C)=1;
-        const auto status=quantity_page(*ptr<const u32>(event.frame->ebp),event.frame->ebp+8,
-            *ptr<const u32>(event.frame->ebp-0x438),caller==0xFC395,selected,false);
+        // D1167 saves the completed controls before D1217 draws selection.
+        const auto status=inventory_wait
+            ? inventory_page(*ptr<const u32>(event.frame->ebp),event.frame->ebp+8)
+            : quantity_page(event,bounded,false);
         *at<u32>(0x61BBA5C)=flip;
         if(status!=Status::ok) return status;
         native_language_redraw::completed(View::hud);rebuilt=true;return Status::ok;
     }
+    const auto caller=*ptr<const u32>(event.frame->ebp+4)-static_cast<u32>(host->image_base);
     if(caller==0x15D4D7) {
         const auto flip=*at<u32>(0x61BBA5C);
         *at<u32>(0x61BBA5C)=1;
@@ -458,7 +444,7 @@ Status menu(const NativeEvent& event,bool& rebuilt,u32& selected) {
         if(status!=Status::ok) return status;
         native_language_redraw::completed(View::hud);rebuilt=true;return Status::ok;
     }
-    if(caller!=0x100645 && caller!=0x100C26 && caller!=0xD7BD5 && caller!=0xFCE95 && caller!=0x561ED)
+    if(caller!=0x100645 && caller!=0x100C26 && caller!=0xD7BD5 && caller!=0xFCE95)
         return Status::ok;
     const auto flip=*at<u32>(0x61BBA5C);
     *at<u32>(0x61BBA5C)=1;
@@ -472,6 +458,27 @@ Status menu(const NativeEvent& event,bool& rebuilt,u32& selected) {
 }
 Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
     handled=false;
+    // The resident CALL bridge owns [EBP+4] until After. Identify the live
+    // wait by its original call token, not by that temporary return address.
+    // CFAF0 already drew these kind-100 controls; a reconstruction does not
+    // enter a second input loop or issue an empty-title CFFB0 paint.
+    const bool quantity=constructing==Construction::quantity || constructing==Construction::quantity_prompt;
+    const bool bounded_quantity=constructing==Construction::quantity_bounded ||
+        constructing==Construction::quantity_bounded_prompt;
+    const auto wait=[&](Scope scope,bool rebuilding) {
+        handled=true;
+        if(event.phase==NativePhase::after) end(event.token);
+        else if(rebuilding) result.skip_original=1;
+        else begin(event,scope);
+        return Status::ok;
+    };
+    switch(event.id) {
+    case inventory_input:return wait(Scope::inventory_input,constructing==Construction::inventory);
+    case quantity_input:return wait(Scope::quantity_input,quantity);
+    case quantity_bounded_input:return wait(Scope::quantity_bounded_input,bounded_quantity);
+    case quantity_getst:return wait(Scope::quantity_getst,constructing==Construction::quantity_prompt);
+    case quantity_bounded_getst:return wait(Scope::quantity_bounded_getst,constructing==Construction::quantity_bounded_prompt);
+    }
     if(windows_build::is_3891() && event.id==command_paint) {
         handled=true;
         if(event.phase==NativePhase::after) {
@@ -486,20 +493,18 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
     if(event.id==native_full_language::name_input_result &&
        event.frame->eax==static_cast<u32>(-2) &&
        native_language_redraw::pending(native_language_redraw::View::hud)) {
-        const auto caller=*ptr<const u32>(event.frame->ebp+4)-static_cast<u32>(host->image_base);
-        if(caller==0xFC08F || caller==0xFC4B9) {
+        const bool bounded=in(Scope::quantity_bounded_getst);
+        if(in(Scope::quantity_getst) || bounded) {
             const auto selected=*at<u32>(0x5F54AB0);
             const auto flip=*at<u32>(0x61BBA5C);
             *at<u32>(0x61BBA5C)=1;
-            const auto status=quantity_page(*ptr<const u32>(event.frame->ebp),event.frame->ebp+8,
-                *ptr<const u32>(event.frame->ebp-0xC0),caller==0xFC4B9,selected,true);
+            const auto status=quantity_page(event,bounded,true);
+            if(status==Status::ok) {
+                *at<u32>(0x5F54AB0)=selected;
+                native_text_edit_language::resume_getst(event,result,handled);
+            }
             *at<u32>(0x61BBA5C)=flip;
-            if(status!=Status::ok) return status;
-            event.frame->esi=*ptr<const u32>(event.frame->ebp-0xA4);
-            event.frame->edi=*ptr<const u32>(event.frame->ebp-0xB8);
-            event.frame->ebx=*ptr<const u32>(event.frame->ebp-0xAC);
-            native_language_redraw::completed(native_language_redraw::View::hud);
-            result.resume_rva=0x10F6A0;handled=true;return Status::ok;
+            return status;
         }
     }
     if(event.id==quantity_restore || event.id==quantity_bounded_restore) {
@@ -537,22 +542,24 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
             result.resume_rva=0x15D762;
         } else result.resume_rva=event.frame->eax==static_cast<u32>(-1) ? 0x15D4D2 : 0x15D4DC;
     }
-    if((event.id==quantity_save && constructing==Construction::quantity) ||
-       (event.id==quantity_bounded_save && constructing==Construction::quantity_bounded)) result.skip_original=1;
-    if((event.id==quantity_input && constructing==Construction::quantity) ||
-       (event.id==quantity_bounded_input && constructing==Construction::quantity_bounded)) {
-        reinterpret_cast<void (URWCN_CALL *)()>(host->image_base+0xCFFB0)();
+    if((event.id==quantity_save && quantity) || (event.id==quantity_bounded_save && bounded_quantity))
         result.skip_original=1;
+    // Continue the native More branch in the very frame that built the
+    // buttons: FBFE3 needs the local initialized at FBE69. After the prompt
+    // take that frame's balanced exit, before the copy, atoi and restore.
+    if(event.id==quantity_result) {
+        if(constructing==Construction::quantity_prompt) result.resume_rva=0xFBF8E;
+        else if(constructing==Construction::quantity) result.resume_rva=0xFC0E7;
+        else result.resume_rva=static_cast<std::int32_t>(event.frame->eax)<100 ? 0xFBF64 : 0xFBF60;
     }
-    if(event.id==quantity_result) result.resume_rva=constructing==Construction::quantity ? 0xFC0E7 :
-        static_cast<std::int32_t>(event.frame->eax)<100 ? 0xFBF64 : 0xFBF60;
-    if(event.id==quantity_bounded_result) result.resume_rva=constructing==Construction::quantity_bounded ? 0xFC1F4 :
-        static_cast<std::int32_t>(event.frame->eax)<100 ? 0xFC39E : 0xFC39A;
-    if((event.id==quantity_getst && constructing==Construction::quantity_prompt) ||
-       (event.id==quantity_bounded_getst && constructing==Construction::quantity_bounded_prompt)) result.skip_original=1;
-    if((event.id==quantity_prompt_end && constructing==Construction::quantity_prompt) ||
-       (event.id==quantity_bounded_prompt_end && constructing==Construction::quantity_bounded_prompt))
-        result.resume_rva=continuation(reinterpret_cast<const void*>(native_component_calls::urwcn_component_fragment_return));
+    if(event.id==quantity_bounded_result) {
+        if(constructing==Construction::quantity_bounded_prompt) result.resume_rva=0xFC3C8;
+        else if(constructing==Construction::quantity_bounded) result.resume_rva=0xFC1F4;
+        else result.resume_rva=static_cast<std::int32_t>(event.frame->eax)<100 ? 0xFC39E : 0xFC39A;
+    }
+    if(event.id==quantity_prompt_end && constructing==Construction::quantity_prompt) result.resume_rva=0xFC0E7;
+    if(event.id==quantity_bounded_prompt_end && constructing==Construction::quantity_bounded_prompt)
+        result.resume_rva=0xFC1F4;
     if(event.id==native_full_language::culture_save && constructing==Construction::culture) {
         *at<u32>(0x5F54ABC)=*at<u32>(0x5F54A34);
         *at<u32>(0x5F54AB0)=preview;
@@ -609,21 +616,21 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
         *ptr<u32>(event.frame->esp+0x34)=*ptr<const u32>(inventory_body+0x34);
         *ptr<u32>(event.frame->esp+0x3C)=*ptr<const u32>(inventory_body+0x3C);
         *ptr<u32>(event.frame->esp+0x40)=*ptr<const u32>(inventory_body+0x40);
-        *ptr<u32>(event.frame->esp+0x4C)=*ptr<const u32>(inventory_body+0x4C);
+        // 5507E loaded the verb from EBP+14. Preserve the 55086 store:
+        // 55736 reads it with two pending pushes, not the count at +4C.
+        *ptr<u32>(event.frame->esp+0x48)=event.frame->eax;
         *ptr<unsigned char>(event.frame->esp+0xF)=*ptr<const unsigned char>(inventory_body+0xF);
         event.frame->esi=1;event.frame->edi=*ptr<const u32>(inventory_body+0x14);
         result.resume_rva=0x555E8;
     }
     if(event.id==inventory_menu && constructing==Construction::inventory) *at<u32>(0x5F54BB4)=inventory_preview;
     if(event.id==inventory_rows_done && constructing==Construction::inventory) {
+        // 558E1/558E6 delimit the item rows before adding footer controls.
+        *at<u32>(0x5F54ABC)=*at<u32>(0x5F54A34);
         event.frame->ebx=*ptr<const u32>(inventory_body+0x38);
         result.resume_rva=0x55971;
     }
     if(event.id==inventory_count && constructing==Construction::inventory) result.skip_original=1;
-    if(event.id==inventory_input && constructing==Construction::inventory) {
-        reinterpret_cast<void (URWCN_CALL *)()>(host->image_base+0xCFFB0)();
-        result.skip_original=1;
-    }
     if(event.id==inventory_result && constructing==Construction::inventory) result.resume_rva=0x554F9;
     handled=result.skip_original || result.resume_rva;
     return Status::ok;

@@ -30,10 +30,11 @@ struct Callbacks {
     Status (*before_restore)(Slot,const RestoreInput&,PreparedRestore&);
     void (*after_restore)(Slot,const PreparedRestore&,int native_result);
     void (*retire)(Slot);
+    bool (*native_item_menu)();
 };
 
 void initialize(std::uintptr_t image_base);
-// All four callbacks are installed before native execution resumes. They
+// All callbacks are installed before native execution resumes. They
 // belong to the current adapter instance and are not serialized or retained
 // across replacement. A callback does not replace/free the native source or
 // destination while the observed original blit still owns those arguments.

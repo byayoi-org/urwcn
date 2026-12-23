@@ -42,7 +42,6 @@ Status pause_parent() {
 
 Parent parent(const NativeEvent& event) {
     if(event.id!=normal && event.id!=fade) return Parent::hud;
-    if(native_parent_cache_language::restoring_first_hud()) return Parent::hud;
     // Both original common restorers save exactly one register and have no
     // EBP frame. Their actual direct caller return therefore lives at ESP+4.
     const auto caller=*ptr<const u32>(event.frame->esp+4)-static_cast<u32>(host->image_base);
@@ -59,13 +58,15 @@ Parent parent(const NativeEvent& event) {
         {0x57750,Parent::hud},{0x15923F,Parent::hud},
         {0x159362,Parent::hud},{0x15DF4F,Parent::hud}
     };
-    // This is the exhaustive original E8 caller census, plus the explicitly
-    // named synchronous HUD construction phase above; it is not a heuristic.
+    // This is the exhaustive original E8 caller census.
     return std::find_if(std::begin(callers),std::end(callers),
         [caller](const auto& item){return item.return_rva==caller;})->parent;
 }
 
 Status restore(const NativeEvent& event) {
+    // restore_first_hud borrows only 10DA60's original copy. Inventory,
+    // command, injuries and query each reconstruct and save FIRST themselves.
+    if(event.id==normal && native_parent_cache_language::restoring_first_hud()) return Status::ok;
     const auto slot=static_cast<u32>(native_ui_cache_owners::Slot::first);
     if(!native_ui_scene::cache_needs_language(slot)) return Status::ok;
     const auto owner=parent(event);

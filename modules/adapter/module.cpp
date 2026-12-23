@@ -123,7 +123,8 @@ enum class Scope : u32 {
     wounds_frame=0x118,hud_condition=0x119,
     armour_frame=0x11A,armour_button,armour_preview,creature_preview,creature_list_item,cjk_paragraph,herblore_effect,
     quest_journal_help,armour_image,
-    message_pending=0x200, message_body=0x201
+    message_pending=0x200, message_body=0x201,
+    inventory_input,quantity_input,quantity_bounded_input,quantity_getst,quantity_bounded_getst
 };
 struct Active {
     u64 token;
@@ -543,6 +544,9 @@ void cache_source_restored(native_ui_cache_owners::Slot slot,
 void cache_source_retired(native_ui_cache_owners::Slot slot) {
     native_ui_scene::cache_retired(static_cast<u32>(slot));
 }
+bool native_item_menu() {
+    return in(Scope::inventory_input) || in(Scope::quantity_input) || in(Scope::quantity_bounded_input);
+}
 Status paragraph_capacity(const char* encoded) {
     // 162323/162328: a single leading space occupies a separate native token.
     // 1623CF..1624D9: '<' starts a token, '>' ends it, and a space ends a
@@ -769,6 +773,7 @@ Status dispatch(const NativeEvent&,DispatchResult&,bool&);
 }
 namespace native_text_edit_language {
 Status dispatch(const NativeEvent&,DispatchResult&,bool&);
+void resume_getst(const NativeEvent&,DispatchResult&,bool&);
 }
 namespace windows_inventory {
 Status dispatch(const NativeEvent&,DispatchResult&,bool&);
@@ -1884,7 +1889,7 @@ Status URWCN_CALL initialize(const HostApi* api) {
     native_component_binding::set_parser_source_encoder(encode_parser_original);
     native_ui_cache_owners::initialize(api->image_base);
     native_ui_cache_owners::set_callbacks({cache_source_saved,cache_source_before_restore,
-        cache_source_restored,cache_source_retired});
+        cache_source_restored,cache_source_retired,native_item_menu});
     auto sdl=GetModuleHandleW(L"SDL2.dll");
     if(!sdl) return Status::unavailable;
     get_rgb=reinterpret_cast<GetRGB>(GetProcAddress(sdl,"SDL_GetRGB"));

@@ -105,7 +105,9 @@ native_text_resource::TextSource expression(const char* original,const MessageTe
 Status consume_source(const NativeEvent& e,const native_text_resource::TextSource& source,u32 argument,Scope scope) {
     auto selected=source;
     std::vector<char> encoded;
-    if(chinese_enabled) {
+    // Player names still need the native glyph encoding in English mode.
+    const bool display=chinese_enabled || native_name_input::contains_utf8(ptr<const char>(e.arguments[argument]));
+    if(display) {
         auto status=native_text_resource::resolve_source(source,resolve_display_text,encode_component_original,encoded);
         if(status==Status::unavailable) {
             std::string original;
@@ -116,11 +118,9 @@ Status consume_source(const NativeEvent& e,const native_text_resource::TextSourc
         if(status!=Status::ok) return status;
     }
     native_component_binding::bind_source(e,selected);
-    // CFAF0 forwards this label to CF990 while constructing the accepted
-    // native Menu. Keep its semantic source with that same original row.
-    if(scope==Scope::setup_exit || scope==Scope::creation_button)
-        native_menu_component::bind_constructor_row(e.token,selected);
-    if(!chinese_enabled) return Status::ok;
+    // CFAF0 draws the label and writes its own action and hit-test marker
+    // at CFBD4..CFCE5. It never forwards this label to CF990.
+    if(!display) return Status::ok;
     return lend_text(e,encoded,e.arguments[argument],scope,
         scope==Scope::text ? e.arguments[2] : *at<u32>(0x5F54A9C));
 }
@@ -157,8 +157,6 @@ Status bind_text(const NativeEvent& e,const TextCall& c) {
         return consume_source(e,expression(original,windows_messages::values.at(address(original)).text),0,Scope::text);
     if(c.site==0x547E1 || c.site==0xFBE1B || c.site==0xFBFB8 ||
        c.site==0xFC24D || c.site==0xFC3F1) {
-        if(c.site==0x547E1)
-            native_component_binding::note_native_record(e,*ptr<u32>(e.frame->ebp-0x81C));
         return consume_source(e,expression(original,message_source_bound(original)),argument,
             panel ? Scope::titled_panel : Scope::text);
     }
@@ -176,11 +174,6 @@ Status bind_text(const NativeEvent& e,const TextCall& c) {
     auto source=native_text_resource::from_request({TextComponent::message_value,
         message_source_utf8(suffix).c_str(),domain});
     source.prefix.assign(original,suffix);
-    if(c.target==0x1157B0) native_component_binding::note_native_record(e,
-        c.site==0x5434B ? static_cast<unsigned char>(e.frame->ebx) : e.frame->edi);
-    if(c.site==0x54920) native_component_binding::note_native_record(e,e.frame->edi);
-    if(c.site==0x5438E || c.site==0x543D6 || c.site==0x5440F || c.site==0x544E4 || c.site==0x5478B)
-        native_component_binding::note_native_record(e,*ptr<u32>(e.frame->ebp-0x81C));
     const auto scope=panel || c.target==0x1157B0 ? Scope::titled_panel :
         c.target==0xCFAF0 ? Scope::setup_exit : Scope::text;
     return consume_source(e,source,argument,scope);
@@ -241,19 +234,32 @@ void append_hooks(std::vector<HookSpec>& hooks) {
     hooks.push_back(call(cancel_source,0x568C8,0xFBB10,0));
 }
 Status dispatch(const NativeEvent& e,DispatchResult& result,bool& handled) {
-    handled=(e.id>=text_first && e.id<=remaining_format) ||
-        (e.id>=extra_text_first && e.id<extra_text_first+std::size(extra_text_calls)) ||
+    const bool extra=e.id>=extra_text_first && e.id<extra_text_first+std::size(extra_text_calls);
+    const bool bounded=e.id>=bounded_text_first && e.id<bounded_text_first+std::size(bounded_text_calls);
+    handled=(e.id>=text_first && e.id<=remaining_format) || extra || bounded ||
         (e.id>=confirmation_text_first && e.id<confirmation_text_first+std::size(confirmation_text_calls)) ||
-        (e.id>=bounded_text_first && e.id<bounded_text_first+std::size(bounded_text_calls)) ||
         (e.id>=quantity_custom_format && e.id<=quantity_bounded_more_format) ||
         (e.id>=weight_copy && e.id<=cancel_source);
     if(!handled) return Status::ok;
-    if(e.id>=extra_text_first && e.id<extra_text_first+std::size(extra_text_calls))
+    // 54160 / 55060 / FBD80 / FC1D0 consume the borrowed text immediately.
+    // Do not prepare it twice or keep an ActionButton and its Menu alive
+    // after askcount has restored the previous native surface.
+    const bool list_text=e.id>=text_first && e.id<text_first+std::size(text_calls)+2;
+    const auto extra_site=extra ? extra_text_calls[e.id-extra_text_first].site : 0;
+    const bool item_draw=list_text || e.id==item_button || bounded ||
+        extra_site==0x5478B || extra_site==0x547E1 || (extra_site>=0xFBE1B && extra_site<=0xFC05F);
+    if(item_draw) {
+        if(e.phase==NativePhase::after) {
+            native_component_binding::end_native_owner();
+            return Status::ok;
+        }
+        native_component_binding::begin_native_owner();
+    }
+    if(extra)
         return e.phase==NativePhase::before ? bind_text(e,extra_text_calls[e.id-extra_text_first]) : Status::ok;
     if(e.id>=confirmation_text_first && e.id<confirmation_text_first+std::size(confirmation_text_calls))
         return e.phase==NativePhase::before ? bind_text(e,confirmation_text_calls[e.id-confirmation_text_first]) : Status::ok;
-    if(e.id>=bounded_text_first && e.id<bounded_text_first+std::size(bounded_text_calls))
-        return e.phase==NativePhase::before ? bind_text(e,bounded_text_calls[e.id-bounded_text_first]) : Status::ok;
+    if(bounded) return bind_text(e,bounded_text_calls[e.id-bounded_text_first]);
     if(e.id==weight_copy) {
         if(e.phase==NativePhase::inline_before) {
             const auto* original=ptr<char>(e.frame->eax);
@@ -276,7 +282,7 @@ Status dispatch(const NativeEvent& e,DispatchResult& result,bool& handled) {
         return Status::ok;
     }
     if(e.id>=text_first && e.id<text_first+std::size(text_calls))
-        return e.phase==NativePhase::before ? bind_text(e,text_calls[e.id-text_first]) : Status::ok;
+        return bind_text(e,text_calls[e.id-text_first]);
     if(e.id==name_copy && e.phase==NativePhase::after) {
         // 54522..5453B copies this exact returned quantity/name to EBP-808.
         const auto* original=ptr<char>(e.frame->eax);
@@ -330,12 +336,8 @@ Status dispatch(const NativeEvent& e,DispatchResult& result,bool& handled) {
     }
     if(e.id==text_first+std::size(text_calls) || e.id==text_first+std::size(text_calls)+1) {
         const auto* original=ptr<char>(e.arguments[e.id==text_first+std::size(text_calls) ? 0 : 1]);
-        if(e.id==text_first+std::size(text_calls)) {
-            render::Metrics measured{};auto status=measure_expression(original,measured);
-            if(status!=Status::ok) return status;
-            native_component_binding::note_center(e,static_cast<std::int32_t>(e.frame->ecx)+measured.logical_width/2);
+        if(e.id==text_first+std::size(text_calls))
             return consume_source(e,expression(original,windows_messages::values.at(address(original)).text),0,Scope::text);
-        }
         const auto* suffix=std::strchr(original,'.')+1;
         auto source=native_text_resource::from_request({TextComponent::message_value,suffix,"inventory.ui"});
         source.prefix.assign(original,suffix);return consume_source(e,source,1,Scope::setup_exit);
