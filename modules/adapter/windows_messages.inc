@@ -270,6 +270,19 @@ void append_hooks(std::vector<HookSpec>& hooks) {
         std::memcpy(hook.expected+2,&count,4);hooks.push_back(hook);
     }
 }
+MessageText capture_source(u32 caller,const char* original) {
+    if(windows_build::is_3891()) {
+        if(caller==0x184325) {
+            // 5842C8 -> 5842DB formats exactly ":%s". At 4F65E8 EBX still
+            // holds that complete message, including its single control byte.
+            return native_message_source::format(
+                message_source_template("format.005dcc94",at<char>(0x1dcc94)),
+                {message_source_lookup("temperature",original+1)},{"%s"});
+        }
+        if(caller==0x175285) return message_source_lookup("message.debug.quest-log",original);
+    }
+    return message_source_bound(*original=='*' ? at<char>(0x61a84b8) : original);
+}
 Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
     handled=(event.id>=capture && event.id<=tail_history_target) ||
         (event.id>=flow_input && event.id<=flow_clear_post) ||
@@ -396,10 +409,7 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
         // F6510 still performs its original sound/case/repeat decisions before
         // the accepted message reaches the actual display-consumer boundary.
         const auto caller=*ptr<const u32>(event.frame->ebp+4)-static_cast<u32>(host->image_base);
-        display_sources.insert_or_assign(event.frame->ebp,
-            windows_build::is_3891() && caller==0x175285
-                ? message_source_lookup("message.debug.quest-log",original)
-                : message_source_bound(*original=='*' ? at<char>(0x61a84b8) : original));
+        display_sources.insert_or_assign(event.frame->ebp,capture_source(caller,original));
         display_inputs.insert_or_assign(event.frame->ebp,at<char>(0x61a84b8));
         return Status::ok;
     }

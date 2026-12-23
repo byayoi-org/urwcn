@@ -788,6 +788,8 @@ void append_hooks(std::vector<HookSpec>& hooks) {
         // 4E2E63 is owned by the map annotation consumer in 3.89.1. Its
         // 4AE3F0 result is already bound at the inner 4AE444 copy boundary.
         if(windows_build::is_3891() && sites[i].site==0xe2e63) continue;
+        // 5842C8 feeds only 5842DB. Capture the accepted message at F65E8.
+        if(windows_build::is_3891() && sites[i].site==0x1842c8) continue;
         hooks.push_back(native_name_input::native_call(first_hook+i,physical_call_site(sites[i].site),sites[i].target,0));
     }
     if(windows_build::is_3891()) {

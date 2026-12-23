@@ -98,7 +98,7 @@ const Scale* scale(Texture* t) {
     const auto found=textures.find(t);
     return found==textures.end()?nullptr:&found->second;
 }
-Status output_scale() {
+Status output_scale(Scale& output) {
     auto* renderer=global<Renderer*>(0xA2110CC);
     auto* target=api.GetRenderTarget(renderer);
     float sx{},sy{}; api.RenderGetScale(renderer,&sx,&sy);
@@ -120,7 +120,7 @@ Status output_scale() {
     }
     // The native 800x600 canvas remains the minimum raster domain. A smaller
     // window downsamples it; a larger one receives physical-resolution glyphs.
-    canvas={800,600,std::max(800,window.w),std::max(600,window.h)};
+    output={800,600,std::max(800,window.w),std::max(600,window.h)};
     return Status::ok;
 }
 
@@ -135,18 +135,23 @@ Surface* __cdecl create_surface(u32 flags,int w,int h,int depth,u32 r,u32 g,u32 
     const bool help_owner=site==0x103ABB || site==0x103BF6;
     const bool text_field_owner=windows_build::is_3891() && site==0x10F9D0;
     const SurfaceSource neutral{flags,w,h,depth,r,g,b,a};
-    const Scale component_scale{w,h,
-        scoped::physical_rect({0,0,w,h},&canvas).w,
-        scoped::physical_rect({0,0,w,h},&canvas).h};
-    if(canvas_owner) {
-        const Rect physical=scoped::physical_rect({0,0,w,h},&canvas);
-        w=physical.w; h=physical.h;
+    Scale density=canvas;
+    if(site==0x10C628) {
+        // 10C63B converts this 799-wide named background to the main surface
+        // format. 10C66E saves the full image, but 10C70B restores a subrect.
+        // Both copies must use the same grid as the actual source surface.
+        const auto* main=global<Surface*>(0x61BBB10);
+        density.physical_width=main->w;
+        density.physical_height=main->h;
     }
-    if(culture_owner || marker_owner || map_info_owner || help_owner || text_field_owner) { w=component_scale.physical_width;h=component_scale.physical_height; }
+    const auto extent=scoped::physical_rect({0,0,w,h},&density);
+    const Scale component_scale{w,h,extent.w,extent.h};
+    const bool component=culture_owner || marker_owner || map_info_owner || help_owner || text_field_owner;
+    if(canvas_owner || component) { w=extent.w;h=extent.h; }
     if(help_owner) help_upload_scale=component_scale;
     auto* result=api.CreateRGBSurface(flags,w,h,depth,r,g,b,a);
-    if(result && (canvas_owner || fade_owner)) surfaces.emplace(result,canvas);
-    if(result && (culture_owner || marker_owner || map_info_owner || help_owner || text_field_owner)) surfaces.emplace(result,component_scale);
+    if(result && (canvas_owner || fade_owner)) surfaces.emplace(result,density);
+    if(result && component) surfaces.emplace(result,component_scale);
     if(result && (canvas_owner || help_owner || text_field_owner)) surface_sources.emplace(result,neutral);
     return result;
 }
@@ -242,10 +247,12 @@ int __cdecl fill(Surface* destination,const Rect* rect,u32 color) {
     return result;
 }
 Texture* make_component_texture(Renderer* renderer,u32 format,int access,int w,int h) {
-    if(output_scale()!=Status::ok) return nullptr;
-    const Scale component_scale{w,h,
-        scoped::physical_rect({0,0,w,h},&canvas).w,
-        scoped::physical_rect({0,0,w,h},&canvas).h};
+    // A viewport restored at a fractional scale can round down by a pixel.
+    // Querying a component's output must not redefine the live canvas.
+    Scale output{};
+    if(output_scale(output)!=Status::ok) return nullptr;
+    const auto extent=scoped::physical_rect({0,0,w,h},&output);
+    const Scale component_scale{w,h,extent.w,extent.h};
     auto* result=api.CreateTexture(renderer,format,access,
         component_scale.physical_width,component_scale.physical_height);
     if(result) textures.emplace(result,component_scale);
@@ -263,7 +270,7 @@ Texture* __cdecl create_texture(Renderer* renderer,u32 format,int access,int w,i
     const bool component=site==0xDF995 || site==0xDFC7B || site==0xE3DD2 || site==0x116EF2 || site==0x105340 || quest || map_marker;
     if(component) return make_component_texture(renderer,format,access,w,h);
     if(upload) {
-        if(output_scale()!=Status::ok) return nullptr;
+        if(output_scale(canvas)!=Status::ok) return nullptr;
         w=canvas.physical_width; h=canvas.physical_height;
     }
     // 10528F..1052A6 supplies fixed logical dimensions for the help body,
@@ -463,8 +470,9 @@ Status promote_text_field(u32& surface,u32& renderer) {
     // constructor flags/depth/masks; its actual w/h are still logical here.
     // The next 10FA19 iteration clears and reconstructs the whole field.
     const SurfaceSource source{0,original->w,original->h,32,0,0,0,0};
-    const auto status=output_scale();if(status!=Status::ok) return status;
-    const auto extent=scoped::physical_rect({0,0,source.width,source.height},&canvas);
+    Scale output{};
+    const auto status=output_scale(output);if(status!=Status::ok) return status;
+    const auto extent=scoped::physical_rect({0,0,source.width,source.height},&output);
     auto* replacement=api.CreateRGBSurface(source.flags,extent.w,extent.h,source.depth,
         source.red_mask,source.green_mask,source.blue_mask,source.alpha_mask);
     if(!replacement) return Status::failed;
@@ -543,7 +551,7 @@ std::vector<abi1_retirement::RouteBinding> routes() {
     return result;
 }
 Status promote() {
-    auto status=output_scale();
+    auto status=output_scale(canvas);
     if(status!=Status::ok) return status;
     auto* main=global<Surface*>(0x61BBB10);
     if(scale(main) && main->w==canvas.physical_width && main->h==canvas.physical_height) return Status::ok;

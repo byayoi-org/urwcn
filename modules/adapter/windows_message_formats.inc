@@ -1095,6 +1095,11 @@ void append_hooks(std::vector<HookSpec>& hooks) {
             count=std::max(count,argument_words(entries[last]));
             ++last;
         }
+        // 584317 skips unchanged temperature messages. Only 584320 needs
+        // a display source, captured inside F6510 after that comparison.
+        if(windows_build::is_3891() && entries[first].site==0x1842db) {
+            first=last;continue;
+        }
         // 4AECB0 uses these two formatted values both for diagnostics and
         // its following native description; the value builder owns them.
         if(windows_build::is_3891() &&

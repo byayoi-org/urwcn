@@ -27,19 +27,22 @@ URWCN_INTEGER_RASTER u32* row(render::Surface* surface,int y) noexcept {
 URWCN_INTEGER_RASTER bool in_bounds(Target target,int x,int y) noexcept {
     return x>=0 && y>=0 && x<target.logical_width && y<target.logical_height;
 }
+URWCN_INTEGER_RASTER void fill_cells(Target target,int x1,int y1,int x2,int y2,u32 packed) noexcept {
+    const int left=edge(x1,target.surface->w,target.logical_width);
+    const int right=edge(x2+1,target.surface->w,target.logical_width);
+    const int top=edge(y1,target.surface->h,target.logical_height);
+    const int bottom=edge(y2+1,target.surface->h,target.logical_height);
+    for(int py=top;py<bottom;++py) {
+        auto* destination=row(target.surface,py);
+        for(int px=left;px<right;++px) destination[px]=packed;
+    }
+}
 }
 
 URWCN_INTEGER_RASTER void pixel(Target target,int x,int y,u32 packed) noexcept {
     // Original 10BAB0 rejects logical coordinates outside the 800 x 600 domain.
     if(!in_bounds(target,x,y)) return;
-    const int left=edge(x,target.surface->w,target.logical_width);
-    const int right=edge(x+1,target.surface->w,target.logical_width);
-    const int top=edge(y,target.surface->h,target.logical_height);
-    const int bottom=edge(y+1,target.surface->h,target.logical_height);
-    for(int py=top;py<bottom;++py) {
-        auto* destination=row(target.surface,py);
-        for(int px=left;px<right;++px) destination[px]=packed;
-    }
+    fill_cells(target,x,y,x,y,packed);
 }
 
 URWCN_INTEGER_RASTER u32 read_pixel(Target target,int x,int y) noexcept {
@@ -53,6 +56,14 @@ URWCN_INTEGER_RASTER u32 read_pixel(Target target,int x,int y) noexcept {
 URWCN_INTEGER_RASTER void line(Target target,int x1,int y1,int x2,int y2,u32 packed) noexcept {
     // 11434C..11439C rejects endpoints; it does not clip the supplied line.
     if(!in_bounds(target,x1,y1) || !in_bounds(target,x2,y2)) return;
+    // 111480 and FF150 draw axis-aligned borders on every status update.
+    // Adjacent cells share the same rounded edge, including at fractional
+    // density. Their union needs only the two inclusive endpoints.
+    if(x1==x2 || y1==y2) {
+        if(x1>x2 || y1>y2) fill_cells(target,x2,y2,x1,y1,packed);
+        else fill_cells(target,x1,y1,x2,y2,packed);
+        return;
+    }
     const int dx=x2>=x1?x2-x1:x1-x2;
     const int dy=y2>=y1?y2-y1:y1-y2;
     int minor_x=x2>=x1?1:-1;
@@ -60,7 +71,7 @@ URWCN_INTEGER_RASTER void line(Target target,int x1,int y1,int x2,int y2,u32 pac
     int minor_y=y2>=y1?1:-1;
     int major_y=minor_y;
     int major,minor;
-    // Match the original dx >= dy branch, including equal endpoints.
+    // Preserve the original dx >= dy choice for diagonal lines.
     if(dx>=dy) {
         minor_x=0;
         major_y=0;
