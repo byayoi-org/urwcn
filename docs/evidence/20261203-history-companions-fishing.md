@@ -5,3 +5,11 @@ Windows 3.89.1 `42CDBB → 562ED0` 按原随行者及数量生成名称列表，
 静态依据为 `windows-3891-native-full.asm`、`settlement-formats-implemented-sites.tsv` 和 `20261203-history-fish-helpers.md`。旧日志中专名及分隔符导致的身份歧义、原生 UI 所有权和高清目标待确认事项分别见 `20261111-message-history-missing-text.md` 与 `20261111-conversation-all-text.md`。未启动游戏、运行测试、编写测试或断言。
 
 统一队列请求 `d2c538c60c96474e9ca8f645757f1f86`、批次 `cd0a5f52a58c4776936fea1198a662c1` 成功，已读取结果和完整日志。正式发布事务 `1e900f70a6bc4d98bc4e865ed0e6b617`，旧文件归档于 `回收/20261203-174139-1e900f70a6bc4d98bc4e865ed0e6b617/`。正式 adapter 与构建件 SHA-256 均为 `3703ab4ea5a0a32ba5f2a73ed8850b011aba010cdb7fe2252a9b3d9112585f3c`，正式词库与生成词库均为 `f607e1d7304295ab4bd50fac458943d2342bedeb80f2b70028ecf17f49741281`。编译有既存警告，未请求运行中重载。
+
+## 2026-12-25 离开时的随行者提示
+
+Windows 3.89.1 在 `42CDBB` 调用 `562ED0` 生成随行者名单。`42CDC0..42CDDB` 将返回的字符串复制到 `[EBP-0x408]`，`42CDE3..42CDF0` 将这个副本作为模板 `00592280` 的 `%s` 参数。此前只有返回地址指向的字符串带有翻译信息，格式化时会把副本中的自定义姓名当作词库原文查找，导致整句显示英文。两版的复制位置可分别查阅 `settlement-format-sites-disassembly.tsv` 的 `0042cdf0` 行和 `windows-3891-native-full.asm`。
+
+`windows_message_values.inc` 现于该调用返回时通过 `message_bind_copy` 将名单的名称、数量和连接词关联到副本。即时提示沿用“%s无法赶到你身边，会被留在后面。”，保留原生控制符、历史记录、随行判定和确认操作。
+
+MinGW 队列请求 `b1e33edb5d8c4760855448296613e84c`、批次 `4f85b1fefa52443f81e261bb6bc96afb` 编译成功。已读取结果和批次日志，编译警告均在其他文件。正式发布事务 `c27e701ce13649c0916e44dc78299688` 仅更新 adapter 和发布元数据，旧件移至 `回收/20261225-130345-c27e701ce13649c0916e44dc78299688/`。构建件、正式 DLL 和发布清单的 SHA-256 一致，均为 `7221d597c94cd05d531a2f360300f0c9e0877dd885ac8480ca7cfa3b7b4e5032`。未启动游戏、运行测试或请求热重载。

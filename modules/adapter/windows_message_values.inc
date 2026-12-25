@@ -938,6 +938,9 @@ Status dispatch(const NativeEvent& event,DispatchResult&,bool& handled) {
     // 4ADCA0 copies the selected size adjective to its profile accumulator.
     if(site.site==0xadcfe)
         message_bind_copy(ptr<char>(event.frame->ebp-0x1938),original,text);
+    // 42CDC0 copies 562ED0's companion list to the local %s used at 42CDF0.
+    if(site.site==0x2cdbb)
+        message_bind_copy(ptr<char>(event.frame->ebp-0x408),original,text);
     capture_copy(site,event,text);pending.pop_back();
     message_bind_source(original,text);observe_value(site.site,site.target,original,text);
     windows_message_items::observe_value(site.site,site.target,original,text);return Status::ok;
