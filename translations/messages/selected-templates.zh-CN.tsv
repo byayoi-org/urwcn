@@ -469,9 +469,9 @@ urw_defs.txt	82	TIMESPAN_DAY	*	branch	unknown time	未知时长
 urw_defs.txt	89	NPC_INFO_WIELDING		plain	[PP_SUBJ:<npc>] is wielding <item_verbose_ind>.	[PP_SUBJ:<npc>]正拿着<item_verbose_ind>。
 urw_defs.txt	93	NPC_INFO_SHIELD		plain	[PP_SUBJ:<npc>] is holding <item_verbose_ind> %s.	[PP_SUBJ:<npc>]正%s握持着<item_verbose_ind>。
 urw_defs.txt	102	FLORA_INFO_PATCH	1	branch	a <status> <item> patch	一片<status>的<item>
-urw_defs.txt	103	FLORA_INFO_PATCH	*	branch	a patch of <num> <status> <items_nonum>	一片共<num>株<status>的<items_nonum>
-urw_defs.txt	107	FLORA_INFO_SINGLE	1	branch	a <status> <item>	一株<status>的<item>
-urw_defs.txt	108	FLORA_INFO_SINGLE	*	branch	<num> <status> <items_nonum>	<num>株<status>的<items_nonum>
+urw_defs.txt	103	FLORA_INFO_PATCH	*	branch	a patch of <num> <status> <items_nonum>	一片<status>的<items_nonum>，共<num>株
+urw_defs.txt	107	FLORA_INFO_SINGLE	1	branch	a <status> <item>	<status>的<item>一株
+urw_defs.txt	108	FLORA_INFO_SINGLE	*	branch	<num> <status> <items_nonum>	<status>的<items_nonum>，共<num>株
 urw_defs.txt	112	PET_PHRASE	EAT	branch	&"Eat now, <npc_desc>."	&“吃吧，<npc_desc>。”
 urw_defs.txt	113	PET_PHRASE	ATTACK	branch	&"Attack, <npc_desc>, attack!"	&“攻击，<npc_desc>，攻击！”
 urw_defs.txt	114	PET_PHRASE	STAY	branch	&"Stay there, <npc_desc>."	&“待在那里，<npc_desc>。”

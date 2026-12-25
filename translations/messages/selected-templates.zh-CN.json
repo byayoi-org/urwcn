@@ -4292,7 +4292,7 @@
       "selector": "*",
       "kind": "branch",
       "source": "a patch of <num> <status> <items_nonum>",
-      "target": "一片共<num>株<status>的<items_nonum>"
+      "target": "一片<status>的<items_nonum>，共<num>株"
     },
     {
       "file": "urw_defs.txt",
@@ -4301,7 +4301,7 @@
       "selector": "1",
       "kind": "branch",
       "source": "a <status> <item>",
-      "target": "一株<status>的<item>"
+      "target": "<status>的<item>一株"
     },
     {
       "file": "urw_defs.txt",
@@ -4310,7 +4310,7 @@
       "selector": "*",
       "kind": "branch",
       "source": "<num> <status> <items_nonum>",
-      "target": "<num>株<status>的<items_nonum>"
+      "target": "<status>的<items_nonum>，共<num>株"
     },
     {
       "file": "urw_defs.txt",

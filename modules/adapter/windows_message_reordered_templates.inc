@@ -4,6 +4,8 @@
 {"COUNTERSTRIKE_MARGINAL","you counterstrike but fail to make a decent [ATTACK_NOUN:<defend_aspect>] with your <defend_weapon>.",{"<defend_weapon>","[ATTACK_NOUN:<defend_aspect>]"},{{2,"you counterstrike but fail to make a decent "},{1," with your "}}},
 {"COUNTERSTRIKE_SUPERIOR","[PP_SUBJ:<defender>] performs an excellent counterstrike with a deft [ATTACK_NOUN:<defend_aspect>] of [PP_GEN:<defender>] <defend_weapon>.",{"[PP_SUBJ:<defender>]","[PP_GEN:<defender>]","<defend_weapon>","[ATTACK_NOUN:<defend_aspect>]"},{{1,""},{4," performs an excellent counterstrike with a deft "},{2," of "},{3," "}}},
 {"COUNTERSTRIKE_SUPERIOR","you perform an excellent counterstrike with a deft [ATTACK_NOUN:<defend_aspect>] of your <defend_weapon>.",{"<defend_weapon>","[ATTACK_NOUN:<defend_aspect>]"},{{2,"you perform an excellent counterstrike with a deft "},{1," of your "}}},
+{"FLORA_INFO_PATCH","a patch of <num> <status> <items_nonum>",{"<status>","<items_nonum>","<num>"},{{3,"a patch of "},{1," "},{2," "}}},
+{"FLORA_INFO_SINGLE","<num> <status> <items_nonum>",{"<status>","<items_nonum>","<num>"},{{3,""},{1," "},{2," "}}},
 {"ITEM_BREAKS_IN_USE","!Worn out <item> of <npc_desc> breaks apart!",{"<npc_desc>","<item>"},{{2,"!Worn out "},{1," of "}}},
 {"SOUND_AGREEMENT","{<npc_sound>}You hear a creature [SND_CONT:<npc_sound>] in agreement in the [IN_DIR:<npc_direction>].",{"{<npc_sound>}","[IN_DIR:<npc_direction>]","[SND_CONT:<npc_sound>]"},{{1,""},{3,"You hear a creature "},{2," in agreement in the "}}},
 {"SOUND_ALARM","{<npc_sound>}You hear a creature [SND_CONT:<npc_sound>] in alarm in the [IN_DIR:<npc_direction>].",{"{<npc_sound>}","[IN_DIR:<npc_direction>]","[SND_CONT:<npc_sound>]"},{{1,""},{3,"You hear a creature "},{2," in alarm in the "}}},

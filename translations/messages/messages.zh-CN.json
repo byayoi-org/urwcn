@@ -3770,7 +3770,7 @@
       "ordinal": 57,
       "key": ".FLORA_INFO_PATCH.(num)",
       "source": "[*:a patch of <num> <status> <items_nonum>]",
-      "target": "[*:一片共<num>株<status>的<items_nonum>]"
+      "target": "[*:一片<status>的<items_nonum>，共<num>株]"
     },
     {
       "file": "urw_defs.txt",
@@ -3778,7 +3778,7 @@
       "ordinal": 58,
       "key": ".FLORA_INFO_SINGLE.(num)",
       "source": "[1:a <status> <item>]",
-      "target": "[1:一株<status>的<item>]"
+      "target": "[1:<status>的<item>一株]"
     },
     {
       "file": "urw_defs.txt",
@@ -3786,7 +3786,7 @@
       "ordinal": 59,
       "key": ".FLORA_INFO_SINGLE.(num)",
       "source": "[*:<num> <status> <items_nonum>]",
-      "target": "[*:<num>株<status>的<items_nonum>]"
+      "target": "[*:<status>的<items_nonum>，共<num>株]"
     },
     {
       "file": "urw_defs.txt",
