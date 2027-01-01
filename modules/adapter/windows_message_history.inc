@@ -10,6 +10,14 @@ using namespace windows_conversation_sources;
 using windows_text_parse::ParseDomain;
 using windows_text_parse::ParseSession;
 const Form history_forms[]{
+    // k: the complete 452640 name in a recorded inventory message.
+    // Only the seven unit pairs take precedence over the container grammar.
+    {"The {0}","k",'k',"0","conversation.lexical.article"},
+    {"the {0}","k",'k',"0","conversation.lexical.article"},
+    {"{0} {1} of {2}","qBi",'k',"012","conversation.form.P.vBi"},
+    {"{0} of {1}","bi",'k',"01","conversation.form.P.bi"},
+    {"{0} of {1}","Bi",'k',"01","message.history.portion.plural"},
+    {"{0}","i",'k',"0","message.history.form"},
 #include "windows_message_history_tool_forms.inc"
 #include "windows_message_history_resource_forms.inc"
 #include "windows_message_history_eating_forms.inc"
@@ -173,7 +181,7 @@ const Form history_forms[]{
     {"You caught {0}!","y",'h',"0","message.history.form"},
     {"{0}, {1}","yy",'y',"01","message.history.form"},
     {"{0} and {1}","yy",'y',"01","message.history.form"},
-    {"{0}","i",'y',"0","message.history.form"},
+    {"{0}","k",'y',"0","message.history.form"},
     // 4D8B70 selects one treatment and one of six wound outcome resources.
     {"You are about to treat {0}...","I",'h',"0","message.history.form"},
     {"You try to {0} to the best of your ability.","t",'h',"0","message.history.form"},
@@ -184,9 +192,9 @@ const Form history_forms[]{
     {"{0} and {1}","ll",'l',"01","message.history.form"},
     // 455060 supplies the selected inventory verb and full item to the
     // invalid, worn and in-use resource branches at 456B8E..456BE6.
-    {"You cannot {0} {1}!","Ai",'h',"01","message.history.form"},
-    {"You cannot {0} {1} while it is being worn.","Ai",'h',"10","message.history.form"},
-    {"You cannot {0} {1} while it is in use.","Ai",'h',"10","message.history.form"},
+    {"You cannot {0} {1}!","Ak",'h',"01","message.history.form"},
+    {"You cannot {0} {1} while it is being worn.","Ak",'h',"10","message.history.form"},
+    {"You cannot {0} {1} while it is in use.","Ak",'h',"10","message.history.form"},
     // 440B20 constructs the item and any quality/count groups before
     // the selected cooking/crafting completion resource is expanded.
     {"Ok, you finished preparing {0}.","u",'h',"0","message.history.form"},
@@ -208,7 +216,7 @@ const Form history_forms[]{
     {"{0} {1}","qi",'u',"01","message.history.craft-result"},
     {"{0}","i",'u',"0","message.history.form"},
     // 41BEE0/44CB93 use the original item and 4199B0 completion time.
-    {"The {0} will be ready {1}. You may not pick it up yet.","iT",'h',"01","message.history.form"},
+    {"The {0} will be ready {1}. You may not pick it up yet.","kT",'h',"01","message.history.form"},
     // 468740 may join multiple selected 452640 names before these resources.
     {"{0} nearby will be used.","y",'h',"0","message.history.form"},
     {"{0} in your inventory will be used.","y",'h',"0","message.history.form"},
@@ -229,9 +237,9 @@ const Form history_forms[]{
     {"Meanwhile, an aggressive {0} approaches...","c",'h',"0","message.history.form"},
     {"Meanwhile, an aggressive {0} enters your view...","c",'h',"0","message.history.form"},
     {"Meanwhile, {0} enters your view...","c",'h',"0","message.history.form"},
-    {"You drop the {0}.","i",'h',"0","message.history.form"},
-    {"{0} drops {1}.","ci",'h',"01","message.history.form"},
-    {"{0} picks up {1}.","ci",'h',"01","message.history.form"},
+    {"You drop the {0}.","k",'h',"0","message.history.form"},
+    {"{0} drops {1}.","ck",'h',"01","message.history.form"},
+    {"{0} picks up {1}.","ck",'h',"01","message.history.form"},
     {"You finish eating {0}.","i",'h',"0","message.history.form"},
     {"You finish eating some of that {0}.","i",'h',"0","message.history.form"},
     {"Ok, {0} will be poured in there.","i",'h',"0","message.history.form"},
@@ -377,13 +385,13 @@ const Form history_forms[]{
     {"Freezeitem: {0} * {1} [extrach: {2}]","iVV",'p',"012","message.history.form"},
     {"{0} shaped figure in the distance","c",'p',"0","message.history.form"},
     {"{0} set to catch fish","i",'p',"0","message.history.form"},
-    {"{0} (being prepared)","i",'p',"0","message.history.form"},
+    {"{0} (being prepared)","k",'p',"0","message.history.form"},
     {"{0} {1} (work in progress)","xi",'p',"01","message.history.form"},
     {"{0} {1} {2} (work in progress)","qxi",'p',"012","message.history.form"},
-    {"fresh {0}","i",'p',"0","message.history.form"},
+    {"fresh {0}","k",'p',"0","message.history.form"},
     {"set {0}","R",'p',"0","message.history.form"},
     {"triggered {0}","R",'p',"0","message.history.form"},
-    {"{0}","i",'p',"0","message.history.form"},
+    {"{0}","k",'p',"0","message.history.form"},
     {"{0}","W",'p',"0","message.history.form"},
     {"{0}","c",'p',"0","message.history.form"},
     // For multiple objects 507F99 sends each bare description through
@@ -392,13 +400,13 @@ const Form history_forms[]{
     {"Freezeitem: {0} * {1} [extrach: {2}]","iVV",'w',"012","message.history.form"},
     {"{0} shaped figure in the distance","c",'w',"0","message.history.form"},
     {"{0} set to catch fish","i",'w',"0","message.history.form"},
-    {"{0} (being prepared)","i",'w',"0","message.history.form"},
+    {"{0} (being prepared)","k",'w',"0","message.history.form"},
     {"{0} {1} (work in progress)","xi",'w',"01","message.history.form"},
     {"{0} {1} {2} (work in progress)","qxi",'w',"012","message.history.form"},
-    {"fresh {0}","i",'w',"0","message.history.form"},
+    {"fresh {0}","k",'w',"0","message.history.form"},
     {"set {0}","R",'w',"0","message.history.form"},
     {"triggered {0}","R",'w',"0","message.history.form"},
-    {"{0}","i",'w',"0","message.history.form"},
+    {"{0}","k",'w',"0","message.history.form"},
     {"{0}","W",'w',"0","message.history.form"},
     // 523410 returns the already-selected mobility causes and their join.
     {"You are not able move ahead {0}!","M",'h',"0","message.history.form"},
@@ -543,12 +551,11 @@ const Form history_forms[]{
     // before 4FFF30/4FFD60 creates the selected menu row.
     {"{0} ({1} pieces)","OV",'O',"01","message.history.form"},
     {"{0}: {1}","MO",'h',"01","message.history.form"},
-    // 507F42, PICK_UP:PC and CARRY_TOO_HEAVY:PC. Item operands use the
-    // same complete recorded-name grammar as retained combat declarations.
-    {"You see {0} here.","i",'h',"0","message.history.form"},
-    {"You see {0} there.","i",'h',"0","message.history.form"},
-    {"You pick up the {0}.","i",'h',"0","message.history.form"},
-    {"Nggggh! {0} is too heavy for you to lift.","i",'h',"0","message.history.form"},
+    // 507F42, PICK_UP:PC and CARRY_TOO_HEAVY:PC retain a 452640 name.
+    {"You see {0} here.","k",'h',"0","message.history.form"},
+    {"You see {0} there.","k",'h',"0","message.history.form"},
+    {"You pick up the {0}.","k",'h',"0","message.history.form"},
+    {"Nggggh! {0} is too heavy for you to lift.","k",'h',"0","message.history.form"},
     // 441CD1 formats the native yield and two D4020 material/item names.
     // The Chinese pattern consumes material, yield, then product (2,0,1).
     {"You can make {0} {1} from one {2}.","qrr",'h',"201","message.history.form"},
@@ -762,7 +769,7 @@ bool history_static_conversation(const std::string& input,char kind,Text& output
 bool history_static_conversation_impl(const std::string& input,char kind,Text& output) {
     if(kind=='.' || kind=='/') return windows_conversation_sources::culture_people(input,kind,output);
     if(kind=='n' || kind=='a') {output=native_message_source::original(input);return true;}
-    if(kind=='v') return windows_conversation_sources::domain(input,kind,output);
+    if(kind=='v' || kind=='b' || kind=='B') return windows_conversation_sources::domain(input,kind,output);
     if(kind=='c' || kind=='C') return parse_history(input,'c',output);
     if(kind=='i') return windows_combat_declarations::lexical(input,'i',output);
     if(input.empty()) {output=native_message_source::original("");return true;}
@@ -787,7 +794,7 @@ bool history_static_conversation_impl(const std::string& input,char kind,Text& o
         if(!match(rule,input,0,0,operands,values,history_static_conversation)) continue;
         output={};output.kind=native_message_source::Kind::format;output.original=input;
         output.children.push_back(native_message_source::lookup(
-            TextComponent::message_value,rule.source,rule.domain));
+            TextComponent::message_value,rule.source,windows_conversation_sources::matched_domain(rule,operands)));
         for(const auto position:rule.order) {
             const auto index=static_cast<std::size_t>(position-'0');
             output.syntax.push_back("{"+std::to_string(index)+"}");
@@ -1043,7 +1050,13 @@ bool parse_history_impl(const std::string& input,char kind,Text& output) {
         if(rule.kind!=kind) continue;
         std::vector<std::string> operands(rule.slots.size());
         std::vector<Text> values;
-        if(!match(rule,input,0,0,operands,values,parse_history)) continue;
+        // b/B have unrelated meanings outside this item production.
+        const auto resolve=[kind](const std::string& text,char slot,Text& value) {
+            if(kind=='k' && (slot=='b' || slot=='B'))
+                return windows_conversation_sources::domain(text,slot,value);
+            return parse_history(text,slot,value);
+        };
+        if(!match(rule,input,0,0,operands,values,resolve)) continue;
         output={};output.kind=native_message_source::Kind::format;output.original=input;
         output.children.push_back(native_message_source::lookup(
             TextComponent::message_value,rule.source,rule.domain));

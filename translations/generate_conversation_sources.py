@@ -149,7 +149,13 @@ def main():
                     forms.append(dict(source=source, target=target, slots=object_kind,
                                       kind=object_kind, domain=imported,
                                       origins=['562BD0/562CF0 typed object article']))
-            if domain in ('crafted-name-format', 'crafted-wood-format'):
+            # 451AC4/451DF7 pluralize the assembled name, not the inserted
+            # species. These forms also occur in recorded ground/pick/drop text.
+            if (domain in ('crafted-name-format', 'crafted-wood-format')
+                    or (domain == 'crafted-animal-format' and source in (
+                        '{0} bone', '{0} cut', '{0} feather', '{0} fur',
+                        '{0} leather', '{0} tendon', 'dried {0} tendon', 'rinsed {0}-skin'))
+                    or (domain == 'item' and source == 'slender {0} trunk')):
                 plural_source = native_plural(source)
                 forms.append(dict(source=plural_source, target=target, slots=slots, kind=kind,
                                   domain=imported, origins=['55EFF0 + ' + domain]))

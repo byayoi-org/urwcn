@@ -71,6 +71,10 @@ frost-severity	serious	严重
 frost-severity	severe	重度
 quest.need	nice knives	好刀
 quest.need	quality arrows	优质箭矢
+quest.equipment	{0} of those {1}	那些{1}中的{0}支
+quest.equipment	one {0}	一把{0}
+quest.equipment	It appears you've got nice knives and that's just what I happen to need. Say, would it be possible for you to give me one {0}, huh?	看来你带了好刀，正是我需要的。能给我一把{0}吗？
+quest.equipment	I appreciate your kindness, {0}. So, one {1} is what I'm asking.	谢谢你的好意，{0}。我只需要一把{1}。
 quest.culture	Kaumo	考莫
 quest.culture	Driik	德里基
 quest.culture	Kiesse	基耶塞

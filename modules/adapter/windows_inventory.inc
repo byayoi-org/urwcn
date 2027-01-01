@@ -194,7 +194,7 @@ void append_hooks(std::vector<HookSpec>& hooks) {
         hooks.push_back(call(text_first+i,c.site,c.target,c.target==0x116270 ? 5 :
             c.target==0xCFAF0 ? 2 : 3));
     }
-    hooks.push_back(call(name_copy,0x5451D,0x52640,1));
+    hooks.push_back(call(name_copy,windows_message_items::inventory_row_site,0x52640,1));
     hooks.push_back(call(row_format,0x545CF,0x10D0,4));
     hooks.push_back(call(partial_row_format,0x545FE,0x10D0,5));
     hooks.push_back(call(item_button,0x54690,0xCFAF0,2));
@@ -283,7 +283,11 @@ Status dispatch(const NativeEvent& e,DispatchResult& result,bool& handled) {
     }
     if(e.id>=text_first && e.id<text_first+std::size(text_calls))
         return bind_text(e,text_calls[e.id-text_first]);
-    if(e.id==name_copy && e.phase==NativePhase::after) {
+    if(e.id==name_copy) {
+        if(e.phase==NativePhase::before) {
+            windows_message_items::begin_inventory_row();
+            return Status::ok;
+        }
         // 54522..5453B copies this exact returned quantity/name to EBP-808.
         const auto* original=ptr<char>(e.frame->eax);
         message_bind_copy(ptr<char>(e.frame->ebp-0x808),original,message_source_bound(original));

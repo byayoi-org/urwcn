@@ -90,6 +90,8 @@ bool parse(const std::string& input,char kind,Text& output) {
     return parse_impl(input,kind,output,false);
 }
 bool accepts(char input,char source) {
+    // A measured list member is not a free-standing item or utterance.
+    if(source=='P') return input=='l';
     if(input=='t') return true;
     if(input=='C') return source=='c';
     // 48E4F0's persisted memorial location is either a plain generated place
@@ -112,10 +114,47 @@ bool domain(const std::string& input,char kind,Text& output,bool quest_tags=fals
         if(input.empty() || input.find_first_not_of("0123456789.+- ")!=std::string::npos) return false;
         output=native_message_source::original(input);return true;
     }
+    // A text-only gift, demand or selection response has no descriptor.
+    // b/B match only the singular/plural spellings from 452838..452996,
+    // not an arbitrary item before "of" (4527FC also uses that separator).
+    if(kind=='b' || kind=='B') {
+        static constexpr std::string_view units[]{"fistful/fistfuls","pinch/pinches",
+            "bunch/bunches","pile/piles","ball/balls","sheet/sheets","bundle/bundles"};
+        for(const auto pair:units) {
+            const auto slash=pair.find('/');
+            if(input!=(kind=='b'?pair.substr(0,slash):pair.substr(slash+1))) continue;
+            output=native_message_source::lookup(TextComponent::message_value,std::string(pair),"grammar");
+            return true;
+        }
+        return false;
+    }
     return parse_impl(input,kind,output,quest_tags);
 }
 bool item_actor_domain(const std::string& input,char kind,Text& output,bool quest_tags) {
     return domain(input,kind=='c'?'C':kind,output,quest_tags);
+}
+// 549E20/549E44 save only the displayed name. The quest category is
+// not an item descriptor: select a classifier only for the complete base
+// names and their 451510 qualities, never for an arbitrary "X of Y".
+const char* matched_domain(const Rule& rule,const std::vector<std::string>& operands) {
+    const bool arrows=rule.source=="{0} of those {1}";
+    const bool knife=rule.source=="one {0}" ||
+        rule.source=="It appears you've got nice knives and that's just what I happen to need. Say, would it be possible for you to give me one {0}, huh?" ||
+        rule.source=="I appreciate your kindness, {0}. So, one {1} is what I'm asking.";
+    if(!arrows && !knife) return rule.domain.c_str();
+    std::string_view name=operands.back();
+    if(name.starts_with("fine ")) name.remove_prefix(5);
+    else if(arrows && name.starts_with("superior ")) name.remove_prefix(9);
+    else if(knife && name.starts_with("masterwork ")) name.remove_prefix(11);
+    static constexpr std::string_view arrow_names[]{
+        "arrows","blunt arrows","broadhead arrows","stone tipped arrows","bone tipped arrows"};
+    static constexpr std::string_view knife_names[]{
+        "knife","small knife","broad knife","hunting knife","fisher's knife",
+        "kaumolais knife","northern knife","skramasaksi"};
+    const auto known=[name](const auto& names) {
+        return std::find(std::begin(names),std::end(names),name)!=std::end(names);
+    };
+    return (arrows?known(arrow_names):known(knife_names)) ? "quest.equipment" : rule.domain.c_str();
 }
 std::string native_lowercase_actor_bytes(const char* name) {
     std::string lower;
@@ -256,7 +295,7 @@ bool parse_uncached(const std::string& input,char kind,Text& output,bool quest_t
         // explicit static metadata. Keep each proper name in its own operand.
         output={};output.kind=native_message_source::Kind::format;output.original=input;
         output.children.push_back(native_message_source::lookup(
-            TextComponent::message_value,rule.source,rule.domain));
+            TextComponent::message_value,rule.source,matched_domain(rule,operands)));
         for(const auto position:rule.order) {
             const auto index=static_cast<std::size_t>(position-'0');
             output.syntax.push_back("{"+std::to_string(index)+"}");

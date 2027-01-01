@@ -1000,6 +1000,15 @@
       ]
     },
     {
+      "source": "You cannot {0} the {1} of {2}!",
+      "slots": "tbi",
+      "kind": "t",
+      "target": "你不能{0}一{1}{2}！",
+      "origins": [
+        "456B80 -> 561B00: <the_fullitem> via 56096F, 4529CC and 5609C3"
+      ]
+    },
+    {
       "source": "You cannot {0} {1}!",
       "slots": "ti",
       "kind": "t",
@@ -1009,12 +1018,30 @@
       ]
     },
     {
+      "source": "You cannot {0} the {1} of {2} while it is being worn.",
+      "slots": "tbi",
+      "kind": "t",
+      "target": "一{1}{2}正穿戴着，不能{0}它。",
+      "origins": [
+        "456BAC -> 561B00: <the_fullitem> via 56096F, 4529CC and 5609C3"
+      ]
+    },
+    {
       "source": "You cannot {0} {1} while it is being worn.",
       "slots": "ti",
       "kind": "t",
       "target": "{1}正穿戴着，不能{0}它。",
       "origins": [
         "455060 -> 455000 -> 006F2C30 -> 53849D/53B77A; native !:?+=> marker removal"
+      ]
+    },
+    {
+      "source": "You cannot {0} the {1} of {2} while it is in use.",
+      "slots": "tbi",
+      "kind": "t",
+      "target": "一{1}{2}正在使用，不能{0}它。",
+      "origins": [
+        "456BD8 -> 561B00: <the_fullitem> via 56096F, 4529CC and 5609C3"
       ]
     },
     {

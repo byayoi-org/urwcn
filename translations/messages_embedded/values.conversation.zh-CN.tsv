@@ -1547,6 +1547,8 @@ conversation.form	we've got one wounded adventurer here	我们这里有个受伤
 conversation.form	who to talk to	选择交谈对象
 conversation.form	wistful for his old fishing days	怀念从前捕鱼的日子
 conversation.form	working for you	为你工作
+conversation.form.P.bi	{0} of {1}	一{0}{1}
+conversation.form.P.vBi	{0} {1} of {2}	{0}{1}{2}
 conversation.form.c.nC	{0}, the {1}	{0}，那个{1}
 conversation.form.g.g	inside {0}	在里面，{0}
 conversation.form.g.g	just around the corner {0}	就在拐角附近，{0}
@@ -1633,6 +1635,9 @@ conversation.form.t.Ct	Go where the {0} is, and there you can perform this spell
 conversation.form.t.H	on a small {0} island	在一座小小的{0}岛上
 conversation.form.t.H	within a deep chasm in the {0}	在{0}的一道深沟里
 conversation.form.t.O	You are not allowed to {0} at our property!	不许你在我们的地盘上{0}！
+conversation.form.t.bi	"I want you to have this {0} of {1}."	"我想送你一{0}{1}。"
+conversation.form.t.bi	Could it be that the {0} of {1} I see over there is for me? If so, would you pick it up and deliver...	那边的一{0}{1}是给我的吗？如果是，能不能请你捡起来交给我……
+conversation.form.t.bi	Give our {0} of {1} back! It's not for trade!	把我们的一{0}{1}还回来！那不是拿来交易的！
 conversation.form.t.c	 I have vague recollection of the shelter location, and if you go quickly there still might be bloodscapes and {0} tracks to be found.	我还依稀记得棚屋在哪儿。你赶紧过去，兴许还能找到血迹和{0}的足迹。
 conversation.form.t.c	?What do you want to call {0}?	?你想给{0}取什么名字？
 conversation.form.t.c	ANIMAL COMMANDS: {0}	动物指令：{0}
@@ -1688,14 +1693,14 @@ conversation.form.t.h	If we don't get where I wanted within {0} I think I have t
 conversation.form.t.h	It will be ready {0}.	{0}就能做好。
 conversation.form.t.h	It will take me {0} to make it.	做这件东西需要{0}。
 conversation.form.t.h	It will take me {0} to make them.	做这些东西需要{0}。
-conversation.form.t.i	"Here, take these {0}."	"来，收下这些{0}。"
+conversation.form.t.i	"Here, take these {0}."	"来，收下{0}吧。"
 conversation.form.t.i	"How are those {0} coming along?"	"那些{0}做得怎么样了？"
 conversation.form.t.i	"How's that {0} coming along?"	"那件{0}做得怎么样了？"
-conversation.form.t.i	"I want you to have this {0}."	"我想把这件{0}送给你。"
+conversation.form.t.i	"I want you to have this {0}."	"我想送你{0}。"
 conversation.form.t.i	"I'd like some {0}, please."	"请给我一些{0}。"
 conversation.form.t.i	"I'd like to have {0}, please."	"我想订做{0}，只要一件。"
 conversation.form.t.i	Adventurer's {0}	冒险者的{0}
-conversation.form.t.i	Could it be that the {0} I see over there is for me? If so, would you pick it up and deliver...	那边那件{0}难道是带给我的？如果是，能不能请你捡起来交给我……
+conversation.form.t.i	Could it be that the {0} I see over there is for me? If so, would you pick it up and deliver...	那边的{0}是给我的吗？如果是，能不能请你捡起来交给我……
 conversation.form.t.i	Hey, I can help you. I will seek that {0} of yours.	我来帮你吧。我去找你的{0}。
 conversation.form.t.i	How is it going, have you found the {0} yet?	怎么样，找到我的{0}了吗？
 conversation.form.t.i	I don't care to get back anything else than the {0}. Rest of my equipment out there is yours to keep, if you find them useful.	除了那件{0}，其他东西我都不在意。留在那里的其余装备，你觉得有用就拿去吧。
@@ -1707,12 +1712,14 @@ conversation.form.t.i	My {0}! You really found it! I'm ever so thankful for your
 conversation.form.t.i	Oh! You've fetched me all the precious {0} I wanted! May the spirits smile on you, friend, thank you.	哦！我要的珍贵{0}，你已经全带来了！愿精灵眷顾你，朋友，谢谢你。
 conversation.form.t.i	The only precious item that was left there is my {0}. My father gave it to me when I was a kid, and it's the only thing left of my family.	留在那里唯一贵重的东西，就是我的{0}。那是小时候父亲给我的，也是我家人留下的唯一念想。
 conversation.form.t.i	Very well. You shall have {0}.	很好，我会为你准备{0}。
+conversation.form.t.i	gives you bunch of {0}.	给了你一把{0}。
 conversation.form.t.i	gives you {0}.	给了你{0}。
 conversation.form.t.i	one {0}	一个{0}
 conversation.form.t.igc	I surely want my {0} back if you care to go look for it. If you find my shelter, the {0} should be lying right beside it. If I get it back, you'll get rewarded with knowledge about treasure {1}. I have vague recollection of the shelter location, and if you go quickly there still might be bloodscapes and {2} tracks to be found.	你若肯帮我找回{0}，我当然求之不得。它应该就搁在我搭的棚屋旁边。等你把它带回来，我就告诉你一处宝藏的下落。那宝藏就{1}。我还依稀记得棚屋在哪儿。你赶紧过去，兴许还能找到血迹和{2}的足迹。
 conversation.form.t.ih	I'll get started with those {0}, and expect to see you come claim them after {1}.	我会开始制作这些{0}，等{1}过后，你再来领取。
 conversation.form.t.ih	I'll get started with your {0}, and expect to see you come claim it after {1}.	我会开始制作你的{0}，等{1}过后，你再来领取。
 conversation.form.t.ii	I surely want my {0} back if you care to go look for it. If you find my shelter, the {1} should be lying right beside it. 	你若肯帮我找回{0}，我当然求之不得。找到我搭的棚屋，{1}应该就在旁边。
+conversation.form.t.ii	Oh! You've fetched me all the precious {0} of {1} I wanted! May the spirits smile on you, friend, thank you.	哦！你把我要的珍贵{1}全带来了，一{0}也不少！谢谢你，朋友。愿精灵眷顾你！
 conversation.form.t.ijc	I surely want my {0} back if you care to go look for it. If you find my shelter, the {0} should be lying right beside it. If I get it back, you'll get rewarded with a {1} lesson. I have vague recollection of the shelter location, and if you go quickly there still might be bloodscapes and {2} tracks to be found.	你若肯帮我找回{0}，我当然求之不得。它应该就搁在我搭的棚屋旁边。等你把它带回来，我就把{1}的门道教给你，算是答谢。我还依稀记得棚屋在哪儿。你赶紧过去，兴许还能找到血迹和{2}的足迹。
 conversation.form.t.j	It's some {0} instructions for you then.	那我就给你讲一些{0}的技巧。
 conversation.form.t.j	Now I'm eager to have that {0} lesson.	现在我很想听听那堂{0}课。
@@ -1976,6 +1983,9 @@ conversation.form.t.t	{0} is right over there, you see.	你看，{0}就在那边
 conversation.form.t.t	{0}..	{0}……
 conversation.form.t.t	{0}? No thank you.	{0}？不，谢谢。
 conversation.form.t.t	{0}? Those aren't needed.	{0}？我们不需要那些。
+conversation.form.t.tbi	You cannot {0} the {1} of {2} while it is being worn.	一{1}{2}正穿戴着，不能{0}它。
+conversation.form.t.tbi	You cannot {0} the {1} of {2} while it is in use.	一{1}{2}正在使用，不能{0}它。
+conversation.form.t.tbi	You cannot {0} the {1} of {2}!	你不能{0}一{1}{2}！
 conversation.form.t.tc	we're living {0} now, our {1} can explain	我们如今正经历{0}，{1}可以向你解释
 conversation.form.t.tc	{0}. {1} can tell you	{0}。{1}可以告诉你
 conversation.form.t.tg	A while ago {0} was inside {1}.	不久前，{0}还在室内，{1}。
@@ -1999,7 +2009,7 @@ conversation.form.t.tt	 It is {0}, {1}.	它{0}，{1}。
 conversation.form.t.tt	I'm {0} in what I do, and my goods are of {1} quality.	我的手艺等级为{0}，做出的东西具有{1}品质。
 conversation.form.t.tt	It appears you've got {0} and that's just what I happen to need. {1}	看来你带着{0}，恰好就是我需要的。{1}
 conversation.form.t.v	#{0}	#{0}
-conversation.form.t.v	Good! And then {0} more and it's all done...	好！再来{0}个就齐了……
+conversation.form.t.v	Good! And then {0} more and it's all done...	好！还差{0}就齐了……
 conversation.form.t.v	Just pile them up anywhere in the yard. If you get them here in {0} days, I'll reward you.	把它们堆在院子里就好。如果你能在{0}天内运来，我会给你报酬。
 conversation.form.t.v	Just pile them up somewhere at the sauna corner. If you get the stones there in {0} days, I'll reward you.	把石头堆在桑拿房角落就好。如果你能在{0}天内运来，我会给你报酬。
 conversation.form.t.v	The sauna stove needs to be rebuilt some time soon. But we lack a pile of suitable stones. If you could go gather say {0} of stones, that would be of great help.	桑拿炉不久就得重修，可我们还缺一批合适的石头。如果你能去收集大约{0}块石头，就帮大忙了。
@@ -2011,7 +2021,10 @@ conversation.form.t.v	{0}	{0}
 conversation.form.t.v	{0}.2	{0}.2
 conversation.form.t.v/	I escaped. There were {0} of them and I couldn't have fought such a band of armed {1} men alone. 	我逃了出来。他们有{0}人，我不可能独自对抗这么一帮全副武装的{1}。
 conversation.form.t.v/t	I escaped. There were {0} of them and I couldn't have fought such a band of armed {1} men alone. {2}	我逃了出来。他们有{0}人，我不可能独自对抗这么一帮全副武装的{1}。{2}
+conversation.form.t.vBi	"Here, take these {0} {1} of {2}."	"来，收下{0}{1}{2}吧。"
+conversation.form.t.vBi	Give our {0} {1} of {2} back! It's not for trade!	把我们的{0}{1}{2}还回来！那不是拿来交易的！
 conversation.form.t.vi	{0} of those {1}	{1}中的{0}个
+conversation.form.t.vii	If you could bring me {0} {1} of {2} I would be very grateful.	如果你能给我带来{0}{1}{2}，我会非常感激。
 conversation.form.t.vvv	#{0} {1}*{2}	#{0} {1}*{2}
 conversation.form.t.vvvvv	do r_lair ({0} num) at {1},{2} / soc {3} cult {4}	生成强盗巢穴（{0}人），位置{1},{2}，社会{3}，文化{4}
 conversation.form.t.ww	During the day the temperature will be {0} During the night the temperature will be {1}	白天气温将{0} 夜间气温将{1}
@@ -2059,18 +2072,26 @@ conversation.lexical.crafted-animal-format	cured de-haired {0}-skin	腌制的脱
 conversation.lexical.crafted-animal-format	cured {0}-skin	腌制的{0}生皮
 conversation.lexical.crafted-animal-format	de-haired {0}-skin	脱毛的{0}生皮
 conversation.lexical.crafted-animal-format	dried {0} tendon	干{0}肌腱
+conversation.lexical.crafted-animal-format	dried {0} tendons	干{0}肌腱
 conversation.lexical.crafted-animal-format	rinsed {0}-skin	漂洗的{0}生皮
+conversation.lexical.crafted-animal-format	rinsed {0}-skins	漂洗的{0}生皮
 conversation.lexical.crafted-animal-format	soaked {0}-skin	浸泡的{0}生皮
 conversation.lexical.crafted-animal-format	tanning {0}-skin	鞣制中的{0}生皮
 conversation.lexical.crafted-animal-format	{0} bone	{0}骨头
+conversation.lexical.crafted-animal-format	{0} bones	{0}骨头
 conversation.lexical.crafted-animal-format	{0} cut	{0}肉块
+conversation.lexical.crafted-animal-format	{0} cuts	{0}肉块
 conversation.lexical.crafted-animal-format	{0} droppings	{0}粪便
 conversation.lexical.crafted-animal-format	{0} fat	{0}脂肪
 conversation.lexical.crafted-animal-format	{0} feather	{0}羽毛
+conversation.lexical.crafted-animal-format	{0} feathers	{0}羽毛
 conversation.lexical.crafted-animal-format	{0} fur	{0}毛皮
+conversation.lexical.crafted-animal-format	{0} furs	{0}毛皮
 conversation.lexical.crafted-animal-format	{0} leather	{0}皮革
+conversation.lexical.crafted-animal-format	{0} leathers	{0}皮革
 conversation.lexical.crafted-animal-format	{0} skull	{0}头骨
 conversation.lexical.crafted-animal-format	{0} tendon	{0}肌腱
+conversation.lexical.crafted-animal-format	{0} tendons	{0}肌腱
 conversation.lexical.crafted-animal-format	{0} tooth	{0}牙齿
 conversation.lexical.crafted-animal-format	{0}-skin	{0}生皮
 conversation.lexical.crafted-name-format	Dried retted {0}	晾干的沤制{0}
@@ -2440,6 +2461,7 @@ conversation.lexical.item	Winter {0}	冬季{0}
 conversation.lexical.item	block of {0} wood	{0}木块
 conversation.lexical.item	burning {0}	燃烧的{0}
 conversation.lexical.item	slender {0} trunk	细长的{0}树干
+conversation.lexical.item	slender {0} trunks	细长的{0}树干
 conversation.lexical.item	winter {0}	冬季{0}
 conversation.lexical.item	{0} ft	{0}英尺
 conversation.lexical.item	{0} of {1}	{0}（{1}）

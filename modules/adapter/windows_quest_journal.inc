@@ -116,12 +116,13 @@ bool equipment_quantity(const std::string& input,char,MessageText& source) {
         std::vector<std::string> operands(quantity.slots.size());
         std::vector<MessageText> values;
         if(!match(quantity,input,0,0,operands,values,operand)) continue;
+        const auto* domain=windows_conversation_sources::matched_domain(quantity,operands);
         if(values.size()==2) {
             std::swap(values[0],values[1]);
-            source=format(message_source_lookup(quantity.domain.c_str(),quantity.source.c_str()),
+            source=format(message_source_lookup(domain,quantity.source.c_str()),
                 std::move(values),{"{1}","{0}"});
         } else {
-            source=format(message_source_lookup(quantity.domain.c_str(),quantity.source.c_str()),
+            source=format(message_source_lookup(domain,quantity.source.c_str()),
                 std::move(values),{"{0}"});
         }
         return true;

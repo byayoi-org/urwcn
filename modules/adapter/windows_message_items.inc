@@ -5,6 +5,9 @@
 namespace windows_message_values {
 void observe_value(u32 callsite,u32 producer,const char* owner,const MessageText& source);
 }
+namespace windows_message_resources {
+bool inventory_quantity();
+}
 namespace windows_message_items {
 enum Hook : u32 {
     enter_name=0xd000,enter_quantity,finish_name,finish_corpse,finish_quantity,
@@ -15,7 +18,7 @@ enum Hook : u32 {
     leash_format,tied_format,leash_id_format,flora_format,complete_format,
     burning_format,container_format,feet_format,portion_format,length_format,count_format
 };
-enum class Kind : u32 { name,quantity };
+enum class Kind : u32 { name,quantity,inventory_row };
 struct Frame {
     Kind kind{};
     u32 callsite{};
@@ -34,6 +37,14 @@ struct Frame {
     MessageText pending;
 };
 std::vector<Frame> frames;
+constexpr u32 inventory_row_site=0x5451d;
+// The CALL bridge replaces the return address at 45451D. Start this
+// construction frame at the known caller, before 45264C sees the bridge.
+void begin_inventory_row() {
+    auto& frame=frames.emplace_back();
+    frame.kind=Kind::inventory_row;
+    frame.callsite=inventory_row_site;
+}
 bool quantity_ancestor() {
     return std::any_of(frames.begin(),frames.end(),[](const Frame& frame) {return frame.kind==Kind::quantity;});
 }
@@ -41,6 +52,26 @@ bool refusal_name_ancestor() {
     return std::any_of(frames.begin(),frames.end(),[](const Frame& frame) {
         return frame.kind==Kind::name && (frame.callsite==0x1373d2 || frame.callsite==0x13740a);
     });
+}
+// Confirmed display uses of 452640. 5414DB and 4B0C32 request a single
+// name even when the transaction can cover multiple items.
+bool display_quantity(u32 site) {
+    switch(site) {
+    case inventory_row_site: // 455060: full row count, not the partial selection
+    case 0x10792b:case 0x1072db: // observed ground item, preparation
+    case 0x4c8e6:case 0x58125:case 0x58a2c: // pick up, drop, received
+    case 0x69599:case 0x695f6: // REQ_INV / REQ_NEARBY, one selection
+    case 0x69707:case 0x69740:case 0x6a124:case 0x6a143:
+    case 0x6a571:case 0x6a8d1: // selected quantities via 562CF0 -> 468660 -> 468740
+    case 0xab69a:case 0xab747:case 0xb0d21:case 0x16c599: // unpack, NPC pickup, discard
+    case 0x133eb7:case 0x133f95: // goods demanded back, outstanding goods
+    case 0x1349ef:case 0x138121:case 0x13893b: // offered goods, suggestion, returns
+    case 0x13df04:case 0x13ea32:case 0x13ea54:case 0x13fc50: // trade targets
+    case 0x1395ab:case 0x13b216:case 0x13b799: // reward, nearby delivery, gift
+        return true;
+    case 0x16096f:return windows_message_resources::inventory_quantity();
+    default:return false;
+    }
 }
 
 void save(std::vector<unsigned char>& state) {
@@ -205,9 +236,9 @@ Status finish(const NativeEvent& event) {
     static constexpr u32 message_quantity_calls[]{
         0x5395,0x2fa04,0x2fa31,0x2fdf4,0x2fe21,0x3efd5,0x3f02d,
         0x40cc9,0x40d09,0x40f87,0x4447a,0x4448c,0x4c8e6,0x4ed9e,
-        0x50451,0x50732,0x50adc,0x511c1,0x54a74,0x54b0a,0x58125,0x58a2c,0x5ae3b,
-        0x681e9,0x693b9,0x693d1,0x69599,0x695f6,0x69f02,0x6a077,
-        0x6a1ac,0x86e83,0x8ab4d,0xab69a,0xab747,0xaf4e7,0xaf51d,0xaf623,
+        0x50451,0x50732,0x50adc,0x511c1,inventory_row_site,0x54a74,0x54b0a,0x58125,0x58a2c,0x5ae3b,
+        0x681e9,0x693b9,0x693d1,0x69599,0x695f6,0x69707,0x69740,0x69f02,0x6a077,
+        0x6a124,0x6a143,0x6a1ac,0x6a571,0x6a8d1,0x86e83,0x8ab4d,0xab69a,0xab747,0xaf4e7,0xaf51d,0xaf623,
         0xaf71c,0xb0c32,0xb0d21,0xe8f7b,0xe8fe7,0xe90a2,0x101a3a,
         0x1072a2,0x1072db,0x10775a,0x10792b,0x118ee3,0x11da64,0x120d92,
         0x121c6f,0x12b1dc,0x12c4aa,0x12f2fb,0x12fe2c,0x13b216,
@@ -266,6 +297,10 @@ Status dispatch(const NativeEvent& event,DispatchResult&,bool& handled) {
     handled=event.id>=enter_name && event.id<=count_format;
     if(!handled) return Status::ok;
     if(event.id==enter_name || event.id==enter_quantity) {
+        if(event.id==enter_quantity && !frames.empty() && frames.back().kind==Kind::inventory_row) {
+            frames.back().kind=Kind::quantity;
+            return Status::ok;
+        }
         frames.emplace_back();auto& frame=frames.back();
         frame.kind=event.id==enter_name ? Kind::name : Kind::quantity;
         frame.callsite=*ptr<u32>(event.frame->ebp+4)-address(at<char>(0))-5;
@@ -321,15 +356,32 @@ Status dispatch(const NativeEvent& event,DispatchResult&,bool& handled) {
         case feet_format:
             format(frame,"item",source,{{"%d",number(event.arguments[2])}},frame.pending);
             frame.noun=frame.pending;break;
-        case portion_format:
-            format(frame,"item.portion",source,{{"%s",frame.noun},{"%s",frame.primary}},frame.pending);
+        case portion_format: {
+            // 4529CC retains the count in EBX. 452A6B tests bit 0 of
+            // the flags argument before adding a number. <items_nonum>
+            // uses 2 for grammatical plurality, not a displayed count.
+            const char* domain="item.portion";
+            if(display_quantity(frame.callsite)) {
+                if(event.frame->ebx==1) domain="dialogue.portion";
+                else if(static_cast<std::int32_t>(event.frame->ebx)>1 &&
+                        (*ptr<const unsigned char>(event.frame->ebp+8)&1)==0)
+                    domain="dialogue.portion.plural";
+            }
+            format(frame,domain,source,
+                {{"%s",frame.noun},{"%s",frame.primary}},frame.pending);
             frame.body=frame.pending;break;
+        }
         case length_format:
             format(frame,"item",source,{{"%s",frame.unit}},frame.pending);
             append(frame.body,frame.pending);break;
-        case count_format:
-            format(frame,"item",source,{{"%d",number(event.arguments[2])},{"%s",frame.body}},frame.pending);
+        case count_format: {
+            // Only a retained 4529CC unit joins the count without a space.
+            // 4529DF discards feet, whereas a ball keeps its unit and length.
+            const bool portion=!frame.noun.original.empty() && display_quantity(frame.callsite);
+            format(frame,portion?"dialogue.portion":"item",source,
+                {{"%d",number(event.arguments[2])},{"%s",frame.body}},frame.pending);
             frame.body=frame.pending;break;
+        }
         }
         return frame.status;
     }
@@ -350,7 +402,7 @@ Status dispatch(const NativeEvent& event,DispatchResult&,bool& handled) {
     case alternate_name:
         lookup(frame,"item.alternate",ptr<char>(event.frame->esp+0x671),frame.body);break;
     case flora_append:append(frame.body,frame.noun);break;
-    case discard_length_quantity:frame.body=frame.primary;break;
+    case discard_length_quantity:frame.noun={};frame.body=frame.primary;break;
     case quantity_ready:
         message_bind_source(ptr<char>(*ptr<u32>(event.frame->esp+0x14)),frame.body);break;
     }

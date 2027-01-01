@@ -38,6 +38,19 @@ struct Build {
 // A native item tag can enter 451770 -> 4AE750 -> 4AECB0 -> 561B00.
 // These are synchronous native construction frames, not completed messages.
 std::vector<Build> builds;
+// 56096F is shared by resource messages and stand-alone tag expansion.
+// Use the calling 561B00 resource scope, not the spelling of the tag.
+bool inventory_quantity() {
+    if(builds.empty()) return false;
+    switch(builds.back().callsite) {
+    case 0x56b80:case 0x56bac:case 0x56bd8: // invalid, worn, in use
+    case 0x1bed3:case 0x4cb86: // CANT_PICK_PREPARING
+    case 0x1bf0f:case 0x4cb46: // CANT_PICK_CRAFTING
+    case 0x4c567:case 0x5916e:case 0x5919f: // CARRY_TOO_HEAVY, PACK_DONE
+        return true;
+    default:return false;
+    }
+}
 struct Chat {
     bool active{};
     Text body;

@@ -1201,6 +1201,9 @@ status	In serious need of water!	严重缺水！
 status	Dying of thirst!	快要渴死了！
 trap	Useless old trap	失效的旧陷阱
 item.portion	%s of %s	%s%s
+dialogue.portion	%s of %s	一%s%s
+dialogue.portion	%d %s	%d%s
+dialogue.portion.plural	%s of %s	若干%s%s
 item.wood	Block of wood	%s木块
 item.wood	Wood slat	%s木条
 item.wood	Wooden bowl	%s木碗

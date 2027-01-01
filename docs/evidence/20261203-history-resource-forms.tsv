@@ -6,10 +6,10 @@ DO_OPEN_GATE	*	004a321e	{0} opens a gate.	{0}打开了一扇栅门。	c
 DO_CLOSE_GATE	*	004a3448	{0} closes a gate.	{0}关上了一扇栅门。	c
 DO_DROP_DOWN	*	0041d387,00533121	{0} drops down on the ground.	{0}掉落在地。	c
 DO_FALL_PRONE	*	0041d34a,0041d3c4,00433374,004a3d45,004d573e,004d6a2a,004d8620,005330e5,00533172,0057d625	{0} falls prone.	{0}扑倒在地。	c
-CANT_PICK_CRAFTING	1	0041befb,0044cb2c	The {0} here is not finished yet. You may not pick it up.	这里的{0}还没做完，不能拿走。	i
-CANT_PICK_CRAFTING	*	0041befb,0044cb2c	The {0} here aren't finished yet. You may not pick them up.	这里的{0}还没做完，不能拿走。	i
+CANT_PICK_CRAFTING	1	0041befb,0044cb2c	The {0} here is not finished yet. You may not pick it up.	这里的{0}还没做完，不能拿走。	k
+CANT_PICK_CRAFTING	*	0041befb,0044cb2c	The {0} here aren't finished yet. You may not pick them up.	这里的{0}还没做完，不能拿走。	k
 CARRY_NOTHING	*	00455228,004ab5c2	{0} is not carrying anything!	{0}身上什么也没带！	c
-CARRY_TOO_HEAVY	*	0044c556,00459169	Burden of {0} is too much for {1} to carry!	{0}太重，{1}扛不动！	ic
+CARRY_TOO_HEAVY	*	0044c556,00459169	Burden of {0} is too much for {1} to carry!	{0}太重，{1}扛不动！	kc
 BURIED_IN_BOG		0041b52a	{0} is buried in the bog.	{0}陷进沼泽了。	i
 ICE_BREAKS	*	0049d9ef	{0} falls through the ice.	{0}掉进了冰窟窿。	c
 ICE_CLIMB_SUCCESS	*	0049e288	{0} manages to get back on the ice.	{0}成功爬回了冰面。	c
@@ -31,7 +31,7 @@ PREPARE_TO_THROW		0044e3c2	You swing your arm back preparing to throw {0}.	你�
 PREPARE_TO_SHOOT		0044e35b	You draw your {0} and prepare to shoot.	你拉开{0}，准备射击。	i
 PREPARE_TO_FIRE		0044e26d	You prepare to fire your {0}.	你准备发射{0}。	i
 PACK_ANIMAL_SELECTED		00458fab	You start packing items on {0}.	你开始把物品装到{0}身上。	c
-PACK_DONE		0045919a	You packed {0} on {1}.	你把{0}装到了{1}身上。	ic
+PACK_DONE		0045919a	You packed {0} on {1}.	你把{0}装到了{1}身上。	kc
 UNPACK_SELECTED	ANIMAL	004ab56a,004ab618	You start unpacking items from {0}.	你开始从{0}身上卸下物品。	c
 UNPACK_SELECTED	*	004ab56a,004ab618	You start picking items from {0}.	你开始从{0}那里拿取物品。	c
 WATERCRAFT_LAUNCH		004a047d	You push {0} into water and jump aboard.	你将{0}推入水中，跳了上去。	i

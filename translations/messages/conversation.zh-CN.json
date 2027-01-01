@@ -236,10 +236,21 @@
       ]
     },
     {
+      "source": "\"Here, take these {0} {1} of {2}.\"",
+      "slots": "vBi",
+      "kind": "t",
+      "target": "\"来，收下{0}{1}{2}吧。\"",
+      "origins": [
+        "005b3820",
+        "004529cc",
+        "00452a88"
+      ]
+    },
+    {
       "source": "\"Here, take these {0}.\"",
       "slots": "i",
       "kind": "t",
-      "target": "\"来，收下这些{0}。\"",
+      "target": "\"来，收下{0}吧。\"",
       "origins": [
         "005b3820"
       ]
@@ -434,10 +445,20 @@
       ]
     },
     {
+      "source": "\"I want you to have this {0} of {1}.\"",
+      "slots": "bi",
+      "kind": "t",
+      "target": "\"我想送你一{0}{1}。\"",
+      "origins": [
+        "005b3800",
+        "004529cc"
+      ]
+    },
+    {
       "source": "\"I want you to have this {0}.\"",
       "slots": "i",
       "kind": "t",
-      "target": "\"我想把这件{0}送给你。\"",
+      "target": "\"我想送你{0}。\"",
       "origins": [
         "005b3800"
       ]
@@ -2626,10 +2647,20 @@
       ]
     },
     {
+      "source": "Could it be that the {0} of {1} I see over there is for me? If so, would you pick it up and deliver...",
+      "slots": "bi",
+      "kind": "t",
+      "target": "那边的一{0}{1}是给我的吗？如果是，能不能请你捡起来交给我……",
+      "origins": [
+        "005b35b8",
+        "004529cc"
+      ]
+    },
+    {
       "source": "Could it be that the {0} I see over there is for me? If so, would you pick it up and deliver...",
       "slots": "i",
       "kind": "t",
-      "target": "那边那件{0}难道是带给我的？如果是，能不能请你捡起来交给我……",
+      "target": "那边的{0}是给我的吗？如果是，能不能请你捡起来交给我……",
       "origins": [
         "005b35b8"
       ]
@@ -3546,6 +3577,27 @@
       ]
     },
     {
+      "source": "Give our {0} {1} of {2} back! It's not for trade!",
+      "slots": "vBi",
+      "kind": "t",
+      "target": "把我们的{0}{1}{2}还回来！那不是拿来交易的！",
+      "origins": [
+        "005b17e0",
+        "004529cc",
+        "00452a88"
+      ]
+    },
+    {
+      "source": "Give our {0} of {1} back! It's not for trade!",
+      "slots": "bi",
+      "kind": "t",
+      "target": "把我们的一{0}{1}还回来！那不是拿来交易的！",
+      "origins": [
+        "005b17e0",
+        "004529cc"
+      ]
+    },
+    {
       "source": "Give our {0} back! It's not for trade!",
       "slots": "t",
       "kind": "t",
@@ -3712,7 +3764,7 @@
       "source": "Good! And then {0} more and it's all done...",
       "slots": "v",
       "kind": "t",
-      "target": "好！再来{0}个就齐了……",
+      "target": "好！还差{0}就齐了……",
       "origins": [
         "005b36f0"
       ]
@@ -6849,6 +6901,16 @@
       ]
     },
     {
+      "source": "If you could bring me {0} {1} of {2} I would be very grateful.",
+      "slots": "vii",
+      "kind": "t",
+      "target": "如果你能给我带来{0}{1}{2}，我会非常感激。",
+      "origins": [
+        "005b72fc",
+        "547B6B -> 4529CC, 452A88 -> 547BC5"
+      ]
+    },
+    {
       "source": "If you could bring me {0} I would be very grateful.",
       "slots": "i",
       "kind": "t",
@@ -9059,6 +9121,16 @@
       "target": "哦！你说的似乎根本不是寻常姑娘吧？",
       "origins": [
         "005c7250:option"
+      ]
+    },
+    {
+      "source": "Oh! You've fetched me all the precious {0} of {1} I wanted! May the spirits smile on you, friend, thank you.",
+      "slots": "ii",
+      "kind": "t",
+      "target": "哦！你把我要的珍贵{1}全带来了，一{0}也不少！谢谢你，朋友。愿精灵眷顾你！",
+      "origins": [
+        "005b7880",
+        "547B97 -> 4529CC -> 5481DA"
       ]
     },
     {
@@ -15298,6 +15370,15 @@
       ]
     },
     {
+      "source": "gives you bunch of {0}.",
+      "slots": "i",
+      "kind": "t",
+      "target": "给了你一把{0}。",
+      "origins": [
+        "547DCF -> 4BC12D; 5395AB -> 45286C, 4529CC -> 5395BE"
+      ]
+    },
+    {
       "source": "gives you {0}.",
       "slots": "i",
       "kind": "t",
@@ -16276,6 +16357,24 @@
       "target": "\"{0}\"",
       "origins": [
         "538EA0 quote formatter"
+      ]
+    },
+    {
+      "source": "{0} {1} of {2}",
+      "slots": "vBi",
+      "kind": "P",
+      "target": "{0}{1}{2}",
+      "origins": [
+        "533F95/538121/53893B -> 4529CC, 452A88; trade list member"
+      ]
+    },
+    {
+      "source": "{0} of {1}",
+      "slots": "bi",
+      "kind": "P",
+      "target": "一{0}{1}",
+      "origins": [
+        "533F95/538121/53893B -> 4529CC; trade list member"
       ]
     },
     {
