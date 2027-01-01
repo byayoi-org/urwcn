@@ -7,7 +7,7 @@ namespace {
 int edge(double value) { return static_cast<int>(std::lround(value)); }
 }
 
-Status renderer_text(FontEngine& engine,const TextRequest& request,bool draw,
+Status renderer_text(FontEngine& engine,const TextRequest& request,u32 operation,
                      Metrics& metrics) {
     auto& api=engine.api;
     auto* renderer=static_cast<Renderer*>(request.renderer);
@@ -18,13 +18,16 @@ Status renderer_text(FontEngine& engine,const TextRequest& request,bool draw,
     const std::string text(request.utf8);
     auto* font=engine.font(sy,request.native_line_height,request.ink_height,request.outline);
     if(!font || !engine.measure(*font,text,sx,metrics)) return Status::failed;
-    if(!draw || text.empty()) return Status::ok;
+    if(operation==op::measure_renderer || text.empty()) return Status::ok;
 
     Raster raster;
     if(!engine.raster(*font,text,request.color,raster)) return Status::failed;
     if(!raster.image.w || !raster.image.h) return Status::ok;
+    // URW.FNT's 8x10 action captions use rows 0..6. Match that ink band
+    // without shrinking the font or changing the native line origin/advance.
+    const int reference_height=operation==op::draw_renderer_cap ? 7 : request.native_line_height;
     const int top=edge(request.y*double(sy));
-    const int bottom=edge((request.y+request.native_line_height)*double(sy));
+    const int bottom=edge((request.y+reference_height)*double(sy));
     const int baseline=top+(bottom-top-(font->bottom-font->top))/2-font->top;
     const int left=request.centered
         ? edge(request.center_x*double(sx))-raster.width/2

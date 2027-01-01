@@ -8,6 +8,10 @@ enum Hook : u32 {
     landscape_width=0x7c10,landscape_text,
     renderer_leaf_first=0x7c20
 };
+constexpr u32 key_tile_width=8,hit_padding=10;
+constexpr u32 key_tiles(u32 width) {
+    return (width+key_tile_width-1)/key_tile_width;
+}
 Status measure(const char* encoded,void* renderer,u32 outline,render::Metrics& measured) {
     std::vector<char> utf8;
     auto status=codec(layout_op::decode_native,encoded,utf8);
@@ -107,6 +111,7 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
     void* renderer;
     u32 outline=0;
     u32 native_prefix=0;
+    const WindowsMapTextCall* control=nullptr;
     std::vector<char> map_control;
     switch(event.id) {
     case paragraph_fit:
@@ -135,16 +140,20 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
         break;
     case hit_prefix: case hit_complete:
         text=event.id==hit_prefix ? ptr<char>(event.frame->ebp-0x40c) : ptr<char>(event.frame->edi);
+        if(chinese_enabled && windows_build::is_3891()) control=windows_map_control();
         if(event.id==hit_complete) {
-            if(chinese_enabled && windows_build::is_3891()) {
-                if(const auto* control=windows_map_control()) {
-                    const auto status=windows_map_control_text(*control,text,map_control);
-                    if(status!=Status::ok) return status;
-                    text=map_control.data();
-                }
+            if(control) {
+                const auto status=windows_map_control_text(*control,text,map_control);
+                if(status!=Status::ok) return status;
+                text=map_control.data();
             }
             if(const auto* separator=std::strchr(text,'.')) {
-                native_prefix=static_cast<u32>(separator+1-text)*8;
+                // CFEB6 has just stored the padded key width in this row.
+                // EDX is still its byte offset at CFECB. Count the separator
+                // as one native cell, not part of the proportional label.
+                native_prefix=control
+                    ? *at<u32>(0x5F4EFF4+event.frame->edx)-hit_padding+key_tile_width
+                    : static_cast<u32>(separator+1-text)*key_tile_width;
                 text=separator+1;
             }
         }
@@ -154,7 +163,7 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
     default: handled=false; return Status::ok;
     }
     if(!chinese_enabled) return Status::ok;
-    if(map_control.empty() && !in(Scope::hud_renderer_text) && !in(Scope::native_renderer_resource) &&
+    if(!control && !in(Scope::hud_renderer_text) && !in(Scope::native_renderer_resource) &&
         !native_name_input::contains_display(text)) return Status::ok;
     if(event.id==paragraph_space) {
         // The tokenizer inserts a separating space between complete Chinese
@@ -194,7 +203,7 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
         break;
     case marked_tiles:
         event.frame->eax=*ptr<u32>(event.frame->ebp+8);
-        event.frame->edi=(width+7)/8;
+        event.frame->edi=key_tiles(width);
         result.resume_rva=0x114f6c;
         break;
     case marked_advance:
@@ -202,9 +211,15 @@ Status dispatch(const NativeEvent& event,DispatchResult& result,bool& handled) {
         *ptr<u32>(event.frame->ebp-0xc34)=event.frame->ebx;
         result.resume_rva=0x115126;
         break;
-    case hit_prefix: case hit_complete:
-        event.frame->eax=native_prefix+width+10;
-        result.resume_rva=event.id==hit_prefix ? 0xcfeb1 : 0xcfed2;
+    case hit_prefix:
+        // CFDF6's text loan has ended, but CFD10 still has the same target
+        // and the original ASCII key. Use 114F67's whole tiles here too.
+        event.frame->eax=(control ? key_tiles(width)*key_tile_width : width)+hit_padding;
+        result.resume_rva=0xcfeb1;
+        break;
+    case hit_complete:
+        event.frame->eax=native_prefix+width+hit_padding;
+        result.resume_rva=0xcfed2;
         break;
     default: break;
     }

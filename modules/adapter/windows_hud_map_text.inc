@@ -146,10 +146,12 @@ Status dispatch(const NativeEvent& e,DispatchResult&,bool& handled) {
     if(!handled) return Status::ok;
     if(e.id>=control_first && e.id<control_first+std::size(windows_map_dialog_control_calls)) {
         const auto index=e.id-control_first;
-        if(e.phase==NativePhase::before)
+        const auto& call=windows_map_dialog_control_calls[index];
+        if(e.phase==NativePhase::before) {
             begin(e,static_cast<Scope>(static_cast<u32>(Scope::known_map_dialog_control_first)+index));
-        else if(e.phase==NativePhase::after) {
-            const auto& call=windows_map_dialog_control_calls[index];
+            // E4B60 contains player text, unlike the editor's fixed captions.
+            if(call.key) begin(e,Scope::map_marker_caption);
+        } else if(e.phase==NativePhase::after) {
             const auto* original=ptr<char>(e.arguments[2]);
             const auto source=call.key ? native_text_resource::from_request({TextComponent::culture_text,original,call.key}) :
                 windows_inventory::expression(original,message_source_identity(original));
@@ -267,10 +269,14 @@ Status dispatch(const NativeEvent& e,DispatchResult&,bool& handled) {
     if(e.id>=paragraph_first && e.id<paragraph_first+std::size(paragraphs)) {
         begin(e,Scope::hud_renderer);return Status::ok;
     }
-    if(e.id>=panel_first && e.id<panel_first+std::size(panels))
+    if(e.id>=panel_first && e.id<panel_first+std::size(panels)) {
+        begin(e,Scope::map_marker_panel);
         return hud_lend(e,TextComponent::message_value,3,Scope::hud_renderer,"hud.map");
-    if(e.id>=label_first && e.id<label_first+std::size(labels))
+    }
+    if(e.id>=label_first && e.id<label_first+std::size(labels)) {
+        if(e.id==label_first) begin(e,Scope::map_marker_caption); // E45F8: Set color
         return hud_lend(e,TextComponent::message_value,1,Scope::hud_renderer_text,"hud.map",e.arguments[3]&1u);
+    }
     if(e.id>=marker_first && e.id<marker_first+std::size(markers)) {
         std::vector<char> encoded;auto status=native_name_input::display(ptr<char>(e.arguments[1]),encoded);
         if(status!=Status::ok) return status;

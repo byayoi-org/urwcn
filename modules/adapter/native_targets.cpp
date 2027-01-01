@@ -315,13 +315,23 @@ void __cdecl destroy_texture(Texture* texture) {
     textures.erase(texture);
     api.DestroyTexture(texture);
 }
-int copy_atlas_tile(Renderer* renderer,Texture* texture,const Rect* src,const Rect& dst) {
+int copy_atlas_tile(Renderer* renderer,Texture* texture,const Rect* src,const Rect& dst,bool panel) {
     RendererInfo info;
     const int status=api.GetRendererInfo(renderer,&info);
     if(status!=0) return status;
+    if(!(info.flags&renderer_software)) {
+        // 1167E5..116803 creates a fresh atlas texture for just this tile.
+        // Linear sampling crosses its source edges into adjacent artwork.
+        // Leave the panel target and all other textures at native quality.
+        if(panel && drawing_map_marker_panel()) {
+            const int filter=api.SetTextureScaleMode(texture,0); // SDL_ScaleModeNearest
+            if(filter!=0) return filter;
+        }
+        return api.RenderCopy(renderer,texture,src,&dst);
+    }
     float sx{},sy{};
     api.RenderGetScale(renderer,&sx,&sy);
-    if(!(info.flags&renderer_software) || (sx==static_cast<int>(sx) && sy==static_cast<int>(sy)))
+    if(sx==static_cast<int>(sx) && sy==static_cast<int>(sy))
         return api.RenderCopy(renderer,texture,src,&dst);
 
     // SDL 2.30 SW_QueueCopy truncates the scaled origin and size separately.
@@ -343,8 +353,9 @@ int __cdecl copy_texture(Renderer* renderer,Texture* texture,const Rect* src,con
     // 114D20's three keycap pieces and 1166C0's panel tiles always supply
     // explicit rectangles and use the original A1C2028 atlas in image pixels.
     const auto site=static_cast<u32>(reinterpret_cast<std::uintptr_t>(__builtin_return_address(0))-base);
-    if(site==0x114FB6 || site==0x11501C || site==0x11508E || site==0x116802)
-        return copy_atlas_tile(renderer,texture,src,*dst);
+    const bool panel=site==0x116802;
+    if(site==0x114FB6 || site==0x11501C || site==0x11508E || panel)
+        return copy_atlas_tile(renderer,texture,src,*dst,panel);
     const auto* source_scale=scale(texture);
     if(!src || !source_scale) return api.RenderCopy(renderer,texture,src,dst);
     const Rect physical=scoped::physical_rect(*src,source_scale);

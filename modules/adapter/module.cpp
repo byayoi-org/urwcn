@@ -122,7 +122,7 @@ enum class Scope : u32 {
     known_map_dialog_control_first=0x110,
     wounds_frame=0x118,hud_condition=0x119,
     armour_frame=0x11A,armour_button,armour_preview,creature_preview,creature_list_item,cjk_paragraph,herblore_effect,
-    quest_journal_help,armour_image,
+    quest_journal_help,armour_image,map_marker_panel,map_marker_caption,
     message_pending=0x200, message_body=0x201,
     inventory_input,quantity_input,quantity_bounded_input,quantity_getst,quantity_bounded_getst
 };
@@ -2298,6 +2298,7 @@ void URWCN_CALL shutdown() {
 const ModuleApi api{sizeof(ModuleApi),kHostAbi,ModuleId::adapter,initialize,invoke,save_state,restore_state,shutdown};
 }
 bool native_targets::drawing_armour_image() { return in(Scope::armour_image); }
+bool native_targets::drawing_map_marker_panel() { return in(Scope::map_marker_panel); }
 }
 
 URWCN_EXPORT const urwcn::ModuleDescriptor urwcn_module_descriptor{

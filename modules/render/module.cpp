@@ -68,14 +68,15 @@ Status URWCN_CALL invoke(u32 operation,const void* input,u32 input_bytes,void* r
         if(result_bytes) *result_bytes=0;
         return render::surface_sprite(fonts.api,request);
     }
-    if(operation==render::op::measure_renderer || operation==render::op::draw_renderer) {
+    if(operation==render::op::measure_renderer || operation==render::op::draw_renderer ||
+       operation==render::op::draw_renderer_cap) {
         if(!input || input_bytes!=sizeof(render::TextRequest)) return Status::invalid;
         const auto& request=*static_cast<const render::TextRequest*>(input);
         if(!request.utf8 || !request.renderer || request.native_line_height<=0 || request.ink_height<=0)
             return Status::invalid;
         if(!ready()) return Status::failed;
         render::Metrics metrics{};
-        const auto status=render::renderer_text(fonts,request,operation==render::op::draw_renderer,metrics);
+        const auto status=render::renderer_text(fonts,request,operation,metrics);
         if(status!=Status::ok) return status;
         return output(&metrics,sizeof(metrics),result,result_bytes);
     }

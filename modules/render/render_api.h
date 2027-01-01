@@ -5,6 +5,8 @@ namespace urwcn::render {
 namespace op {
 inline constexpr u32 measure=1, draw=2, sprite=3;
 inline constexpr u32 measure_renderer=4, draw_renderer=5;
+// Same TextRequest and font metrics; match the native bitmap cap band.
+inline constexpr u32 draw_renderer_cap=6;
 }
 // Each request represents one complete native text call. Coordinates and
 // clipping remain native. Surface operations use the actual native surface;

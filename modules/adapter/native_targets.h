@@ -7,6 +7,7 @@
 namespace urwcn::adapter::native_targets {
 // The adapter's synchronous CALL scope, with no image or geometry retained.
 bool drawing_armour_image();
+bool drawing_map_marker_panel();
 Status initialize(std::uintptr_t image_base, HMODULE sdl);
 // IAT values are process-lifetime E9 gateways. Game frames may cache them.
 Status install();

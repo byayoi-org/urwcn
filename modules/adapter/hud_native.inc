@@ -80,7 +80,8 @@ Status hud_draw_renderer(const NativeEvent& e) {
         e.arguments[2]|0xFF000000u,10,9,0,0,outline,0,0};
     render::Metrics measured{};
     u32 bytes=sizeof(measured);
-    return host->invoke(ModuleId::render,render::op::draw_renderer,&request,sizeof(request),&measured,&bytes);
+    const u32 operation=in(Scope::map_marker_caption) ? render::op::draw_renderer_cap : render::op::draw_renderer;
+    return host->invoke(ModuleId::render,operation,&request,sizeof(request),&measured,&bytes);
 }
 Status hud_scale_metrics(const char* encoded,render::Metrics& measured) {
     return metrics_at_outline(encoded,1,measured); // 08FF1E pushes shadow=1.
