@@ -43,8 +43,8 @@ constexpr FormatCall formats[]{
     {0xE2AC8,4},{0xE2BC6,4},{0xE2CC6,4},{0xE2E26,3},{0xE2FC2,4}
 };
 constexpr u32 stores[]{0xE2AE2,0xE2BE4,0xE2CE4,0xE2EDE,0xE2FE0};
-void bind_format(u32 owner,MessageText source) {
-    // The following native sprintf writes this exact original expression.
+void stage_expression(u32 owner,MessageText source) {
+    // Informant and craft text are still being assembled by the caller.
     auto original=source.original;
     windows_messages::values[owner]={std::move(original),std::move(source)};
 }
@@ -74,6 +74,29 @@ MessageText quest_location(const char* original) {
     constexpr char prefix[]="Assumed whereabouts of the ";
     return native_message_source::format(message_source_lookup("hud.map.location","Assumed whereabouts of the %s"),
         {message_source_value("npc",original+sizeof(prefix)-1)},{"%s"});
+}
+MessageText map_format(const NativeEvent& e) {
+    const auto kind=e.id-format_first;
+    std::vector<MessageText> arguments;std::vector<std::string> syntax;
+    if(kind==order_days || kind==visit_days) {
+        arguments.push_back(native_message_source::scalar(native_message_source::Scalar::signed32,e.arguments[2],"%d"));
+        syntax.push_back("%d");
+    } else if(kind==order) {
+        arguments={message_source_identity(ptr<char>(e.arguments[2])),age(ptr<char>(e.arguments[3]))};
+        syntax={"%s","%s"};
+    } else if(kind==net || kind==trap) {
+        arguments={age(ptr<char>(e.arguments[2]))};syntax={"%s"};
+    } else if(kind==place) {
+        arguments={message_source_bound(ptr<char>(e.arguments[2]))};syntax={"%s"};
+    } else {
+        arguments={quest_title(ptr<char>(e.arguments[2]))};syntax={"%s"};
+        if(kind!=quest_informant) {
+            arguments.push_back(kind==quest_origin ? message_source_identity(ptr<char>(e.arguments[3])) :
+                quest_location(ptr<char>(e.arguments[3])));syntax.push_back("%s");
+        }
+    }
+    return native_message_source::format(message_source_lookup("hud.map",ptr<char>(e.arguments[1])),
+        std::move(arguments),std::move(syntax));
 }
 Status paragraph_source(const NativeEvent& e,u32 index) {
     if(!chinese_enabled) return Status::ok;
@@ -149,7 +172,7 @@ Status dispatch(const NativeEvent& e,DispatchResult&,bool& handled) {
             const bool same=*at<u32>(0x5FA2C84)==*at<u32>(0x5F7B75C) &&
                 *at<u32>(0x5FA2C88)==*at<u32>(0x5F7B760);
             auto prefix=same ? native_message_source::original("") : windows_messages::values.at(owner).text;
-            bind_format(owner,native_message_source::concat({std::move(prefix),
+            stage_expression(owner,native_message_source::concat({std::move(prefix),
                 message_source_lookup("hud.map","<indblue>informant: </indblue><infoblue>"),
                 message_source_bound(ptr<char>(e.frame->eax)),native_message_source::original("</infoblue><br>")}));
         }
@@ -168,8 +191,15 @@ Status dispatch(const NativeEvent& e,DispatchResult&,bool& handled) {
             } else source=message_source_lookup("craft-requirement",name);
             if(*at<std::int32_t>(0xA2C6AA4)==-2)
                 source=native_message_source::concat({message_source_lookup("hud.map","(mod) "),std::move(source)});
-            bind_format(e.frame->esp+0x20,std::move(source));
+            stage_expression(e.frame->esp+0x20,std::move(source));
         }
+        return Status::ok;
+    }
+    if(e.id>=format_first && e.id<format_first+std::size(formats)) {
+        // 4010D0 leaves its arguments intact. Bind the completed native bytes,
+        // not the UTF-8 expression: E4FA4 and E4FB9 both match E4F94's buffer.
+        if(e.phase==NativePhase::after)
+            message_bind_source(ptr<char>(e.arguments[0]),map_format(e));
         return Status::ok;
     }
     if(e.phase==NativePhase::after) return Status::ok;
@@ -232,30 +262,6 @@ Status dispatch(const NativeEvent& e,DispatchResult&,bool& handled) {
         status=native_text_limit(encoded,24*8,23*8,e.arguments[2]&1u);
         if(status!=Status::ok) return status;
         return lend_text(e,encoded,e.arguments[0],Scope::text);
-    }
-    if(e.id>=format_first && e.id<format_first+std::size(formats)) {
-        const auto kind=e.id-format_first;
-        std::vector<MessageText> arguments;std::vector<std::string> syntax;
-        if(kind==order_days || kind==visit_days) {
-            arguments.push_back(native_message_source::scalar(native_message_source::Scalar::signed32,e.arguments[2],"%d"));
-            syntax.push_back("%d");
-        } else if(kind==order) {
-            arguments={message_source_identity(ptr<char>(e.arguments[2])),age(ptr<char>(e.arguments[3]))};
-            syntax={"%s","%s"};
-        } else if(kind==net || kind==trap) {
-            arguments={age(ptr<char>(e.arguments[2]))};syntax={"%s"};
-        } else if(kind==place) {
-            arguments={message_source_bound(ptr<char>(e.arguments[2]))};syntax={"%s"};
-        } else {
-            arguments={quest_title(ptr<char>(e.arguments[2]))};syntax={"%s"};
-            if(kind!=quest_informant) {
-                arguments.push_back(kind==quest_origin ? message_source_identity(ptr<char>(e.arguments[3])) :
-                    quest_location(ptr<char>(e.arguments[3])));syntax.push_back("%s");
-            }
-        }
-        bind_format(e.arguments[0],native_message_source::format(
-            message_source_lookup("hud.map",ptr<char>(e.arguments[1])),std::move(arguments),std::move(syntax)));
-        return Status::ok;
     }
     if(e.id>=parser_first && e.id<parser_first+std::size(parsers)) return paragraph_source(e,e.id-parser_first);
     if(e.id>=paragraph_first && e.id<paragraph_first+std::size(paragraphs)) {

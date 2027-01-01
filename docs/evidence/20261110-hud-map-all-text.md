@@ -102,3 +102,14 @@
 
 当前动作与月份修改通过请求 `b3d30f4431064125b36a9cf27a7c4f65`、批次 `f87c7884cb3748a2bff7f614014b76cb` 编译，事务 `f9614d2b22a440af88c2f23112e336b9` 正式发布；旧件在 `回收/20261204-064820-f9614d2b22a440af88c2f23112e336b9/`。完整结果、日志及回执已读取，正式与构建 Adapter SHA-256 均为 `a1fb11631ab22c3aaedfe1a1127ea190e742ee97d306aa86db1f85d452de1452`；编译有既存警告，未请求 Reload。
 
+## 2027-01-01 地点详情中含 ä 的村落整条漏译
+
+用户截图中，同一 `Hiisimaa` 的设防村落有译文，带 `Driikiläis` 的村落却仍显示英文。复查上述 Windows 3.89.1 原始 PE（以下为 VA）：`5907A0` 的 `driikiläis`、`59F6F8` 的 `kärki`、`59F560` 的 `mettä` 均用单字节 `E4` 表示 ä，而 UTF-8 为 `C3 A4`。截图中的族属、地形和[地名释义](20261204-native-place-candidates.tsv)均已有词条。
+
+`4E4F7F → 48E4F0` 返回完整地点描述，`4E4F94 → 4010D0` 按 `5A6BB0` 的 `%s<br>` 写入 `[EBP-808h]`。[原段落与测宽](20261110-hud-map-consumer-boundaries.asm#L169) 在 `4E4FA4`、`4E4FB9` 取同一缓冲。原 `windows_hud_map_text.inc::bind_format` 在写入前拿表达式的 UTF-8 文本作缓冲内容标识，和 `windows_messages.inc::message_source_bound` 比较的原生字节不一致，丢失整条描述的翻译来源。
+
+`4010D0..4010E7` 不改调用方参数，`src/loader/hook_host.cpp::urwcn_after_dispatch` 在调用方清栈前提供原参数。现有地图 `formats[]` 共用该格式化函数，改在返回时由 `message_bind_source` 以实际输出字节绑定 `map_format` 表达式。保留原生专名、英文数据和重复条目，不改变全局匹配或翻译不可用时的原文显示。`4E54E2/4E5595 → 50EFD0` 沿用 `windows_renderer_text.inc` 的字形度量与原生分行、绘制。
+
+既有待整改项：`modules/adapter/native_targets.cpp::create_surface` 在 `E554D` 仍按画布比例改变地点表面尺寸，实际原生高清目标未确认；`native_renderer_component_binding.cpp::snapshot/paint_known_map` 仍留存组件和参与地图缓存重建，影响原生 UI 所有权。本次不扩展这些路径。
+
+交付：根队列 `build.ps1 -Toolchain MinGW -Module adapter,catalog -Publish` 请求 `233e6af28225416aa3aec7e91c85affd`、批次 `2ee6e40a36ca472486c4c8ed476972c0` 编译成功。已读取请求结果、完整日志和发布回执；警告位于其他文件。事务 `76e4c387ce5f4899a552dce445cc472b` 已发布 Adapter、消息词库、构建时间与清单。旧四件先移入 `回收/20270101-193741-76e4c387ce5f4899a552dce445cc472b/package/`，可按原相对路径成套恢复。Adapter 构建件、正式件与清单 SHA-256 一致：`bb3e55329d020ffd5ffdb1ee205397d47a551fd6655b51408ae3fb70a1e570f0`。Catalog DLL 未变；词库同步的是仓库提交 `bb91f9f` 中与当前 Adapter 参数顺序配套的三条植物提示，未改地图词条。发布前无游戏进程，未请求热加载，未启动游戏或运行测试，画面待用户确认。
